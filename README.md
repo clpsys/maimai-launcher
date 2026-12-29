@@ -1,0 +1,243 @@
+# 舞萌启动器
+
+面向 *maimai DX*（`Sinmai`）的完整 Linux 启动器套件：界面、路径检测、Proton/Wine/Linux 原生三种启动方式、服务器与卡号配置都在这一套里。原生运行组件、插件和 Unity 补丁脚本属于独立项目 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native)；两个仓库各自维护、各自发布，启动器不会复制一份核心源码到自己的仓库。
+
+- **Proton**：通过 Steam `Proton Experimental` 运行 Windows 版，沿用游戏目录里的 `start.bat`。
+- **Wine**：通过独立 Wine 前缀运行 Windows 版，不经过 Steam。
+- **Linux 原生**：运行独立核心包 `maimai-native-core/` 部署出的原生 Unity 运行时。
+
+启动器本身不分发 Unity、MelonLoader 或游戏文件。
+
+许可证：GPL-3.0-or-later，见 [LICENSE](LICENSE)。
+
+## 目录结构
+
+```text
+maimai-launcher/        # 本仓库：完整启动器套件：GUI、配置、三种启动路径、打包脚本
+maimai-native-core/     # 独立核心仓库 clpsys/sinmai-linux-native 的本地目录（不在本仓库内）
+```
+
+核心包需要另外从 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native) 获取，放在 `maimai-launcher/` 的同级目录 `maimai-native-core/`，或放到 `~/.local/share/maimai-launcher/maimai-native-core`，或用环境变量 `MAIMAI_NATIVE_CORE=/path/to/core` 指定。找不到核心包时，启动器仍可使用 Proton/Wine 模式，Linux 原生模式会提示缺少核心包的位置。
+
+## 快速开始
+
+需要 Linux x86_64、Python 3.10+ 和 PyQt6：
+
+```bash
+# Ubuntu / Debian
+sudo apt install python3-pyqt6
+# Fedora
+sudo dnf install python3-qt6
+```
+
+直接运行：
+
+```bash
+./maimai-launcher
+```
+
+安装到应用菜单（用户级，无需 root）：
+
+```bash
+./install.sh
+```
+
+### Debian / Ubuntu 安装包
+
+```bash
+bash packaging/deb/build-deb.sh
+sudo apt install ./dist/maimai-launcher_0.1.1_all.deb
+```
+
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.1_all.deb` 后补装依赖。deb 会把启动器装到
+`/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面菜单与图标目录；见
+[packaging/deb/README.md](packaging/deb/README.md)。
+
+### Arch Linux（PKGBUILD）
+
+```bash
+cd packaging/arch
+makepkg -si
+```
+
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.1` tag，也支持通过
+`MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
+[packaging/arch/README.md](packaging/arch/README.md)。
+
+首次启动会自动扫描游戏目录、Steam、Proton 和原生 Package 目录；也可以在界面里选择，或手动编辑。
+
+## 缺失组件与下载
+
+### Proton 推荐版本
+
+本机与旧桌面启动脚本验证的是 **Steam 上的 Proton Experimental**（Steam AppID `1493710`，版本串 `experimental-11.0-20261221-x86_64`）。
+
+- 在 Steam 库中搜索 `Proton Experimental` 并安装；安装后脚本通常位于 `~/.local/share/Steam/steamapps/common/Proton - Experimental/proton`。
+- Steam 页面：<https://store.steampowered.com/app/1493710/Proton_Experimental/>
+- Proton 项目主页：<https://github.com/ValveSoftware/Proton>
+
+启动器的 Proton 页面会显示读取到的实际版本，检测到 Experimental 系列时标记为建议版本；其他 Proton/GE 版本不会被阻止，但会提示未经验证。
+
+### 没有原生 Unity 时
+
+原生模式需要 **Unity 2018.4.7f1 Linux Playback Support**（changeset `b9a993fd1334`，官方 pkg 约 264 MB）：
+
+```text
+https://download.unity3d.com/download_unity/b9a993fd1334/MacEditorTargetInstaller/UnitySetup-Linux-Support-for-Editor-2018.4.7f1.pkg
+```
+
+也可以查看 Unity 编辑器归档页：<https://unity.com/releases/editor/archive>。从独立核心仓库获取核心源码后，用核心包安装（会自动把 `LinuxPlayer` 修补为 `Sinmai.x86_64` 并部署 Mono/Unity 运行库）：
+
+```bash
+git clone https://github.com/clpsys/sinmai-linux-native.git maimai-native-core
+cd maimai-native-core
+bash scripts/install.sh --download-unity --patch-shaders /path/to/Package
+```
+
+也可以让核心包脚本从 Unity 官方 CDN 下载并校验（MD5 `a936a7bdc463b424ec8042fd8a24fadf`）：
+
+```bash
+python3 tools/fetch_unity_linux_support.py
+```
+
+启动器的 Linux 原生页面会检测 `Sinmai.x86_64` 与 Unity 运行库；缺失时会显示官方下载链接，并给出到核心包定位的入口。
+
+## 三种启动方式
+
+### Linux 原生（使用 `maimai-native-core`）
+
+原生核心包 `maimai-native-core/` 合并自 `clpsys/sinmai-linux-native`（主干）与 `mimiaomc/maimai-linux`，在本仓库之外单独维护。其 [README](https://github.com/clpsys/sinmai-linux-native) 与 [`scripts/run_game.sh`](https://github.com/clpsys/sinmai-linux-native/blob/master/scripts/run_game.sh) 定义了原生运行方式，本启动器与核心包按它实现：
+
+配置项：`原生游戏目录`、可选的 `额外启动参数` 与“优先使用 `run_game.sh`”。
+
+默认执行游戏目录内的 `run_game.sh`。如果脚本不存在或关闭优先开关，则按该仓库的约定直接执行：
+
+```text
+Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920 \
+  --melonloader.disablestartscreen
+```
+
+并设置：
+
+- `MONO_PATH`：`Sinmai_Data/Managed`、`MelonLoader/net35`、`MelonLoader/Dependencies/SupportModules`、`MelonLoader/Managed`、`Mods`
+- `LD_LIBRARY_PATH`：`Sinmai_Data/Mono/x86_64`、`Sinmai_Data/MonoBleedingEdge/x86_64`、`Sinmai_Data/Plugins/x86_64`
+- 存在 `Sinmai_Data/Plugins/x86_64/libv4l2_filter.so` 时设置 `LD_PRELOAD`
+
+额外参数按 `shlex` 规则拆分成参数列表；例如 `--music 8 --difficulty 3 --autoplay None`。
+
+该仓库提供的原生能力（由运行层本身实现，启动器只负责调用）：
+
+- 原生 Linux Unity 启动与 GLCore Shader 转译
+- PowerOn 网络认证与超时重试
+- Cake HTTP 加密与端点适配
+- Aime 长按 Enter 刷卡模拟
+- 小键盘热键：`Keypad5` 切换 AutoPlay、`Keypad4/6` 前后跳转、`KeypadEnter` 暂停/继续
+- `.sh` 启动器彩色分级日志与 `MAIMAI_LOG_FILE`
+
+如果只需要图形界面，启动器默认走 `run_game.sh`，会沿用上述脚本行为；界面会把 `MAIMAI_NO_COLOR=1` 传给脚本，避免日志里混入终端颜色控制码。
+
+### 网络与卡号
+
+启动器侧栏的“网络与卡号”页面会读写当前游戏目录（Windows 兼容层为 `<游戏目录>/Package`，原生为 `<原生游戏目录>`）中的三份配置：
+
+- `net_config.ini`：服务器地址、协议（`auto` / `lite` / `poweron`）、`keychip_id`、`board_id`、`game_id`、`title_ver`，以及保留的 `region_code`、`ssl_verify`、`timeout_sec`
+- `DEVICE/aime.txt`：20 位十六进制 Aime 卡号（10 字节）；如果 `segatools.ini` 了 `[AIME] aimePath`，会写入它指向的文件
+- `segatools.ini`：`[DNS] AimeDB` 与 `[AIME] AimeDBPort`，默认 `aime.mumur.net:22345`
+
+常用操作：
+
+- 服务器预设：`Mumur · play.mumur.net`、`国服 Lite · at.sys-allnet.cn`，也可以直接输入自定义域名、IP:端口或完整 URL
+- “测试服务器”只做 TCP 连通性测试，不代替游戏内 ALL.NET 认证
+- 主配置页右下角的“快捷填卡号”会直接跳转到卡号输入框；支持“从剪贴板粘贴”和“从当前文件读取”
+- 修改在下次启动游戏时生效；切换启动方式或页面时会自动保存，校验失败会停留在当前页并显示原因
+- 写入采用原子替换，并保留 `net_config.ini` / `segatools.ini` 中已有的注释和未知键
+
+### Proton
+
+配置项：`游戏目录`、`Steam 目录`、`Proton 脚本`、`Compat 前缀`。
+
+#### 粉屏修复：原生/Windows 着色器自动切换
+
+原生模式会把 `Sinmai_Data` 里的 Unity 着色器资产原地改成 Linux GLSL，并留下
+`.maimai-native-shaders-patched` 标记与 `.orig` 原始备份。Proton/Wine 走 D3D11，
+不能读取这些 GLSL 资产，否则会显示粉屏。启动器会在每次启动时自动切换：
+
+- **启动 Proton 或 Wine**：如果检测到原生 Shader 标记，从 `.orig` 还原
+  `unity_builtin_extra`、`unity default resources`、`globalgamemanagers.assets`、
+  `resources.assets`，移除标记，并停用 `LinuxQrFix.dll`、恢复 `AdxHidIoMod.dll`。
+- **启动 Linux 原生**：如果当前是 Windows 原始着色器，调用核心包的
+  `tools/patch_game.py` 重新转译，写入标记，并切回 `LinuxQrFix.dll`。
+
+因此同一个游戏目录可以在 Proton/Wine 和原生模式之间来回切换。原始 `.orig`
+备份始终保留；没有 `.orig` 时，如果再次需要转译会提示先恢复游戏文件。
+如果手工切换资产导致状态不一致，启动前准备阶段会修正或给出明确错误。
+
+启动时会：
+
+1. 确认 `start.bat`、`Package/Sinmai.exe` 与 Proton 脚本存在。
+2. 将 `pfx/dosdevices/y:` 指向 `<游戏目录>/Package`（可通过选项关闭）。
+3. 设置 `STEAM_COMPAT_CLIENT_INSTALL_PATH`、`STEAM_COMPAT_DATA_PATH`、`STEAM_COMPAT_APP_ID`。
+4. 设置与既有桌面脚本一致的 `WINEDLLOVERRIDES`、`WINEDEBUG`、`OPENSSL_ia32cap`。
+5. 执行 `proton run cmd.exe /c start.bat`。
+
+### Wine
+
+配置项：`游戏目录`、`Wine 可执行文件`、`Wine 前缀`。启动时设置 `WINEPREFIX` 与相同的 DLL override，执行 `wine cmd.exe /c start.bat`，同样支持修复 `Y:` 映射。
+
+## 界面操作
+
+- 侧边栏切换 `Proton` / `Wine` / `Linux 原生`，以及 `启动配置` / `运行日志`。
+- 右侧卡片填写路径并自动保存；左侧实时检查配置，错误字段会标红。
+- 点“启动游戏”后界面先显示“启动中…”，并每秒检查真正的游戏进程（`Sinmai.exe` /
+  `Sinmai.x86_64` / `amdaemon.exe`）。检测到后才会显示“运行中”，不会把只有
+  Proton/Wine 包装进程存活误判成游戏已启动。
+- 若启动进程已退出但始终没有出现游戏进程，会提示“启动失败：未检测到游戏进程”。
+- 启动前如果检测到外部已在运行的 Sinmai / amdaemon 进程，会提示 PID 并阻止重复启动。
+- 启动后界面会锁定配置、实时显示输出，完整日志写入状态目录。
+- 游戏运行时可点“停止游戏”，会终止该次启动的进程组；兼容层同时请求 `wineserver -k`。
+- 若 Aime 登录提示“该 Aime 正在使用中或上次未正常登出”，等待约 15 分钟让服务器释放会话
+  后再试；启动器停止游戏时也会请求兼容层正常关闭。
+- “运行日志”页可以清空显示或打开日志目录。
+- 关闭窗口时若游戏仍在运行，会询问“停止游戏并退出 / 仅关闭窗口 / 取消”。
+
+快捷键：`Ctrl+Enter` 启动，`Esc` 停止，`Ctrl+1/2/3` 切换模式，`Alt+1/2` 切换配置/日志页。
+
+配置保存在 `${XDG_CONFIG_HOME:-~/.config}/maimai-launcher/config.json`，日志保存在 `${XDG_STATE_HOME:-~/.local/state}/maimai-launcher/logs/`。
+
+## Apple 设计风格
+
+界面遵循 `emilkowalski/skills` 中 `apple-design` 的原则实现：
+
+- **侧边栏 + 主内容区**的 macOS 式布局，导航项带线性图标和选中态。
+- **材质与层级**：浅灰背景、白色圆角卡片、细描边与柔和阴影；内容是主层，导航在侧。
+- **排版**：优先使用系统 SF Pro 字体栈，并回退到 Noto Sans CJK SC；大标题收紧字距，正文保持易读行距。
+- **色彩**：系统蓝作为唯一主强调色；成功、警告、错误状态使用 Apple 系统色并配文字说明，不只靠颜色表达。
+- **反馈**：按下即变色、无入场动画；高频操作不添加装饰性动效；禁用态、焦点态清晰可见。
+- **自适应**：窗口缩小到 980×660 时字段行不溢出，检查列表可滚动。
+- **深色模式**：跟随系统配色（也可用 `MAIMAI_LAUNCHER_THEME=dark/light` 指定），使用对应的背景、卡片、文字与控件颜色。
+
+## 界面预览
+
+`screenshots/` 下有当前显卡与字体环境下的真实 X11 截图：
+
+- `apple-01-proton.png`：Proton 模式
+- `apple-02-wine.png`：Wine 模式
+- `apple-03-native.png`：Linux 原生模式
+- `apple-04-log-empty.png`：空日志页
+- `apple-05-running.png`：模拟运行中
+- `apple-06-log.png`：模拟运行日志
+- `apple-07-small.png`：1020×700 小窗口
+
+## 与上游的关系
+
+- **`clpsys/sinmai-linux-native`**（合并主干）：原生 Linux Unity 运行层、`run_game.sh` 启动约定、Mono/LD 路径、Cake HTTP 加密、网络认证、Aime 模拟、热键与日志约定。
+- **`mimiaomc/maimai-linux`**（已合并入核心包）：`libCake.so` 构建项、Shader 转译、ANDAEMON/CRI 适配与运行时打包脚本。核心源码统一放在独立项目 [`clpsys/sinmai-linux-native`](https://github.com/clpsys/sinmai-linux-native)，启动器单独维护在本仓库。
+- 桌面脚本 `SDEZ_1.66.sh`（Proton）与 `SDEZ_1.66-Linux-Native.sh`：Proton 路径、环境变量与原生启动入口的既有约定。
+
+## 测试
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+测试覆盖配置往返与容错、目录自动检测、Y: 映射、三种启动计划与命令/环境、子进程输出与停止。

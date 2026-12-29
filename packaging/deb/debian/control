@@ -1,0 +1,16 @@
+Source: maimai-launcher
+Section: games
+Priority: optional
+Maintainer: maimai-launcher maintainers <maintainers@maimai-launcher.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/clpsys/maimai-launcher
+Rules-Requires-Root: no
+
+Package: maimai-launcher
+Architecture: all
+Depends: python3 (>= 3.10), python3-pyqt6
+Description: 舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器
+ 图形化配置和启动舞萌 DX（Sinmai）的 Linux 启动器，支持
+ Steam Proton、独立 Wine 前缀与 Linux 原生 Unity 三种启动方式。
+ 原生运行所需的独立核心包、游戏文件与 Unity 运行时需另行安装。

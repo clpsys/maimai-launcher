@@ -1,0 +1,120 @@
+# Maintainer: maimai-launcher contributors
+# Arch Linux 打包：只安装启动器（GUI、入口脚本与图标）。
+# 原生核心包 maimai-native-core、Unity 运行时和游戏文件由用户另行安装。
+
+pkgname=maimai-launcher
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器"
+arch=('any')
+url="https://github.com/clpsys/maimai-launcher"
+license=('GPL-3.0-or-later')
+depends=('python-pyqt6')
+makedepends=('git')
+_desktop_sha256='e5726f70887f00c4169b6a0c71e63359b1b7d1a85f8f12f18c41e2ec3c5c9732'
+source=(
+  "git+https://github.com/clpsys/maimai-launcher.git#tag=v${pkgver}"
+  "maimai-launcher.desktop"
+)
+sha256sums=('SKIP' "$_desktop_sha256")
+
+# 如需改用已发布的源码归档（例如 release v0.1.1 的 tar.zst / tar.gz），
+# 在打包前把下面的开关改为 1 并填写 SOURCE_ARCHIVE_URL 与实测的 sha256：
+#   SOURCE_ARCHIVE_URL="https://github.com/clpsys/maimai-launcher/releases/download/v${pkgver}/maimai-launcher-${pkgver}.tar.zst"
+#   SOURCE_ARCHIVE_SHA256="<sha256sum 实测值>"
+# 或者直接运行 packaging/arch/update-sums.sh <归档路径> 生成校验值片段。
+SOURCE_ARCHIVE_URL="${MAIMAI_LAUNCHER_SOURCE_URL:-}"
+SOURCE_ARCHIVE_SHA256="${MAIMAI_LAUNCHER_SOURCE_SHA256:-}"
+if [[ -n $SOURCE_ARCHIVE_URL ]]; then
+  if [[ -z $SOURCE_ARCHIVE_SHA256 ]]; then
+    printf 'MAIMAI_LAUNCHER_SOURCE_SHA256 为空：请用 sha256sum 计算归档校验值。\n' >&2
+    return 1 2>/dev/null || exit 1
+  fi
+  source=("$SOURCE_ARCHIVE_URL" "maimai-launcher.desktop")
+  sha256sums=("$SOURCE_ARCHIVE_SHA256" "$_desktop_sha256")
+fi
+
+prepare() {
+  # git 源的解包目录；归档源则按 source 数组中的文件名推导。
+  local srcroot
+  srcroot="$(find_launcher_root "$srcdir")"
+  printf 'launcher source root: %s\n' "$srcroot"
+}
+
+build() {
+  # 纯 Python/Qt 包，无需编译步骤；保留此函数便于 makepkg 流程和后续扩展。
+  :
+}
+
+check() {
+  local srcroot
+  srcroot="$(find_launcher_root "$srcdir")"
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$srcroot/src" \
+    python3 -m unittest discover -s "$srcroot/tests"
+}
+
+package() {
+  local srcroot
+  srcroot="$(find_launcher_root "$srcdir")"
+
+  install -d "$pkgdir/usr/lib/maimai-launcher"
+  install -d "$pkgdir/usr/bin"
+  install -d "$pkgdir/usr/share/applications"
+  install -d "$pkgdir/usr/share/icons/hicolor/scalable/apps"
+
+  # 启动器源码与包内资源（不包含 tests、screenshots 与原生核心包）。
+  install -d "$pkgdir/usr/lib/maimai-launcher/src"
+  cp -a "$srcroot/src/." "$pkgdir/usr/lib/maimai-launcher/src/"
+  find "$pkgdir/usr/lib/maimai-launcher/src" \
+    \( -name '__pycache__' -o -name '*.pyc' -o -name '*.pyo' \) \
+    -prune -exec rm -rf {} +
+
+  # 入口脚本按自身位置定位 src/，直接复用仓库脚本。
+  install -Dm755 "$srcroot/maimai-launcher" \
+    "$pkgdir/usr/lib/maimai-launcher/maimai-launcher"
+
+  # 应用菜单与图标：桌面文件使用 /usr/bin 入口和系统图标主题。
+  install -Dm644 "$srcdir/maimai-launcher.desktop" \
+    "$pkgdir/usr/share/applications/maimai-launcher.desktop"
+  install -Dm644 "$srcroot/assets/icon.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/maimai-launcher.svg"
+  install -Dm644 "$srcroot/LICENSE" \
+    "$pkgdir/usr/share/licenses/maimai-launcher/LICENSE"
+
+  # assets/ 仍随启动器安装，保持与仓库 install.sh 和桌面文件的路径约定一致。
+  install -d "$pkgdir/usr/lib/maimai-launcher/assets"
+  cp -a "$srcroot/assets/." "$pkgdir/usr/lib/maimai-launcher/assets/"
+
+  ln -s ../lib/maimai-launcher/maimai-launcher \
+    "$pkgdir/usr/bin/maimai-launcher"
+}
+
+# 在 $srcdir 中定位启动器根目录，兼容三种来源：
+#   1) 当前仓库根（启动器项目根，含 src/ 与 .git）
+#   2) 归档含启动器顶层目录：$srcdir/maimai-launcher-<ver>/
+#   3) 归档直接把启动器内容放在 $srcdir 根
+find_launcher_root() {
+  local dir candidate found=""
+  for candidate in \
+    "$1/maimai-launcher/maimai-launcher" \
+    "$1/maimai-launcher" \
+    "$1"; do
+    if [[ -f $candidate ]]; then
+      found="${candidate%/maimai-launcher}"
+      break
+    fi
+  done
+  if [[ -z $found ]]; then
+    for dir in "$1"/*; do
+      if [[ -f $dir/src/maimai_launcher/__init__.py ]]; then
+        found="$dir"
+        break
+      fi
+    done
+  fi
+  if [[ -z $found || ! -f $found/src/maimai_launcher/__init__.py ]]; then
+    printf '找不到启动器源码根目录（需要 src/maimai_launcher/__init__.py）。\n' >&2
+    return 1
+  fi
+  printf '%s\n' "$found"
+}

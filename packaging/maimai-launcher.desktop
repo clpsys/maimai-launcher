@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=舞萌启动器
+Name[en]=Maimai Launcher
+Comment=管理 Wine/Proton 与 Linux 原生 Unity 的舞萌启动方式
+Exec=/usr/local/lib/maimai-launcher/maimai-launcher %U
+Icon=/usr/local/lib/maimai-launcher/assets/icon.svg
+Terminal=false
+Categories=Game;
+Keywords=maimai;舞萌;Proton;Wine;Unity;
+StartupNotify=true
+StartupWMClass=maimai-launcher
