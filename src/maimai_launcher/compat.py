@@ -152,6 +152,8 @@ def core_package_candidates() -> list[Path]:
         [
             Path.cwd(),
             Path.home() / "maimai-native-core",
+            Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
+            / "maimai-launcher",
         ]
     )
     env_core = os.environ.get("MAIMAI_NATIVE_CORE", "").strip()

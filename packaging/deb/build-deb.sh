@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # 构建 maimai-launcher 的 Debian/Ubuntu 系统级安装包。
 # 用法：bash packaging/deb/build-deb.sh
-# 可选环境变量：VERSION（默认 0.1.1）、DIST_DIR、KEEP_STAGE。
+# 可选环境变量：VERSION（默认 0.1.2）、DIST_DIR、KEEP_STAGE。
 set -euo pipefail
 
 PACKAGING_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd -P "$PACKAGING_DIR/../.." && pwd)"
-VERSION="${VERSION:-0.1.1}"
+VERSION="${VERSION:-0.1.2}"
 PACKAGE_NAME="maimai-launcher"
 DIST_DIR="${DIST_DIR:-$REPO_DIR/dist}"
 ARCH="all"

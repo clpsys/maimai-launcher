@@ -47,6 +47,14 @@ from .compat import (
     unity_support_present,
 )
 from .models import AppConfig, CheckResult, has_errors
+from .core_download import (
+    CORE_DOWNLOAD_SHA256,
+    CORE_DOWNLOAD_URL,
+    CORE_DOWNLOAD_VERSION,
+    CoreDownloadError,
+    default_core_dir,
+    download_core_package,
+)
 from .netcard import (
     DEFAULT_AIMEDB_PORT,
     NetConfig,
@@ -252,6 +260,10 @@ class _ProbeBridge(QObject):
     done = pyqtSignal(bool, str)
 
 
+class _CoreDownloadBridge(QObject):
+    done = pyqtSignal(bool, str)
+
+
 class LauncherWindow(QMainWindow):
     def __init__(self, config_path: Optional[Path] = None) -> None:
         super().__init__()
@@ -283,6 +295,9 @@ class LauncherWindow(QMainWindow):
         self._bridge.game_exited.connect(self._on_game_exit)
         self._probe_bridge = _ProbeBridge(self)
         self._probe_bridge.done.connect(self._on_probe_done)
+        self._core_bridge = _CoreDownloadBridge(self)
+        self._core_bridge.done.connect(self._on_core_download_done)
+        self._core_downloading = False
 
         self._save_timer = QTimer(self)
         self._save_timer.setSingleShot(True)
@@ -1307,6 +1322,11 @@ class LauncherWindow(QMainWindow):
                 self._show_network_page()
                 return
         mode, engine = MODE_ORDER[index]
+        if (mode, engine) == ("native", "native") and find_core_package() is None:
+            if not self._confirm_core_download():
+                self._notice_override = ("未切换到原生模式：缺少核心包", "warn")
+                self._refresh()
+                return
         if (self.config.mode, self.config.engine) != (mode, engine):
             self.config.mode = mode
             self.config.engine = engine
@@ -1790,6 +1810,59 @@ class LauncherWindow(QMainWindow):
         self._notice_override = ("正在等待游戏进程出现…", "run")
         self._append_log_line("[启动器] 正在等待 Sinmai / amdaemon 进程出现…")
         self._flush_log()
+        self._refresh()
+
+    def _confirm_core_download(self) -> bool:
+        """原生模式缺少核心包时，弹窗让用户确认是否下载。"""
+        target = default_core_dir()
+        box = QMessageBox(self)
+        box.setWindowTitle("缺少原生核心包")
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setText(
+            f"未找到原生核心包，是否从 {CORE_DOWNLOAD_URL} 下载 {CORE_DOWNLOAD_VERSION}？"
+        )
+        box.setInformativeText(
+            f"下载位置：{target}\n校验：SHA256 {CORE_DOWNLOAD_SHA256[:16]}…\n"
+            "核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；"
+            "下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。"
+            "下载完成后不会自动启动游戏。"
+        )
+        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        answer = box.exec()
+        if answer != QMessageBox.StandardButton.Yes:
+            return False
+        if self._core_downloading:
+            return True
+        self._core_downloading = True
+        self._notice_override = ("正在下载原生核心包…", "run")
+        self._append_log_line(f"[启动器] 开始下载核心包：{CORE_DOWNLOAD_URL}")
+        self._refresh()
+
+        def worker() -> None:
+            try:
+                path = download_core_package()
+            except CoreDownloadError as exc:
+                self._core_bridge.done.emit(False, str(exc))
+            except Exception as exc:  # 下载线程必须把错误交回界面，避免静默卡住。
+                self._core_bridge.done.emit(False, f"下载核心包失败：{exc}")
+            else:
+                self._core_bridge.done.emit(True, str(path))
+
+        threading.Thread(target=worker, name="maimai-core-download", daemon=True).start()
+        return True
+
+    def _on_core_download_done(self, ok: bool, message: str) -> None:
+        self._core_downloading = False
+        if not ok:
+            self._notice_override = (f"核心包下载失败：{message}", "error")
+            self._append_log_line(f"[启动器] 核心包下载失败：{message}")
+            self._flush_log()
+            self._refresh()
+            return
+        self._append_log_line(f"[启动器] 核心包已下载：{message}")
+        self._flush_log()
+        self._notice_override = ("核心包已下载：原生模式可以继续配置", "ok")
         self._refresh()
 
     def _poll_game_status(self) -> None:
