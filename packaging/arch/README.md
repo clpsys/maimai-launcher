@@ -15,7 +15,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-生成的包名为 `maimai-launcher-0.1.3-1-any.pkg.tar.zst`（包内版本来自 `pkgver`，
+生成的包名为 `maimai-launcher-0.1.3-2-any.pkg.tar.zst`（包内版本来自 `pkgver`，
 与启动器代码里的 `__version__` 是否同步取决于上游发布时是否更新该字段）。
 
 也可以只构建、不安装：
@@ -27,7 +27,7 @@ makepkg
 构建完成后用 `namcap` 检查依赖与文件权限（需安装 `namcap`）：
 
 ```bash
-namcap maimai-launcher-0.1.3-1-any.pkg.tar.zst
+namcap maimai-launcher-0.1.3-2-any.pkg.tar.zst
 ```
 
 ## 源码来源与 checksum

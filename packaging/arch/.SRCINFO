@@ -3,7 +3,7 @@
 pkgbase = maimai-launcher
 	pkgdesc = 舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器
 	pkgver = 0.1.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/clpsys/maimai-launcher
 	arch = any
 	license = GPL-3.0-or-later
