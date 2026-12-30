@@ -1,3 +1,9 @@
+maimai-launcher (0.1.8) unstable; urgency=medium
+
+  * 新增原生运行时包 maimai-native-runtime 与 Unity 运行库自动下载补齐。
+
+ -- maimai-launcher contributors <noreply@localhost>  Tue, 30 Dec 2026 21:00:00 +0800
+
 maimai-launcher (0.1.7) unstable; urgency=medium
 
   * Add Japanese (ja) UI translation; brand names now follow the language:

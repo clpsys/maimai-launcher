@@ -4,7 +4,7 @@ set -euo pipefail
 
 PACKAGING_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd -P "$PACKAGING_DIR/../.." && pwd)"
-VERSION="${VERSION:-0.1.7}"
+VERSION="${VERSION:-0.1.8}"
 DEB="${1:-$REPO_DIR/dist/maimai-launcher_${VERSION}_all.deb}"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/maimai-launcher-smoke.XXXXXX")"
 trap 'rm -rf -- "$TMP"' EXIT

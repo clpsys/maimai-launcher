@@ -3,7 +3,7 @@
 # Run scripts/update-locales.py after changing source strings.
 msgid ""
 msgstr ""
-"Project-Id-Version: maimai-launcher 0.1.7\n"
+"Project-Id-Version: maimai-launcher 0.1.8\n"
 "Report-Msgid-Bugs-To: https://github.com/clpsys/maimai-launcher/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
