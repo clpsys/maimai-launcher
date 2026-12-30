@@ -6,7 +6,7 @@ Project homepage: <https://github.com/clpsys/maimai-launcher>
 
 A complete Linux launcher suite for *maimai DX* (`Sinmai`), with GUI, path detection, three launch modes (Proton, Wine, Linux native) and server/card configuration in one package. The native runtime components, plugins and Unity patch scripts belong to the independent project [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native); the two repositories are maintained and released separately, and the launcher does not copy the core source into its repository.
 
-- **Proton**: runs the Windows version through Steam's compatibility layer. Supports `Proton Experimental` (recommended), other Proton builds and GE-Proton; sets Steam Compat paths, AppID and compatibility prefix automatically, and repairs the `Y:` drive mapping automatically. Uses the game directory's `start.bat` when present and writes a bundled version when missing.
+- **Proton**: runs the Windows version through Steam's compatibility layer. Supports `Proton Experimental` (recommended), `Proton 11.0`, `Proton 10.0`, other Proton builds and GE-Proton; sets Steam Compat paths, AppID and compatibility prefix automatically, and repairs the `Y:` drive mapping automatically. Uses the game directory's `start.bat` when present and writes a bundled version when missing.
 - **Wine**: runs the Windows version through a standalone Wine prefix without Steam.
 - **Linux native**: runs the native Unity runtime deployed by the standalone core package `maimai-native-core/`.
 
@@ -70,9 +70,15 @@ The first launch scans game directories, Steam, Proton and the native Package di
 
 ## Missing components and downloads
 
-### Recommended Proton version
+### Proton compatibility and recommended version
 
-The tested and recommended version is **Proton Experimental on Steam** (Steam AppID `1493710`, version string `experimental-11.0-20261221-x86_64`). The launcher also accepts other Proton versions and GE-Proton and reads the actual version automatically; non-Experimental builds are marked as outside the recommended/verified range but are not blocked.
+Three Proton builds were tested on this machine and completed the full `start.bat` launch flow:
+
+- **Proton Experimental** (`experimental-11.0-20261221-x86_64`): recommended; verified with the normal `start.bat` flow.
+- **Proton 11.0** (`proton-11.0-3-x86_64`): verified in an isolated prefix.
+- **Proton 10.0** (`proton-10.0-4b`): exits midway (exit code 128) on a copy of the original working prefix; it can load the game in a fresh prefix after adding the same VC++ runtime libraries as the main prefix, but the full `start.bat + AMDaemon` flow is not yet confirmed, so it is not recommended as the default.
+
+`Proton 9.0 (Beta)`, `Proton Hotfix` and the other `Proton - Experimental` directory under SteamLibrary are only about 25–33 KB and lack the `proton` script, so they are incomplete installations and were not included in the compatibility tests. The launcher also accepts other Proton versions and GE-Proton and reads the actual version automatically; builds outside the recommended range are flagged as unverified but are not blocked.
 
 - Search for `Proton Experimental` in the Steam library and install it; the script is usually at `~/.local/share/Steam/steamapps/common/Proton - Experimental/proton`.
 - Steam page: <https://store.steampowered.com/app/1493710/Proton_Experimental/>
@@ -167,8 +173,13 @@ Options: `game directory`, `Steam directory`, `Proton script`, `Compat prefix`.
 
 Supported range:
 
-- **Proton Experimental**: recommended; the launcher reads the `version` file automatically and shows the actual version.
-- **Other Proton and GE-Proton**: supported with the same Steam Compat environment variables, with a notice that they are outside the recommended/verified range.
+Test results (this machine):
+
+- **Proton Experimental 11.0**: recommended; the full `start.bat` flow passed, and the launcher reads the `version` file automatically and shows the actual version.
+- **Proton 11.0**: verified in an isolated prefix.
+- **Proton 10.0**: exits midway on a copy of the original working prefix; it loads in a fresh prefix after adding the VC++ runtime libraries, but the full `start.bat + AMDaemon` flow is unconfirmed, so it is not recommended as the default.
+- **Other Proton and GE-Proton**: can be tried with the same Steam Compat environment variables; the launcher notes that they are outside the recommended/verified range.
+- `Proton 9.0 (Beta)`, `Proton Hotfix` and the other Experimental directory under SteamLibrary lack the `proton` script; these are incomplete installations and were not tested.
 
 #### Pink-screen fix: automatic native/Windows shader switching
 

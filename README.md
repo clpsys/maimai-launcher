@@ -6,7 +6,7 @@
 
 面向 *maimai DX*（`Sinmai`）的完整 Linux 启动器套件：界面、路径检测、Proton/Wine/Linux 原生三种启动方式、服务器与卡号配置都在这一套里。原生运行组件、插件和 Unity 补丁脚本属于独立项目 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native)；两个仓库各自维护、各自发布，启动器不会复制一份核心源码到自己的仓库。
 
-- **Proton**：通过 Steam 兼容层运行 Windows 版，支持 `Proton Experimental`（推荐）、其它 Proton 与 GE-Proton；自动设置 Steam Compat 路径、AppID 与兼容前缀，自动修复 `Y:` 盘映射。优先使用游戏目录里的 `start.bat`，缺失时自动写入启动器内置版本。
+- **Proton**：通过 Steam 兼容层运行 Windows 版，支持 `Proton Experimental`（推荐）、`Proton 11.0`、`Proton 10.0`，以及其它 Proton 与 GE-Proton；自动设置 Steam Compat 路径、AppID 与兼容前缀，自动修复 `Y:` 盘映射。优先使用游戏目录里的 `start.bat`，缺失时自动写入启动器内置版本。
 - **Wine**：通过独立 Wine 前缀运行 Windows 版，不经过 Steam。
 - **Linux 原生**：运行独立核心包 `maimai-native-core/` 部署出的原生 Unity 运行时。
 
@@ -74,9 +74,15 @@ PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `
 
 ## 缺失组件与下载
 
-### Proton 推荐版本
+### Proton 兼容性与推荐版本
 
-当前验证和推荐的是 **Steam 上的 Proton Experimental**（Steam AppID `1493710`，版本串 `experimental-11.0-20261221-x86_64`）。启动器同时接受其他 Proton 版本和 GE-Proton，并自动读取实际版本号；非 Experimental 系列会提示未列入推荐验证范围，但不会被阻止。
+当前本机实测并通过 `start.bat` 完整启动流程的 Proton 有三个：
+
+- **Proton Experimental**（`experimental-11.0-20261221-x86_64`）：推荐版本，使用正常 `start.bat` 流程验证通过。
+- **Proton 11.0**（`proton-11.0-3-x86_64`）：在隔离前缀中验证通过。
+- **Proton 10.0**（`proton-10.0-4b`）：在原工作前缀的副本上会中途退出（退出码 128）；在全新前缀并补齐与主前缀相同的 VC++ 运行库后可以加载游戏，但完整的 `start.bat + AMDaemon` 流程尚未确认，暂不建议作为默认版本。
+
+`Proton 9.0 (Beta)`、`Proton Hotfix` 以及 SteamLibrary 中的另一份 `Proton - Experimental` 只有约 25–33 KB，缺少 `proton` 脚本，属于不完整安装，未纳入兼容性验证。启动器同时接受其他 Proton 版本和 GE-Proton，并自动读取实际版本号；非推荐系列会提示未列入验证范围，但不会被阻止。
 
 - 在 Steam 库中搜索 `Proton Experimental` 并安装；安装后脚本通常位于 `~/.local/share/Steam/steamapps/common/Proton - Experimental/proton`。
 - Steam 页面：<https://store.steampowered.com/app/1493710/Proton_Experimental/>
@@ -171,8 +177,13 @@ make tools
 
 支持范围：
 
-- **Proton Experimental**：推荐版本，启动器会自动读取 `version` 文件并显示实际版本。
-- **其他 Proton 与 GE-Proton**：同样可用，启动器按同一套 Steam Compat 环境变量运行，并提示未列入推荐验证范围。
+实测结果（本机）：
+
+- **Proton Experimental 11.0**：推荐版本，`start.bat` 完整流程验证通过；启动器会自动读取 `version` 文件并显示实际版本。
+- **Proton 11.0**：隔离前缀验证通过。
+- **Proton 10.0**：原工作前缀副本上中途退出；全新前缀补齐 VC++ 运行库后可以加载，但完整 `start.bat + AMDaemon` 流程未确认，暂不建议作为默认版本。
+- **其他 Proton 与 GE-Proton**：可以尝试，启动器按同一套 Steam Compat 环境变量运行，并提示未列入推荐验证范围。
+- `Proton 9.0 (Beta)`、`Proton Hotfix` 及 SteamLibrary 中的另一份 Experimental 目录缺少 `proton` 脚本，属于不完整安装，未测试。
 
 #### 粉屏修复：原生/Windows 着色器自动切换
 
