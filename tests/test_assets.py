@@ -166,6 +166,28 @@ class AssetSwitchTests(unittest.TestCase):
             with self.assertRaises(AssetSwitchError):
                 ensure_native_assets(self.package)
 
+    def test_ensure_native_restores_linux_plugin_dir_before_core_check(self) -> None:
+        # Proton 启动会把 Plugins/x86_64 与 LinuxQrFix 停用；即使没有核心包，
+        # 原生启动前也必须先恢复这些 Linux 适配库，避免它们永久停在 disabled。
+        # 先让 Shader 回到 Windows 原始状态，这样原生启动会走到“缺少核心包”分支。
+        (self.package / NATIVE_SHADER_MARKER).unlink()
+        for rel in SHADER_ASSETS:
+            original = self.package / f"{rel}.orig"
+            (self.package / rel).write_bytes(original.read_bytes())
+        (self.package / "Sinmai_Data/Plugins/x86_64").rename(
+            self.package / "Sinmai_Data/Plugins/x86_64.linux-disabled"
+        )
+        mods = self.package / "Mods"
+        (mods / "LinuxQrFix.dll").rename(mods / "LinuxQrFix.dll.linux-disabled")
+        (mods / "ADXHIDIOMod.dll.windows-disabled").rename(mods / "ADXHIDIOMod.dll")
+        with mock.patch("maimai_launcher.assets.find_core_package", return_value=None):
+            with self.assertRaises(AssetSwitchError):
+                ensure_native_assets(self.package)
+        self.assertTrue((self.package / "Sinmai_Data/Plugins/x86_64").is_dir())
+        self.assertFalse((self.package / "Sinmai_Data/Plugins/x86_64.linux-disabled").exists())
+        self.assertTrue((mods / "LinuxQrFix.dll").is_file())
+        self.assertFalse((mods / "LinuxQrFix.dll.linux-disabled").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,7 +21,7 @@ eval "$(bash -c '
   declare -p pkgname pkgver pkgrel arch depends makedepends license url source sha256sums
 ' _ "$here/PKGBUILD")"
 [[ $pkgname == maimai-launcher ]] || fail "pkgname=$pkgname"
-[[ $pkgver == 0.1.2 ]] || fail "pkgver=$pkgver"
+[[ $pkgver == 0.1.3 ]] || fail "pkgver=$pkgver"
 [[ $pkgrel == 1 ]] || fail "pkgrel=$pkgrel"
 [[ ${arch[*]} == any ]] || fail "arch=${arch[*]}"
 [[ ${depends[*]} == python-pyqt6 ]] || fail "depends=${depends[*]}"

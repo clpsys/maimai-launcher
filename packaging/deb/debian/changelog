@@ -1,3 +1,11 @@
+maimai-launcher (0.1.3) unstable; urgency=medium
+
+  * Restore Linux native plugins and LinuxQrFix before shader/core checks
+    when starting in native mode, so Proton/Wine switching never leaves the
+    Linux adaptation libraries permanently disabled.
+
+ -- maimai-launcher maintainers <maintainers@maimai-launcher.invalid>  Wed, 30 Dec 2026 13:10:00 +0800
+
 maimai-launcher (0.1.2) unstable; urgency=medium
 
   * Native mode: confirm and automatically download the sinmai-linux-native

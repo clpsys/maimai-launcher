@@ -158,10 +158,11 @@ def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> lis
     package = Path(package)
     notes: list[str] = []
     marker = package / NATIVE_SHADER_MARKER
+    # 原生运行所需的目录/Mod 切换独立于 Shader 状态：即使尚未转译或
+    # 缺少核心包，只要游戏目录里存在原生适配库，就先恢复它们。
+    _switch_plugin_dir(package, to_windows=False, notes=notes)
+    _switch_mods(package, to_windows=False, notes=notes)
     if shader_assets_are_patched(package):
-        # 原生模式仍要确保 Windows-only Mod 不干扰。已有标记时只做低成本检查。
-        _switch_plugin_dir(package, to_windows=False, notes=notes)
-        _switch_mods(package, to_windows=False, notes=notes)
         return notes
     if marker.is_file():
         # 标记存在但 live 资产已与 .orig 相同（例如手动还原过），说明标记过期。
@@ -210,6 +211,4 @@ def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> lis
     # patch_game 成功后会写出 GLSL 资产；标记必须最后写入。
     (package / NATIVE_SHADER_MARKER).touch()
     notes.append("已完成原生 Shader 转译")
-    _switch_plugin_dir(package, to_windows=False, notes=notes)
-    _switch_mods(package, to_windows=False, notes=notes)
     return notes
