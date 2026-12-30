@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -uo pipefail
 
 cd "$(dirname "$0")"
 GAME_DIR="$PWD"
@@ -60,4 +60,12 @@ fi
 log_info "输出日志: $LOG_FILE"
 printf '%s%s%s\n' "$CLR_DIM" "------------------------------------------------------------" "$CLR_RESET"
 
-"$PLAYER" -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920 --melonloader.disablestartscreen "$@" 2>&1 | tee "$LOG_FILE"
+SCREEN_ARGS=(-force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920)
+if [ -n "${MAIMAI_SCREEN_ARGS:-}" ]; then
+    # 允许用环境变量覆盖屏幕参数，例如 "-screen-fullscreen 0 -screen-width 720 -screen-height 1280"
+    read -r -a SCREEN_ARGS <<< "$MAIMAI_SCREEN_ARGS"
+fi
+
+"$PLAYER" "${SCREEN_ARGS[@]}" --melonloader.disablestartscreen "$@" 2>&1 | tee "$LOG_FILE"
+# 管道退出码取 PIPESTATUS[0]，否则 tee 成功会把游戏崩溃掩盖成 0。
+exit "${PIPESTATUS[0]}"

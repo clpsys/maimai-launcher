@@ -84,6 +84,32 @@ class BundledScriptTests(unittest.TestCase):
         )
         self.assertFalse((self.package / "run_game.sh").exists())
 
+    def test_native_script_forwards_args_and_keeps_exit_code(self) -> None:
+        ensure_native_script(self.package)
+        script = self.package / "run_game.sh"
+        player = self.package / "Sinmai.x86_64"
+        player.write_text(
+            "#!/bin/bash\nprintf 'ARGS:%s\\n' \"$*\"\nexit 7\n", encoding="utf-8"
+        )
+        player.chmod(0o755)
+        import subprocess
+
+        env = {
+            "PATH": "/usr/bin:/bin",
+            "MAIMAI_NO_COLOR": "1",
+            "MAIMAI_LOG_FILE": str(self.root / "out.log"),
+        }
+        result = subprocess.run(
+            [str(script), "--music", "8", "--difficulty", "3"],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=str(self.package),
+        )
+        # 游戏退出码必须透传，不能被 tee 的成功掩盖
+        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+        self.assertIn("--music 8 --difficulty 3", result.stdout)
+
     def test_directory_at_target_is_reported(self) -> None:
         (self.game_root / "start.bat").mkdir()
         with self.assertRaises(BundledScriptError):
