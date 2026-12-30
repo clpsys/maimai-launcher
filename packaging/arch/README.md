@@ -1,9 +1,14 @@
 # Arch Linux 打包
 
 `PKGBUILD` 只安装启动器本身（GUI、入口脚本、桌面文件与图标）。它不包含
-`maimai-native-core` 原生核心包、Unity 运行时或任何游戏数据；启动器会按
-`compat.py` 的候选路径查找核心包，也可以用 `MAIMAI_NATIVE_CORE=/path/to/maimai-native-core`
-指定。
+Unity 运行时或任何游戏数据。原生运行层由 `depends` 里的
+`maimai-native-runtime` 提供（见 `../arch-runtime/`）；启动器会按 `compat.py`
+的候选路径自动找到它，也可以用 `MAIMAI_NATIVE_RUNTIME=/path/to/maimai-native-runtime`
+指定，或保留旧的 `maimai-native-core` 源码树方式（`MAIMAI_NATIVE_CORE=...`）。
+
+首次启动时如果缺少 Unity 运行库，启动器会弹窗确认，从 Unity 官方 CDN 下载
+约 264 MB 的 Linux Playback Support，并在本机给 `LinuxPlayer` 打补丁、部署到
+游戏目录。
 
 ## 构建
 
@@ -15,7 +20,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-生成的包名为 `maimai-launcher-0.1.7-1-any.pkg.tar.zst`（包内版本来自 `pkgver`，
+生成的包名为 `maimai-launcher-0.1.8-1-any.pkg.tar.zst`（包内版本来自 `pkgver`，
 与启动器代码里的 `__version__` 是否同步取决于上游发布时是否更新该字段）。
 
 也可以只构建、不安装：
@@ -27,7 +32,7 @@ makepkg
 构建完成后用 `namcap` 检查依赖与文件权限（需安装 `namcap`）：
 
 ```bash
-namcap maimai-launcher-0.1.7-1-any.pkg.tar.zst
+namcap maimai-launcher-0.1.8-1-any.pkg.tar.zst
 ```
 
 ## 源码来源与 checksum
@@ -46,16 +51,16 @@ source=("git+https://github.com/clpsys/maimai-launcher.git#tag=v${pkgver}" "maim
 sha256sums=('SKIP' '<桌面文件的 sha256>')
 ```
 
-这要求仓库已经推送 `v0.1.7` tag（本轮发布已创建 v0.1.7）。若 tag 尚未推送，先推送 tag，
+这要求仓库已经推送 `v0.1.8` tag（本轮发布已创建 v0.1.8）。若 tag 尚未推送，先推送 tag，
 或者在打包前修改 `pkgver`/`source` 指向已存在的标签。git 以完整 clone 方式由 makepkg
 管理，`sha256sums=('SKIP')` 是 git 源的正常写法。
 
 如需改用固定源码归档（例如 release 提供的
-`maimai-launcher-0.1.7.tar.zst` 或 `tar.gz`），在运行 `makepkg` 时导出：
+`maimai-launcher-0.1.8.tar.zst` 或 `tar.gz`），在运行 `makepkg` 时导出：
 
 ```bash
-export MAIMAI_LAUNCHER_SOURCE_URL="https://github.com/clpsys/maimai-launcher/releases/download/v0.1.7/maimai-launcher-0.1.7.tar.zst"
-export MAIMAI_LAUNCHER_SOURCE_SHA256="$(sha256sum /path/to/maimai-launcher-0.1.7.tar.zst | awk '{print $1}')"
+export MAIMAI_LAUNCHER_SOURCE_URL="https://github.com/clpsys/maimai-launcher/releases/download/v0.1.8/maimai-launcher-0.1.8.tar.zst"
+export MAIMAI_LAUNCHER_SOURCE_SHA256="$(sha256sum /path/to/maimai-launcher-0.1.8.tar.zst | awk '{print $1}')"
 makepkg -si
 ```
 
@@ -64,11 +69,11 @@ makepkg -si
 片段：
 
 ```bash
-./update-sums.sh /path/to/maimai-launcher-0.1.7.tar.zst
+./update-sums.sh /path/to/maimai-launcher-0.1.8.tar.zst
 ```
 
 归档解包目录会被自动识别：既支持旧仓库根的 `maimai-launcher/` + `maimai-native-core/`
-嵌套布局，也支持只含启动器的 `maimai-launcher-0.1.7/` 或直接把启动器文件放在归档
+嵌套布局，也支持只含启动器的 `maimai-launcher-0.1.8/` 或直接把启动器文件放在归档
 根下的布局。最终以发布归档实际内容为准。
 
 `.SRCINFO` 是手工维护的，**未经 makepkg 验证**；修改 `PKGBUILD` 后应重新生成：

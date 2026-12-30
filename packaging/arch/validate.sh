@@ -21,10 +21,10 @@ eval "$(bash -c '
   declare -p pkgname pkgver pkgrel arch depends makedepends license url source sha256sums
 ' _ "$here/PKGBUILD")"
 [[ $pkgname == maimai-launcher ]] || fail "pkgname=$pkgname"
-[[ $pkgver == 0.1.7 ]] || fail "pkgver=$pkgver"
+[[ $pkgver == 0.1.8 ]] || fail "pkgver=$pkgver"
 [[ $pkgrel == 1 ]] || fail "pkgrel=$pkgrel"
 [[ ${arch[*]} == any ]] || fail "arch=${arch[*]}"
-[[ ${depends[*]} == python-pyqt6 ]] || fail "depends=${depends[*]}"
+[[ ${depends[*]} == "python-pyqt6 maimai-native-runtime" ]] || fail "depends=${depends[*]}"
 [[ ${source[0]} == "git+https://github.com/clpsys/maimai-launcher.git#tag=v${pkgver}" ]] || fail "source[0]=${source[0]}"
 [[ ${source[1]} == maimai-launcher.desktop ]] || fail "source[1]=${source[1]}"
 [[ ${sha256sums[0]} == SKIP ]] || fail "sha256sums[0]=${sha256sums[0]}"

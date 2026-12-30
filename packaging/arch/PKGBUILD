@@ -19,7 +19,7 @@ source=(
 )
 sha256sums=('SKIP' "$_desktop_sha256")
 
-# 如需改用已发布的源码归档（例如 release v0.1.7 的 tar.zst / tar.gz），
+# 如需改用已发布的源码归档（例如 release v0.1.8 的 tar.zst / tar.gz），
 # 在打包前把下面的开关改为 1 并填写 SOURCE_ARCHIVE_URL 与实测的 sha256：
 #   SOURCE_ARCHIVE_URL="https://github.com/clpsys/maimai-launcher/releases/download/v${pkgver}/maimai-launcher-${pkgver}.tar.zst"
 #   SOURCE_ARCHIVE_SHA256="<sha256sum 实测值>"
