@@ -2,14 +2,15 @@
 # Regenerate it after editing PKGBUILD (for example with makepkg --printsrcinfo > .SRCINFO).
 pkgbase = maimai-launcher
 	pkgdesc = 舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/clpsys/maimai-launcher
 	arch = any
 	license = GPL-3.0-or-later
 	depends = python-pyqt6
+	depends = maimai-native-runtime
 	makedepends = git
-	source = git+https://github.com/clpsys/maimai-launcher.git#tag=v0.1.7
+	source = git+https://github.com/clpsys/maimai-launcher.git#tag=v0.1.8
 	source = maimai-launcher.desktop
 	sha256sums = SKIP
 	sha256sums = e8c5c223bc88ae9c8007475b4be89b12fc4e0aed9d57578a4c6e17aa34864d71
