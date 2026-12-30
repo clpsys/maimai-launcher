@@ -9,7 +9,7 @@ Rules-Requires-Root: no
 
 Package: maimai-launcher
 Architecture: all
-Depends: python3 (>= 3.10), python3-pyqt6
+Depends: python3 (>= 3.10), python3-pyqt6, maimai-native-runtime
 Description: 舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器
  图形化配置和启动舞萌 DX（Sinmai）的 Linux 启动器，支持
  Steam Proton、独立 Wine 前缀与 Linux 原生 Unity 三种启动方式。

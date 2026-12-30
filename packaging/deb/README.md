@@ -19,6 +19,12 @@ dist/maimai-launcher_0.1.8_all.deb
 dist/maimai-launcher_0.1.8_all.deb.sha256
 ```
 
+## 依赖
+
+`Depends` 里除 `python3` 与 `python3-pyqt6` 外还有 `maimai-native-runtime`，
+即原生运行层（见 `../deb-runtime/`）。装启动器时一并装它，启动器才能自动找到
+`/usr/lib/maimai-native-runtime/`。
+
 ## 安装内容
 
 ```text
