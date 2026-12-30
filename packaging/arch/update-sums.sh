@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 为 release 源码归档生成 PKGBUILD 用的 source/sha256sums 片段。
-# 用法：./update-sums.sh /path/to/maimai-launcher-0.1.4.tar.zst [URL]
+# 用法：./update-sums.sh /path/to/maimai-launcher-0.1.5.tar.zst [URL]
 set -euo pipefail
 
 if (($# < 1)); then
@@ -17,7 +17,7 @@ fi
 
 name=$(basename "$archive")
 if [[ -z $url ]]; then
-    url="https://github.com/clpsys/maimai-launcher/releases/download/v0.1.4/${name}"
+    url="https://github.com/clpsys/maimai-launcher/releases/download/v0.1.5/${name}"
 fi
 
 sum=$(sha256sum "$archive" | awk '{print $1}')

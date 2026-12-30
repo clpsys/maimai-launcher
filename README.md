@@ -1,8 +1,10 @@
 # 舞萌启动器
 
+项目主页：<https://github.com/clpsys/maimai-launcher>
+
 面向 *maimai DX*（`Sinmai`）的完整 Linux 启动器套件：界面、路径检测、Proton/Wine/Linux 原生三种启动方式、服务器与卡号配置都在这一套里。原生运行组件、插件和 Unity 补丁脚本属于独立项目 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native)；两个仓库各自维护、各自发布，启动器不会复制一份核心源码到自己的仓库。
 
-- **Proton**：通过 Steam `Proton Experimental` 运行 Windows 版，优先使用游戏目录里的 `start.bat`，缺失时自动写入启动器内置版本。
+- **Proton**：通过 Steam 兼容层运行 Windows 版，支持 `Proton Experimental`（推荐）、其它 Proton 与 GE-Proton；自动设置 Steam Compat 路径、AppID 与兼容前缀，自动修复 `Y:` 盘映射。优先使用游戏目录里的 `start.bat`，缺失时自动写入启动器内置版本。
 - **Wine**：通过独立 Wine 前缀运行 Windows 版，不经过 Steam。
 - **Linux 原生**：运行独立核心包 `maimai-native-core/` 部署出的原生 Unity 运行时。
 
@@ -48,10 +50,10 @@ sudo dnf install python3-qt6
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.4_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.5_all.deb
 ```
 
-或直接 `sudo dpkg -i dist/maimai-launcher_0.1.4_all.deb` 后补装依赖。deb 会把启动器装到
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.5_all.deb` 后补装依赖。deb 会把启动器装到
 `/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面菜单与图标目录；见
 [packaging/deb/README.md](packaging/deb/README.md)。
 
@@ -62,7 +64,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.4` tag，也支持通过
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.5` tag，也支持通过
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
 [packaging/arch/README.md](packaging/arch/README.md)。
 
@@ -72,13 +74,13 @@ PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `
 
 ### Proton 推荐版本
 
-本机与旧桌面启动脚本验证的是 **Steam 上的 Proton Experimental**（Steam AppID `1493710`，版本串 `experimental-11.0-20261221-x86_64`）。
+当前验证和推荐的是 **Steam 上的 Proton Experimental**（Steam AppID `1493710`，版本串 `experimental-11.0-20261221-x86_64`）。启动器同时接受其他 Proton 版本和 GE-Proton，并自动读取实际版本号；非 Experimental 系列会提示未列入推荐验证范围，但不会被阻止。
 
 - 在 Steam 库中搜索 `Proton Experimental` 并安装；安装后脚本通常位于 `~/.local/share/Steam/steamapps/common/Proton - Experimental/proton`。
 - Steam 页面：<https://store.steampowered.com/app/1493710/Proton_Experimental/>
 - Proton 项目主页：<https://github.com/ValveSoftware/Proton>
 
-启动器的 Proton 页面会显示读取到的实际版本，检测到 Experimental 系列时标记为建议版本；其他 Proton/GE 版本不会被阻止，但会提示未经验证。
+启动器的 Proton 页面会显示读取到的实际版本，检测到 Experimental 系列时标记为推荐版本。Proton 页面还会列出工作方式：自动设置 Steam Compat 路径、AppID 与兼容前缀，自动修复 `Y:` 盘映射，自动切换 Windows 着色器与 Linux 适配库，并在缺少 `start.bat` 时写入内置版本。
 
 ### 没有原生 Unity 时
 
@@ -165,6 +167,11 @@ make tools
 
 配置项：`游戏目录`、`Steam 目录`、`Proton 脚本`、`Compat 前缀`。
 
+支持范围：
+
+- **Proton Experimental**：推荐版本，启动器会自动读取 `version` 文件并显示实际版本。
+- **其他 Proton 与 GE-Proton**：同样可用，启动器按同一套 Steam Compat 环境变量运行，并提示未列入推荐验证范围。
+
 #### 粉屏修复：原生/Windows 着色器自动切换
 
 原生模式会把 `Sinmai_Data` 里的 Unity 着色器资产原地改成 Linux GLSL，并留下
@@ -195,7 +202,8 @@ make tools
 
 ## 界面操作
 
-- 侧边栏切换 `Proton` / `Wine` / `Linux 原生`，以及 `启动配置` / `运行日志`。
+- 侧边栏切换 `Proton` / `Wine` / `Linux 原生`，以及 `启动配置` / `运行日志` / `网络与卡号`。
+- 侧边栏的“语言”可选 **简体中文 / 繁體中文 / English**，选择会保存到配置；侧边栏的“项目主页”会打开当前项目仓库。
 - 右侧卡片填写路径并自动保存；左侧实时检查配置，错误字段会标红。
 - 点“启动游戏”后界面先显示“启动中…”，并每秒检查真正的游戏进程（`Sinmai.exe` /
   `Sinmai.x86_64` / `amdaemon.exe`）。检测到后才会显示“运行中”，不会把只有
@@ -250,3 +258,21 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 测试覆盖配置往返与容错、目录自动检测、Y: 映射、三种启动计划与命令/环境、子进程输出与停止。
+
+## 本地化
+
+界面文案以简体中文为源语言，繁體中文和 English 通过标准 GNU gettext 维护：
+
+```text
+src/maimai_launcher/locale/<语言>/LC_MESSAGES/maimai-launcher.po
+src/maimai_launcher/locale/<语言>/LC_MESSAGES/maimai-launcher.mo
+```
+
+`.po` 是翻译源文件，可用 Poedit、Weblate 等通用工具编辑；`.mo` 是运行时加载的编译文件。新增或修改界面中文文案后执行：
+
+```bash
+python3 scripts/update-locales.py           # 提取新文案、合并已有翻译并编译 .mo
+python3 scripts/update-locales.py --check   # 检查是否有缺失翻译或过期的 .mo
+```
+
+脚本只使用 Python 标准库，不依赖 Babel 或 Qt Linguist 工具链。

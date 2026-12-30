@@ -30,7 +30,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from . import APP_NAME
+from . import APP_NAME, PROJECT_URL
 from .config import default_config_path, load_config, save_config
 from .detect import autodetect, expand, validate
 from .compat import (
@@ -74,6 +74,20 @@ from .netcard import (
 )
 from .planner import LaunchPlanError, build_plan
 from .runtime import GameAlreadyRunning, GameRunner, find_game_processes, prepare_launch
+from .i18n import (
+    LANGUAGES,
+    LANGUAGE_NAMES,
+    TrButton,
+    TrCheckBox,
+    TrComboBox,
+    TrLabel,
+    TrLineEdit,
+    TrPlainTextEdit,
+    retranslate_widget_tree,
+    set_language as set_ui_language,
+    tr,
+    tr_format,
+)
 from .theme import (
     RESOURCE_DIR,
     add_shadow,
@@ -95,7 +109,7 @@ MODE_COPY = {
         "length_name": "Proton",
         "eyebrow": "STEAM PROTON  ·  WINDOWS COMPATIBILITY",
         "hint": "Steam 兼容前缀  ·  start.bat",
-        "callout": "通过 Steam Proton 启动 Windows 版游戏；优先使用游戏目录的 start.bat，缺失时自动写入内置版本。",
+        "callout": "通过 Steam Proton 启动 Windows 版游戏；支持 Proton Experimental、其它 Proton 与 GE-Proton。自动处理兼容前缀、Y: 盘映射与着色器切换，缺少 start.bat 时自动写入内置版本。",
         "subtitle": "通过 Steam 的兼容层运行 Windows 版游戏",
     },
     ("proton", "wine"): {
@@ -151,11 +165,13 @@ class ElidedLabel(QLabel):
 
     def setFullText(self, text: str) -> None:
         self._full_text = text or ""
-        self.setToolTip(self._full_text)
         self._apply_elision()
 
     def fullText(self) -> str:
         return self._full_text
+
+    def retranslate(self) -> None:
+        self._apply_elision()
 
     def resizeEvent(self, event) -> None:  # noqa: N802
         super().resizeEvent(event)
@@ -168,7 +184,9 @@ class ElidedLabel(QLabel):
 
     def _apply_elision(self) -> None:
         width = max(self.width(), 10)
-        text = self.fontMetrics().elidedText(self._full_text, self._mode, width)
+        translated = tr(self._full_text)
+        self.setToolTip(translated)
+        text = self.fontMetrics().elidedText(translated, self._mode, width)
         super().setText(text)
 
 
@@ -183,7 +201,7 @@ class CheckRow(QFrame):
         layout.setContentsMargins(0, 5, 0, 5)
         layout.setSpacing(10)
 
-        state = QLabel(self.STATE_TEXT.get(check.level, check.level))
+        state = TrLabel(self.STATE_TEXT.get(check.level, check.level))
         state.setObjectName("checkState")
         state.setProperty("level", check.level)
         state.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
@@ -193,7 +211,7 @@ class CheckRow(QFrame):
         text_col = QVBoxLayout()
         text_col.setContentsMargins(0, 0, 0, 0)
         text_col.setSpacing(0)
-        title = QLabel(check.label)
+        title = TrLabel(check.label)
         title.setObjectName("checkTitle")
         text_col.addWidget(title)
         detail = ElidedLabel(check.detail or "—")
@@ -222,7 +240,7 @@ class FieldRow(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
 
-        self.label = QLabel(label)
+        self.label = TrLabel(label)
         self.label.setObjectName("fieldLabel")
         self.label.setFixedWidth(122)
         self.label.setAlignment(
@@ -232,7 +250,7 @@ class FieldRow(QWidget):
             self.label.setToolTip(tooltip)
         layout.addWidget(self.label)
 
-        self.edit = QLineEdit()
+        self.edit = TrLineEdit()
         self.edit.setObjectName("fieldInput")
         self.edit.setPlaceholderText(placeholder)
         self.edit.setClearButtonEnabled(True)
@@ -242,7 +260,7 @@ class FieldRow(QWidget):
         self.edit.textEdited.connect(on_changed)
         layout.addWidget(self.edit, 1)
 
-        self.browse = QPushButton(browse_label)
+        self.browse = TrButton(browse_label)
         self.browse.setObjectName("browseButton")
         self.browse.setFixedSize(56, 34)
         self.browse.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -270,6 +288,7 @@ class LauncherWindow(QMainWindow):
         super().__init__()
         self.config_path = Path(config_path) if config_path else default_config_path()
         self.config = autodetect(load_config(self.config_path), overwrite=False)
+        set_ui_language(self.config.language)
         self.current_checks: list[CheckResult] = []
         self._inputs: dict[str, list[QLineEdit]] = {}
         self._browse_buttons: list[QPushButton] = []
@@ -326,7 +345,7 @@ class LauncherWindow(QMainWindow):
 
     # ------------------------------------------------------------------ UI 构建
     def _build_ui(self) -> None:
-        self.setWindowTitle(APP_NAME)
+        self.setWindowTitle(tr(APP_NAME))
         icon_path = RESOURCE_DIR / "app-icon.svg"
         if icon_path.is_file():
             self.setWindowIcon(QIcon(str(icon_path)))
@@ -372,16 +391,16 @@ class LauncherWindow(QMainWindow):
         brand = QHBoxLayout()
         brand.setContentsMargins(6, 0, 0, 0)
         brand.setSpacing(10)
-        icon = QLabel()
+        icon = TrLabel()
         icon.setPixmap(QIcon(str(RESOURCE_DIR / "app-icon.svg")).pixmap(34, 34))
         icon.setFixedSize(34, 34)
         brand.addWidget(icon)
         copy = QVBoxLayout()
         copy.setContentsMargins(0, 0, 0, 0)
         copy.setSpacing(0)
-        title = QLabel("舞萌启动器")
+        title = TrLabel("舞萌启动器")
         title.setObjectName("brandTitle")
-        subtitle = QLabel("maimai DX")
+        subtitle = TrLabel("maimai DX")
         subtitle.setObjectName("brandSubtitle")
         copy.addWidget(title)
         copy.addWidget(subtitle)
@@ -390,7 +409,7 @@ class LauncherWindow(QMainWindow):
         layout.addLayout(brand)
         layout.addSpacing(22)
 
-        section = QLabel("启动方式")
+        section = TrLabel("启动方式")
         section.setObjectName("sidebarSection")
         section.setContentsMargins(8, 0, 0, 4)
         layout.addWidget(section)
@@ -400,7 +419,7 @@ class LauncherWindow(QMainWindow):
         names = ["Proton", "Wine", "Linux 原生"]
         icon_names = ["proton", "wine", "native"]
         for index, name in enumerate(names):
-            button = QPushButton(f"  {name}")
+            button = TrButton(f"  {name}")
             button.setObjectName("sideButton")
             button.setCheckable(True)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -413,23 +432,23 @@ class LauncherWindow(QMainWindow):
         self.mode_group.idClicked.connect(self._on_mode_clicked)
 
         layout.addSpacing(14)
-        section2 = QLabel("配置文件")
+        section2 = TrLabel("配置文件")
         section2.setObjectName("sidebarSection")
         section2.setContentsMargins(8, 0, 0, 4)
         layout.addWidget(section2)
-        self.config_tab = QPushButton("  启动配置")
+        self.config_tab = TrButton("  启动配置")
         self.config_tab.setObjectName("sideButton")
         self.config_tab.setCheckable(True)
         self.config_tab.setCursor(Qt.CursorShape.PointingHandCursor)
         self.config_tab.setToolTip("编辑启动配置  ·  Alt+1")
         self.config_tab.setAccessibleName("启动配置")
-        self.log_tab = QPushButton("  运行日志")
+        self.log_tab = TrButton("  运行日志")
         self.log_tab.setObjectName("sideButton")
         self.log_tab.setCheckable(True)
         self.log_tab.setCursor(Qt.CursorShape.PointingHandCursor)
         self.log_tab.setToolTip("查看实时运行日志  ·  Alt+2")
         self.log_tab.setAccessibleName("运行日志")
-        self.net_tab = QPushButton("  网络与卡号")
+        self.net_tab = TrButton("  网络与卡号")
         self.net_tab.setObjectName("sideButton")
         self.net_tab.setCheckable(True)
         self.net_tab.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -446,6 +465,24 @@ class LauncherWindow(QMainWindow):
         layout.addWidget(self.net_tab)
 
         layout.addStretch(1)
+        language_label = TrLabel("语言")
+        language_label.setObjectName("sidebarSection")
+        layout.addWidget(language_label)
+        self.language_combo = TrComboBox()
+        self.language_combo.setObjectName("languageSelector")
+        self.language_combo.setMinimumHeight(32)
+        for code in LANGUAGES:
+            self.language_combo.addItem(LANGUAGE_NAMES[code], code)
+        index = self.language_combo.findData(self.config.language)
+        self.language_combo.setCurrentIndex(max(index, 0))
+        self.language_combo.currentIndexChanged.connect(self._on_language_changed)
+        layout.addWidget(self.language_combo)
+        self.project_button = TrButton("项目主页")
+        self.project_button.setObjectName("sideButton")
+        self.project_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.project_button.setToolTip(PROJECT_URL)
+        self.project_button.clicked.connect(self._open_project_page)
+        layout.addWidget(self.project_button)
         return sidebar
 
     def _refresh_sidebar_icons(self) -> None:
@@ -466,17 +503,17 @@ class LauncherWindow(QMainWindow):
         titles = QVBoxLayout()
         titles.setContentsMargins(0, 0, 0, 0)
         titles.setSpacing(1)
-        title = QLabel("舞萌启动器")
+        title = TrLabel("舞萌启动器")
         title.setObjectName("headerTitle")
         title.setFont(display_font(24, QFont.Weight.Bold))
-        subtitle = QLabel("选择一种启动方式，点击启动即可进入游戏")
+        subtitle = TrLabel("选择一种启动方式，点击启动即可进入游戏")
         subtitle.setObjectName("headerSubtitle")
         titles.addWidget(title)
         titles.addWidget(subtitle)
         row.addLayout(titles)
         row.addStretch(1)
 
-        self.saved_label = QLabel("更改会自动保存")
+        self.saved_label = TrLabel("更改会自动保存")
         self.saved_label.setObjectName("brandSubtitle")
         self.saved_label.setAlignment(
             Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
@@ -495,17 +532,17 @@ class LauncherWindow(QMainWindow):
 
         top = QHBoxLayout()
         top.setContentsMargins(0, 0, 0, 0)
-        self.hero_eyebrow = QLabel("")
+        self.hero_eyebrow = TrLabel("")
         self.hero_eyebrow.setObjectName("heroEyebrow")
         top.addWidget(self.hero_eyebrow)
         top.addStretch(1)
-        self.hero_pill = QLabel("已就绪")
+        self.hero_pill = TrLabel("已就绪")
         self.hero_pill.setObjectName("heroPill")
         self.hero_pill.setAlignment(Qt.AlignmentFlag.AlignCenter)
         top.addWidget(self.hero_pill)
         layout.addLayout(top)
 
-        self.hero_title = QLabel("舞萌 DX")
+        self.hero_title = TrLabel("舞萌 DX")
         self.hero_title.setObjectName("heroTitle")
         self.hero_title.setFont(display_font(30, QFont.Weight.Bold))
         layout.addWidget(self.hero_title)
@@ -518,7 +555,7 @@ class LauncherWindow(QMainWindow):
         bottom = QHBoxLayout()
         bottom.setContentsMargins(0, 8, 0, 0)
         bottom.setSpacing(10)
-        self.launch_button = QPushButton("启动游戏")
+        self.launch_button = TrButton("启动游戏")
         self.launch_button.setObjectName("launchButton")
         self.launch_button.setMinimumWidth(148)
         self.launch_button.setFixedHeight(44)
@@ -527,7 +564,7 @@ class LauncherWindow(QMainWindow):
         self.launch_button.clicked.connect(self._launch)
         bottom.addWidget(self.launch_button)
 
-        self.stop_button = QPushButton("停止游戏")
+        self.stop_button = TrButton("停止游戏")
         self.stop_button.setObjectName("stopButton")
         self.stop_button.setMinimumWidth(100)
         self.stop_button.setFixedHeight(44)
@@ -540,10 +577,10 @@ class LauncherWindow(QMainWindow):
         hint_col = QVBoxLayout()
         hint_col.setContentsMargins(0, 0, 0, 0)
         hint_col.setSpacing(1)
-        self.hero_hint = QLabel("")
+        self.hero_hint = TrLabel("")
         self.hero_hint.setObjectName("heroHint")
         self.hero_hint.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.shortcut_hint = QLabel("Ctrl+Enter 启动   ·   Esc 停止   ·   Ctrl 1/2/3 切换")
+        self.shortcut_hint = TrLabel("Ctrl+Enter 启动   ·   Esc 停止   ·   Ctrl 1/2/3 切换")
         self.shortcut_hint.setObjectName("shortcutHint")
         self.shortcut_hint.setAlignment(Qt.AlignmentFlag.AlignRight)
         hint_col.addWidget(self.hero_hint)
@@ -568,11 +605,11 @@ class LauncherWindow(QMainWindow):
         add_shadow(card)
 
         header = QHBoxLayout()
-        title = QLabel("启动前检查")
+        title = TrLabel("启动前检查")
         title.setObjectName("cardTitle")
         header.addWidget(title)
         header.addStretch(1)
-        self.summary_badge = QLabel("检查中")
+        self.summary_badge = TrLabel("检查中")
         self.summary_badge.setObjectName("summaryBadge")
         self.summary_badge.setProperty("level", "ok")
         header.addWidget(self.summary_badge)
@@ -600,10 +637,10 @@ class LauncherWindow(QMainWindow):
         call_layout = QVBoxLayout(callout)
         call_layout.setContentsMargins(12, 9, 12, 10)
         call_layout.setSpacing(3)
-        call_title = QLabel("启动方式说明")
+        call_title = TrLabel("启动方式说明")
         call_title.setObjectName("calloutTitle")
         call_layout.addWidget(call_title)
-        self.callout_text = QLabel("")
+        self.callout_text = TrLabel("")
         self.callout_text.setObjectName("calloutText")
         self.callout_text.setWordWrap(True)
         self.callout_text.setMinimumHeight(34)
@@ -620,7 +657,7 @@ class LauncherWindow(QMainWindow):
         add_shadow(card)
 
         header = QHBoxLayout()
-        self.card_title = QLabel("启动配置")
+        self.card_title = TrLabel("启动配置")
         self.card_title.setObjectName("cardTitle")
         header.addWidget(self.card_title)
         header.addStretch(1)
@@ -648,23 +685,23 @@ class LauncherWindow(QMainWindow):
         bottom = QHBoxLayout()
         bottom.setContentsMargins(0, 0, 0, 0)
         bottom.setSpacing(8)
-        self.save_hint = QLabel("更改会自动保存")
+        self.save_hint = TrLabel("更改会自动保存")
         self.save_hint.setObjectName("fieldHint")
         bottom.addWidget(self.save_hint)
         bottom.addStretch(1)
-        self.quick_card_button = QPushButton("快捷填卡号")
+        self.quick_card_button = TrButton("快捷填卡号")
         self.quick_card_button.setObjectName("ghostButton")
         self.quick_card_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.quick_card_button.setToolTip("打开网络与卡号页面并聚焦卡号输入框  ·  Alt+3")
         self.quick_card_button.clicked.connect(self._quick_card)
         bottom.addWidget(self.quick_card_button)
-        self.detect_button = QPushButton("自动检测")
+        self.detect_button = TrButton("自动检测")
         self.detect_button.setObjectName("ghostButton")
         self.detect_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.detect_button.setToolTip("重新扫描本机 Steam、Proton 与游戏目录并填入首选路径")
         self.detect_button.clicked.connect(self._auto_detect)
         bottom.addWidget(self.detect_button)
-        open_config_button = QPushButton("打开配置目录")
+        open_config_button = TrButton("打开配置目录")
         open_config_button.setObjectName("ghostButton")
         open_config_button.setCursor(Qt.CursorShape.PointingHandCursor)
         open_config_button.clicked.connect(self._open_config_dir)
@@ -744,7 +781,7 @@ class LauncherWindow(QMainWindow):
         )
         options = QHBoxLayout()
         options.setContentsMargins(130, 0, 0, 0)
-        self.proton_y_check = QCheckBox("启动前自动修复 Y: 盘映射")
+        self.proton_y_check = TrCheckBox("启动前自动修复 Y: 盘映射")
         self.proton_y_check.setToolTip("把 pfx/dosdevices/y: 指向游戏目录下的 Package")
         self._checkboxes.append(self.proton_y_check)
         self.proton_y_check.toggled.connect(
@@ -754,22 +791,42 @@ class LauncherWindow(QMainWindow):
         options.addStretch(1)
         layout.addLayout(options)
 
-        self.proton_version_label = QLabel("")
+        self.proton_version_label = TrLabel("")
         self.proton_version_label.setObjectName("fieldHint")
         self.proton_version_label.setWordWrap(True)
         layout.addWidget(self.proton_version_label)
 
+        proton_note = QFrame()
+        proton_note.setObjectName("callout")
+        note_layout = QVBoxLayout(proton_note)
+        note_layout.setContentsMargins(12, 8, 12, 9)
+        note_layout.setSpacing(3)
+        note_title = TrLabel("Proton 说明")
+        note_title.setObjectName("calloutTitle")
+        note_layout.addWidget(note_title)
+        note_text = TrLabel(
+            "支持 Proton Experimental（推荐）、其它 Proton 与 GE-Proton，并自动读取版本。\n"
+            "自动设置 Steam Compat 路径、AppID 与兼容前缀。\n"
+            "启动前自动修复 Y: 盘映射。\n"
+            "自动切换 Windows 着色器与 Linux 适配库，避免切换模式后粉屏或插件缺失。\n"
+            "游戏目录缺少 start.bat 时自动写入内置版本。"
+        )
+        note_text.setObjectName("calloutText")
+        note_text.setWordWrap(True)
+        note_layout.addWidget(note_text)
+        layout.addWidget(proton_note)
+
         proton_download = QHBoxLayout()
         proton_download.setContentsMargins(130, 0, 0, 0)
         proton_download.setSpacing(8)
-        install_text = QLabel(
+        install_text = TrLabel(
             f"需要 Proton 时，请在 Steam 安装 {PROTON_RECOMMENDED_NAME}"
             f"（AppID {PROTON_RECOMMENDED_APPID}，已验证 {PROTON_RECOMMENDED_VERSION}）"
         )
         install_text.setObjectName("fieldHint")
         install_text.setWordWrap(True)
         proton_download.addWidget(install_text, 1)
-        self.proton_store_button = QPushButton("打开 Steam 页面")
+        self.proton_store_button = TrButton("打开 Steam 页面")
         self.proton_store_button.setObjectName("ghostButton")
         self.proton_store_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.proton_store_button.setToolTip(PROTON_RECOMMENDED_STORE_URL)
@@ -779,7 +836,7 @@ class LauncherWindow(QMainWindow):
         proton_download.addWidget(self.proton_store_button)
         layout.addLayout(proton_download)
 
-        hint = QLabel("启动环境会设置 Steam Compat 路径、WINEDLLOVERRIDES 与 OPENSSL_ia32cap。")
+        hint = TrLabel("启动环境会设置 Steam Compat 路径、WINEDLLOVERRIDES 与 OPENSSL_ia32cap。")
         hint.setObjectName("fieldHint")
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -808,7 +865,7 @@ class LauncherWindow(QMainWindow):
         )
         options = QHBoxLayout()
         options.setContentsMargins(130, 0, 0, 0)
-        self.wine_y_check = QCheckBox("启动前自动修复 Y: 盘映射")
+        self.wine_y_check = TrCheckBox("启动前自动修复 Y: 盘映射")
         self.wine_y_check.setToolTip("把前缀 dosdevices/y: 指向游戏目录下的 Package")
         self._checkboxes.append(self.wine_y_check)
         self.wine_y_check.toggled.connect(
@@ -818,7 +875,7 @@ class LauncherWindow(QMainWindow):
         options.addStretch(1)
         layout.addLayout(options)
 
-        hint = QLabel("Wine 模式不经过 Steam；通过 WINEPREFIX 与 WINEDLLOVERRIDES 运行 start.bat；缺少时自动写入内置版本。")
+        hint = TrLabel("Wine 模式不经过 Steam；通过 WINEPREFIX 与 WINEDLLOVERRIDES 运行 start.bat；缺少时自动写入内置版本。")
         hint.setObjectName("fieldHint")
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -843,7 +900,7 @@ class LauncherWindow(QMainWindow):
         )
         options = QHBoxLayout()
         options.setContentsMargins(130, 0, 0, 0)
-        self.native_script_check = QCheckBox("优先使用游戏目录内的 run_game.sh")
+        self.native_script_check = TrCheckBox("优先使用游戏目录内的 run_game.sh")
         self.native_script_check.setToolTip("脚本不存在时自动写入启动器内置版本；关闭时直接启动 Sinmai.x86_64")
         self._checkboxes.append(self.native_script_check)
         self.native_script_check.toggled.connect(
@@ -858,16 +915,16 @@ class LauncherWindow(QMainWindow):
         call_layout = QVBoxLayout(callout)
         call_layout.setContentsMargins(12, 8, 12, 9)
         call_layout.setSpacing(3)
-        title = QLabel("直接启动时的环境")
+        title = TrLabel("直接启动时的环境")
         title.setObjectName("calloutTitle")
         call_layout.addWidget(title)
-        text = QLabel("MONO_PATH 覆盖 Sinmai_Data/Managed、MelonLoader 与 Mods；LD_LIBRARY_PATH 覆盖 Mono、MonoBleedingEdge 与 Plugins；存在 libv4l2_filter.so 时加入 LD_PRELOAD。")
+        text = TrLabel("MONO_PATH 覆盖 Sinmai_Data/Managed、MelonLoader 与 Mods；LD_LIBRARY_PATH 覆盖 Mono、MonoBleedingEdge 与 Plugins；存在 libv4l2_filter.so 时加入 LD_PRELOAD。")
         text.setObjectName("calloutText")
         text.setWordWrap(True)
         call_layout.addWidget(text)
         layout.addWidget(callout)
 
-        self.native_unity_label = QLabel("")
+        self.native_unity_label = TrLabel("")
         self.native_unity_label.setObjectName("fieldHint")
         self.native_unity_label.setWordWrap(True)
         layout.addWidget(self.native_unity_label)
@@ -875,13 +932,13 @@ class LauncherWindow(QMainWindow):
         unity_links = QHBoxLayout()
         unity_links.setContentsMargins(0, 0, 0, 0)
         unity_links.setSpacing(8)
-        self.unity_download_button = QPushButton("下载 Unity Linux Support")
+        self.unity_download_button = TrButton("下载 Unity Linux Support")
         self.unity_download_button.setObjectName("ghostButton")
         self.unity_download_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.unity_download_button.setToolTip(UNITY_LINUX_SUPPORT_URL)
         self.unity_download_button.clicked.connect(self._open_unity_download)
         unity_links.addWidget(self.unity_download_button)
-        self.unity_learn_button = QPushButton("查看安装文档")
+        self.unity_learn_button = TrButton("查看安装文档")
         self.unity_learn_button.setObjectName("ghostButton")
         self.unity_learn_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.unity_learn_button.setToolTip(UNITY_LINUX_SUPPORT_URL)
@@ -904,19 +961,19 @@ class LauncherWindow(QMainWindow):
         self.log_status.setObjectName("fieldHint")
         self.log_status.setFont(ui_font(12))
         top.addWidget(self.log_status, 1)
-        open_dir = QPushButton("打开日志目录")
+        open_dir = TrButton("打开日志目录")
         open_dir.setObjectName("miniButton")
         open_dir.setCursor(Qt.CursorShape.PointingHandCursor)
         open_dir.clicked.connect(self._open_log_dir)
         top.addWidget(open_dir)
-        clear_view = QPushButton("清空显示")
+        clear_view = TrButton("清空显示")
         clear_view.setObjectName("miniButton")
         clear_view.setCursor(Qt.CursorShape.PointingHandCursor)
         clear_view.clicked.connect(self._clear_log_view)
         top.addWidget(clear_view)
         layout.addLayout(top)
 
-        self.log_view = QPlainTextEdit()
+        self.log_view = TrPlainTextEdit()
         self.log_view.setObjectName("logView")
         self.log_view.setReadOnly(True)
         self.log_view.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
@@ -945,16 +1002,16 @@ class LauncherWindow(QMainWindow):
         scroll.setWidget(body)
         layout.addWidget(scroll, 1)
 
-        intro = QLabel("写入当前游戏目录的 net_config.ini、DEVICE/aime.txt 与 segatools.ini；重启游戏后生效。")
+        intro = TrLabel("写入当前游戏目录的 net_config.ini、DEVICE/aime.txt 与 segatools.ini；重启游戏后生效。")
         intro.setObjectName("fieldHint")
         intro.setWordWrap(True)
         form.addWidget(intro)
 
         # 卡号区置顶：这是最高频的操作。
-        card_title = QLabel("Aime 卡号")
+        card_title = TrLabel("Aime 卡号")
         card_title.setObjectName("cardTitle")
         form.addWidget(card_title)
-        self.card_edit = QLineEdit()
+        self.card_edit = TrLineEdit()
         self.card_edit.setObjectName("fieldInput")
         self.card_edit.setPlaceholderText("20 位十六进制卡号，例如 5017 6951 7167 5531 5367")
         self.card_edit.setFont(mono_font(13))
@@ -963,7 +1020,7 @@ class LauncherWindow(QMainWindow):
         self._net_controls.append(self.card_edit)
         form.addWidget(self.card_edit)
 
-        self.card_state = QLabel("等待读取")
+        self.card_state = TrLabel("等待读取")
         self.card_state.setObjectName("fieldHint")
         self.card_state.setWordWrap(True)
         self.card_state.setProperty("level", "info")
@@ -971,19 +1028,19 @@ class LauncherWindow(QMainWindow):
 
         card_actions = QHBoxLayout()
         card_actions.setSpacing(8)
-        self.card_copy_button = QPushButton("从当前文件读取")
+        self.card_copy_button = TrButton("从当前文件读取")
         self.card_copy_button.setObjectName("ghostButton")
         self.card_copy_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.card_copy_button.setToolTip("重新读取当前游戏目录的 aime.txt")
         self.card_copy_button.clicked.connect(self._reload_network)
         card_actions.addWidget(self.card_copy_button)
-        self.card_paste_button = QPushButton("从剪贴板粘贴")
+        self.card_paste_button = TrButton("从剪贴板粘贴")
         self.card_paste_button.setObjectName("ghostButton")
         self.card_paste_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.card_paste_button.setToolTip("读取剪贴板中的卡号并填入")
         self.card_paste_button.clicked.connect(self._paste_card)
         card_actions.addWidget(self.card_paste_button)
-        self.card_save_button = QPushButton("保存卡号")
+        self.card_save_button = TrButton("保存卡号")
         self.card_save_button.setObjectName("ghostButton")
         self.card_save_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.card_save_button.clicked.connect(self._save_card_clicked)
@@ -996,7 +1053,7 @@ class LauncherWindow(QMainWindow):
         divider.setFixedHeight(1)
         form.addWidget(divider)
 
-        server_title = QLabel("服务器")
+        server_title = TrLabel("服务器")
         server_title.setObjectName("cardTitle")
         form.addWidget(server_title)
 
@@ -1007,7 +1064,7 @@ class LauncherWindow(QMainWindow):
         self.net_server_edit.textEdited.connect(self._sync_preset_to_server)
         form.addLayout(self._net_row("服务器地址", self.net_server_edit))
 
-        self.net_preset = QComboBox()
+        self.net_preset = TrComboBox()
         self.net_preset.setObjectName("fieldInput")
         self.net_preset.setMinimumHeight(32)
         self.net_preset.addItem("选择常用服务器…", "")
@@ -1017,7 +1074,7 @@ class LauncherWindow(QMainWindow):
         self.net_preset.currentIndexChanged.connect(self._on_net_preset)
         form.addLayout(self._net_row("预设", self.net_preset))
 
-        self.net_protocol = QComboBox()
+        self.net_protocol = TrComboBox()
         self.net_protocol.setObjectName("fieldInput")
         self.net_protocol.setMinimumHeight(32)
         for label, value in [("自动", "auto"), ("Lite（国服）", "lite"), ("PowerOn", "poweron")]:
@@ -1058,13 +1115,13 @@ class LauncherWindow(QMainWindow):
         self.net_status.setObjectName("fieldHint")
         self.net_status.setFont(ui_font(12))
         footer.addWidget(self.net_status, 1)
-        self.net_test_button = QPushButton("测试服务器")
+        self.net_test_button = TrButton("测试服务器")
         self.net_test_button.setObjectName("ghostButton")
         self.net_test_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.net_test_button.setToolTip("测试服务器 TCP 连通性；不代替游戏内 ALL.Net 认证")
         self.net_test_button.clicked.connect(self._test_server)
         footer.addWidget(self.net_test_button)
-        self.net_save_button = QPushButton("保存网络设置")
+        self.net_save_button = TrButton("保存网络设置")
         self.net_save_button.setObjectName("ghostButton")
         self.net_save_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.net_save_button.clicked.connect(self._save_network_clicked)
@@ -1080,14 +1137,14 @@ class LauncherWindow(QMainWindow):
         return row
 
     def _net_inline_label(self, text: str, width: int = 96) -> QLabel:
-        label = QLabel(text)
+        label = TrLabel(text)
         label.setObjectName("fieldLabel")
         label.setFixedWidth(width)
         label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         return label
 
     def _net_line(self, name: str, placeholder: str) -> QLineEdit:
-        edit = QLineEdit()
+        edit = TrLineEdit()
         edit.setObjectName("fieldInput")
         edit.setPlaceholderText(placeholder)
         edit.setClearButtonEnabled(True)
@@ -1219,7 +1276,7 @@ class LauncherWindow(QMainWindow):
     def _choose_dir(self, attr: str, title: str) -> None:
         current = expand(str(getattr(self.config, attr)))
         start = current if current and Path(current).is_dir() else str(Path.home())
-        selected = QFileDialog.getExistingDirectory(self, title, start)
+        selected = QFileDialog.getExistingDirectory(self, tr(title), start)
         if selected:
             self._set_field(attr, selected)
 
@@ -1231,8 +1288,8 @@ class LauncherWindow(QMainWindow):
             label = "Proton 脚本"
         elif names == "wine64 wine":
             label = "Wine 可执行文件"
-        filters = [f"{label} ({names})", "所有文件 (*)"]
-        selected, _ = QFileDialog.getOpenFileName(self, title, start, ";;".join(filters))
+        filters = [f"{tr(label)} ({names})", tr("所有文件 (*)")]
+        selected, _ = QFileDialog.getOpenFileName(self, tr(title), start, ";;".join(filters))
         if selected:
             self._set_field(attr, selected)
 
@@ -1255,6 +1312,26 @@ class LauncherWindow(QMainWindow):
         self._set_card_page(2)
         self.card_edit.setFocus()
         self.card_edit.selectAll()
+
+    def _open_project_page(self) -> None:
+        QDesktopServices.openUrl(QUrl(PROJECT_URL))
+
+    def _on_language_changed(self, index: int) -> None:
+        code = self.language_combo.itemData(index)
+        if not code or code == self.config.language:
+            return
+        self.config.language = code
+        set_ui_language(code)
+        self._save_now()
+        self._retranslate_ui()
+
+    def _retranslate_ui(self) -> None:
+        self.setWindowTitle(tr(APP_NAME))
+        retranslate_widget_tree(self)
+        self._refresh_requirement_hints()
+        self._render_checks(self.current_checks)
+        self._render_hero(self.current_checks)
+        self._update_log_status()
 
     def _select_mode(self, index: int) -> None:
         self._on_mode_clicked(index)
@@ -1817,16 +1894,24 @@ class LauncherWindow(QMainWindow):
         """原生模式缺少核心包时，弹窗让用户确认是否下载。"""
         target = default_core_dir()
         box = QMessageBox(self)
-        box.setWindowTitle("缺少原生核心包")
+        box.setWindowTitle(tr("缺少原生核心包"))
         box.setIcon(QMessageBox.Icon.Question)
         box.setText(
-            f"未找到原生核心包，是否从 {CORE_DOWNLOAD_URL} 下载 {CORE_DOWNLOAD_VERSION}？"
+            tr_format(
+                "未找到原生核心包，是否从 {0} 下载 {1}？",
+                CORE_DOWNLOAD_URL,
+                CORE_DOWNLOAD_VERSION,
+            )
         )
         box.setInformativeText(
-            f"下载位置：{target}\n校验：SHA256 {CORE_DOWNLOAD_SHA256[:16]}…\n"
-            "核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；"
-            "下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。"
-            "下载完成后不会自动启动游戏。"
+            tr_format(
+                "下载位置：{0}\n校验：SHA256 {1}…\n"
+                "核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；"
+                "下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。"
+                "下载完成后不会自动启动游戏。",
+                target,
+                CORE_DOWNLOAD_SHA256[:16],
+            )
         )
         box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
         box.setDefaultButton(QMessageBox.StandardButton.No)
@@ -2007,13 +2092,13 @@ class LauncherWindow(QMainWindow):
     def closeEvent(self, event) -> None:  # noqa: N802
         if self.runner.is_running or find_game_processes():
             box = QMessageBox(self)
-            box.setWindowTitle("游戏仍在运行")
+            box.setWindowTitle(tr("游戏仍在运行"))
             box.setIcon(QMessageBox.Icon.Question)
-            box.setText("舞萌仍在运行，关闭启动器时要怎么处理？")
-            box.setInformativeText("仅关闭窗口会保留游戏进程。")
-            stop_button = box.addButton("停止游戏并退出", QMessageBox.ButtonRole.AcceptRole)
-            keep_button = box.addButton("仅关闭窗口", QMessageBox.ButtonRole.RejectRole)
-            box.addButton("取消", QMessageBox.ButtonRole.NoRole)
+            box.setText(tr("舞萌仍在运行，关闭启动器时要怎么处理？"))
+            box.setInformativeText(tr("仅关闭窗口会保留游戏进程。"))
+            stop_button = box.addButton(tr("停止游戏并退出"), QMessageBox.ButtonRole.AcceptRole)
+            keep_button = box.addButton(tr("仅关闭窗口"), QMessageBox.ButtonRole.RejectRole)
+            box.addButton(tr("取消"), QMessageBox.ButtonRole.NoRole)
             box.setDefaultButton(keep_button)
             box.exec()
             clicked = box.clickedButton()

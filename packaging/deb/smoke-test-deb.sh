@@ -4,7 +4,7 @@ set -euo pipefail
 
 PACKAGING_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd -P "$PACKAGING_DIR/../.." && pwd)"
-VERSION="${VERSION:-0.1.4}"
+VERSION="${VERSION:-0.1.5}"
 DEB="${1:-$REPO_DIR/dist/maimai-launcher_${VERSION}_all.deb}"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/maimai-launcher-smoke.XXXXXX")"
 trap 'rm -rf -- "$TMP"' EXIT
@@ -18,6 +18,9 @@ ENTRY="$TMP/root/usr/lib/maimai-launcher/maimai-launcher"
 RES="$TMP/root/usr/lib/maimai-launcher/src/maimai_launcher/resources"
 [ -f "$RES/start.bat" ] || { echo "缺少内置 start.bat" >&2; exit 1; }
 [ -f "$RES/run_game.sh" ] || { echo "缺少内置 run_game.sh" >&2; exit 1; }
+LOCALE="$TMP/root/usr/lib/maimai-launcher/src/maimai_launcher/locale"
+[ -f "$LOCALE/en/LC_MESSAGES/maimai-launcher.mo" ] || { echo "缺少 English 翻译资源" >&2; exit 1; }
+[ -f "$LOCALE/zh_TW/LC_MESSAGES/maimai-launcher.mo" ] || { echo "缺少繁體中文翻译资源" >&2; exit 1; }
 
 # 用解包出来的源码做导入检查，不依赖系统已安装的 maimai_launcher。
 PYTHONPATH="$TMP/root/usr/lib/maimai-launcher/src" \

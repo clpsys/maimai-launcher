@@ -1,0 +1,1095 @@
+# maimai-launcher translation catalog.
+# Maintained as standard GNU gettext PO; edit with Poedit or Weblate.
+# Run scripts/update-locales.py after changing source strings.
+msgid ""
+msgstr ""
+"Project-Id-Version: maimai-launcher 0.1.5\n"
+"Report-Msgid-Bugs-To: https://github.com/clpsys/maimai-launcher/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en\n"
+
+msgid "\n[launcher] 进程结束，退出码 {0}\n"
+msgstr "\n[launcher] Process exited with code {0}\n"
+
+msgid "\n核心包："
+msgstr "\nCore package: "
+
+msgid "  启动配置"
+msgstr "  Configuration"
+
+msgid "  网络与卡号"
+msgstr "  Network & Card"
+
+msgid "  运行日志"
+msgstr "  Logs"
+
+msgid "--music 8 --difficulty 3（可选）"
+msgstr "--music 8 --difficulty 3 (optional)"
+
+msgid "20 位十六进制卡号，例如 5017 6951 7167 5531 5367"
+msgstr "20-digit hexadecimal card number, e.g. 5017 6951 7167 5531 5367"
+
+msgid "<原生游戏目录>"
+msgstr "<native game directory>"
+
+msgid "Aime 卡号"
+msgstr "Aime card"
+
+msgid "Aime 卡号 · 20 位十六进制（10 字节）"
+msgstr "Aime card · 20 hex digits (10 bytes)"
+
+msgid "AimeDB 主机名"
+msgstr "AimeDB host"
+
+msgid "AimeDB 主机名不能为空或包含空白"
+msgstr "AimeDB host must not be empty or contain whitespace"
+
+msgid "AimeDB 主机名格式无效"
+msgstr "Invalid AimeDB host format"
+
+msgid "AimeDB 端口必须是数字"
+msgstr "AimeDB port must be a number"
+
+msgid "AimeDB 端口需要在 1–65535 之间"
+msgstr "AimeDB port must be between 1 and 65535"
+
+msgid "Compat 前缀"
+msgstr "Compat prefix"
+
+msgid "Ctrl+Enter 启动   ·   Esc 停止   ·   Ctrl 1/2/3 切换"
+msgstr "Ctrl+Enter Start   ·   Esc Stop   ·   Ctrl 1/2/3 Switch mode"
+
+msgid "ID= 中的机台号"
+msgstr "Machine ID in ID="
+
+msgid "Linux 原生"
+msgstr "Linux Native"
+
+msgid "Linux 原生 Unity"
+msgstr "Linux Native Unity"
+
+msgid "Linux 适配库"
+msgstr "Linux libraries"
+
+msgid "Lite（国服）"
+msgstr "Lite (CN)"
+
+msgid "MONO_PATH 覆盖 Sinmai_Data/Managed、MelonLoader 与 Mods；LD_LIBRARY_PATH 覆盖 Mono、MonoBleedingEdge 与 Plugins；存在 libv4l2_filter.so 时加入 LD_PRELOAD。"
+msgstr "MONO_PATH covers Sinmai_Data/Managed, MelonLoader and Mods; LD_LIBRARY_PATH covers Mono, MonoBleedingEdge and Plugins; adds LD_PRELOAD when libv4l2_filter.so exists."
+
+msgid "Proton 兼容层"
+msgstr "Proton compatibility layer"
+
+msgid "Proton 发行版目录下的可执行 proton 脚本"
+msgstr "Executable proton script inside a Proton distribution directory"
+
+msgid "Proton 版本"
+msgstr "Proton version"
+
+msgid "Proton 脚本"
+msgstr "Proton script"
+
+msgid "Proton 脚本不可执行：{0}"
+msgstr "Proton script is not executable: {0}"
+
+msgid "Proton 说明"
+msgstr "About Proton"
+
+msgid "SDEZ 或 SDGB"
+msgstr "SDEZ or SDGB"
+
+msgid "Steam 兼容前缀  ·  start.bat"
+msgstr "Steam compat prefix  ·  start.bat"
+
+msgid "Steam 目录"
+msgstr "Steam directory"
+
+msgid "TCP {0} 可连接（{1} ms）"
+msgstr "TCP {0} reachable ({1} ms)"
+
+msgid "TCP {0} 连接失败：{1}"
+msgstr "TCP {0} connection failed: {1}"
+
+msgid "Unity 原生运行时"
+msgstr "Unity native runtime"
+
+msgid "Wine 兼容层"
+msgstr "Wine compatibility layer"
+
+msgid "Wine 前缀"
+msgstr "Wine prefix"
+
+msgid "Wine 前缀或游戏目录未就绪"
+msgstr "Wine prefix or game directory not ready"
+
+msgid "Wine 前缀目录不存在（可通过 `wineboot -u` 初始化）"
+msgstr "Wine prefix directory does not exist (initialize with `wineboot -u`)"
+
+msgid "Wine 可执行文件"
+msgstr "Wine executable"
+
+msgid "Wine 可执行文件不可用：{0}"
+msgstr "Wine executable unavailable: {0}"
+
+msgid "Wine 模式不经过 Steam；通过 WINEPREFIX 与 WINEDLLOVERRIDES 运行 start.bat；缺少时自动写入内置版本。"
+msgstr "Wine mode does not use Steam; runs start.bat via WINEPREFIX and WINEDLLOVERRIDES; writes a bundled start.bat when missing."
+
+msgid "Y: 已被普通文件或目录占用：{0}"
+msgstr "Y: is occupied by a regular file or directory: {0}"
+
+msgid "Y: 指向 {0}，启动时将改为 {1}"
+msgstr "Y: points to {0}; will be changed to {1} at launch"
+
+msgid "Y: 盘映射"
+msgstr "Y: drive mapping"
+
+msgid "Y: 盘映射被普通文件或目录占用：{0}"
+msgstr "Y: drive mapping is occupied by a regular file or directory: {0}"
+
+msgid "[launcher] 会话开始：{0}"
+msgstr "[launcher] Session start: {0}"
+
+msgid "[launcher] 启动失败：{0}\n"
+msgstr "[launcher] Launch failed: {0}\n"
+
+msgid "[launcher] 命令：{0}"
+msgstr "[launcher] Command: {0}"
+
+msgid "[launcher] 工作目录：{0}"
+msgstr "[launcher] Working directory: {0}"
+
+msgid "[launcher] 模式：{0} · {1}"
+msgstr "[launcher] Mode: {0} · {1}"
+
+msgid "[launcher] 读取游戏输出失败：{0}"
+msgstr "[launcher] Failed to read game output: {0}"
+
+msgid "[启动器 {0}] 启动 {1}"
+msgstr "[Launcher {0}] Launching {1}"
+
+msgid "[启动器] {0}"
+msgstr "[Launcher] {0}"
+
+msgid "[启动器] 启动进程已退出（退出码 {0}），未检测到游戏进程"
+msgstr "[Launcher] Launcher process exited (code {0}); no game process detected"
+
+msgid "[启动器] 启动进程已退出，但未检测到 Sinmai / amdaemon 进程"
+msgstr "[Launcher] Launcher process exited before any Sinmai / amdaemon process appeared"
+
+msgid "[启动器] 命令：{0}"
+msgstr "[Launcher] Command: {0}"
+
+msgid "[启动器] 工作目录：{0}"
+msgstr "[Launcher] Working directory: {0}"
+
+msgid "[启动器] 已检测到游戏进程（PID {0}）"
+msgstr "[Launcher] Game process detected (PID {0})"
+
+msgid "[启动器] 开始下载核心包：{0}"
+msgstr "[Launcher] Downloading core package: {0}"
+
+msgid "[启动器] 收到停止请求，正在终止游戏进程。"
+msgstr "[Launcher] Stop requested; terminating the game process."
+
+msgid "[启动器] 日志文件：{0}"
+msgstr "[Launcher] Log file: {0}"
+
+msgid "[启动器] 核心包下载失败：{0}"
+msgstr "[Launcher] Core package download failed: {0}"
+
+msgid "[启动器] 核心包已下载：{0}"
+msgstr "[Launcher] Core package downloaded: {0}"
+
+msgid "[启动器] 正在等待 Sinmai / amdaemon 进程出现…"
+msgstr "[Launcher] Waiting for Sinmai / amdaemon process…"
+
+msgid "[启动器] 游戏进程结束，退出码 {0}"
+msgstr "[Launcher] Game process exited with code {0}"
+
+msgid "libamdaemon_api.so / libCake.so 已就绪"
+msgstr "libamdaemon_api.so / libCake.so ready"
+
+msgid "make tools 完成后仍未找到 build/dxbc2spv"
+msgstr "build/dxbc2spv still missing after make tools"
+
+msgid "msvcr110 / msvcp110 / vcomp110 均已就绪"
+msgstr "msvcr110 / msvcp110 / vcomp110 all ready"
+
+msgid "net35 运行库已就绪"
+msgstr "net35 runtime ready"
+
+msgid "net_config.ini 无效：{0}"
+msgstr "Invalid net_config.ini: {0}"
+
+msgid "play.mumur.net / at.sys-allnet.cn / IP:端口"
+msgstr "play.mumur.net / at.sys-allnet.cn / IP:port"
+
+msgid "run_game.sh 不可执行；将直接启动 Sinmai.x86_64"
+msgstr "run_game.sh is not executable; will start Sinmai.x86_64 directly"
+
+msgid "run_game.sh 路径被非普通文件占用，未写入内置脚本：{0}"
+msgstr "run_game.sh path is occupied by a non-regular file; bundled script not written: {0}"
+
+msgid "start.bat 路径被非普通文件占用，未写入内置脚本：{0}"
+msgstr "start.bat path is occupied by a non-regular file; bundled script not written: {0}"
+
+msgid "{0}  ·  {1} 行  ·  {2}"
+msgstr "{0}  ·  {1} lines  ·  {2}"
+
+msgid "{0} · {1}（仍可用，已验证版本为 {2}+）"
+msgstr "{0} · {1} (still usable; verified version is {2}+)"
+
+msgid "{0} · {1}；推荐改用 {2}（已验证 {3}，Steam AppID {4}）"
+msgstr "{0} · {1}; recommended: {2} (verified {3}, Steam AppID {4})"
+
+msgid "{0} 内容不是 20 位十六进制，刷卡会失败"
+msgstr "{0} is not a 20-digit hexadecimal card number; card swipe will fail"
+
+msgid "{0} 内容无效：需要 20 位十六进制卡号"
+msgstr "{0} is invalid: a 20-digit hexadecimal card number is required"
+
+msgid "{0} 启动方式"
+msgstr "{0} launch mode"
+
+msgid "{0} 启动方式  ·  Ctrl+{1}"
+msgstr "{0} launch mode  ·  Ctrl+{1}"
+
+msgid "{0} 项待处理"
+msgstr "{0} items need attention"
+
+msgid "。请重新安装游戏或从备份还原这些文件。"
+msgstr ". Reinstall the game or restore these files from a backup."
+
+msgid "下载 Unity Linux Support"
+msgstr "Download Unity Linux Support"
+
+msgid "下载位置：{0}\n校验：SHA256 {1}…\n核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。下载完成后不会自动启动游戏。"
+msgstr "Location: {0}\nChecksum: SHA256 {1}…\nThe core package contains only the Linux native runtime source, not Unity binaries or game data. Unity Linux Playback Support is still required and must be deployed to the game directory. The game will not start automatically after download."
+
+msgid "下载核心包失败：{0}"
+msgstr "Core package download failed: {0}"
+
+msgid "下载的核心包缺少 Makefile / src / tools，结构不正确"
+msgstr "Downloaded core package lacks Makefile / src / tools; unexpected structure"
+
+msgid "仅关闭窗口"
+msgstr "Close window only"
+
+msgid "仅关闭窗口会保留游戏进程。"
+msgstr "Closing only the window keeps the game running."
+
+msgid "从剪贴板粘贴"
+msgstr "Paste from clipboard"
+
+msgid "从当前文件读取"
+msgstr "Load from current file"
+
+msgid "优先使用游戏目录内的 run_game.sh"
+msgstr "Prefer run_game.sh in the game directory"
+
+msgid "使用独立 Wine 前缀启动 Windows 版游戏；优先使用游戏目录的 start.bat，缺失时自动写入内置版本。"
+msgstr "Run the Windows version with a standalone Wine prefix; prefers start.bat in the game directory and writes a bundled one when missing."
+
+msgid "使用独立的 Wine 前缀运行 Windows 版游戏"
+msgstr "Run the Windows version with a standalone Wine prefix"
+
+msgid "例如 1.66"
+msgstr "e.g. 1.66"
+
+msgid "例如 play.mumur.net 或 at.sys-allnet.cn"
+msgstr "e.g. play.mumur.net or at.sys-allnet.cn"
+
+msgid "保存中…"
+msgstr "Saving…"
+
+msgid "保存卡号"
+msgstr "Save card"
+
+msgid "保存失败"
+msgstr "Save failed"
+
+msgid "保存失败：{0}"
+msgstr "Save failed: {0}"
+
+msgid "保存网络设置"
+msgstr "Save network settings"
+
+msgid "停止中…"
+msgstr "Stopping…"
+
+msgid "停止本次启动的游戏  ·  Esc"
+msgstr "Stop the game started by this launcher  ·  Esc"
+
+msgid "停止游戏"
+msgstr "Stop game"
+
+msgid "停止游戏并退出"
+msgstr "Stop game and exit"
+
+msgid "先选择游戏目录"
+msgstr "Select a game directory first"
+
+msgid "全部就绪"
+msgstr "All ready"
+
+msgid "兼容前缀"
+msgstr "Compat prefix"
+
+msgid "兼容前缀不存在：请先初始化该 compatdata 前缀，或选择已有前缀"
+msgstr "Compat prefix does not exist: initialize this compatdata prefix or choose an existing prefix"
+
+msgid "兼容前缀或 Package 目录不存在"
+msgstr "Compat prefix or Package directory does not exist"
+
+msgid "兼容前缀或游戏目录未就绪"
+msgstr "Compat prefix or game directory not ready"
+
+msgid "写入内置脚本失败：{0}：{1}"
+msgstr "Failed to write bundled script: {0}: {1}"
+
+msgid "写入当前游戏目录的 net_config.ini、DEVICE/aime.txt 与 segatools.ini；重启游戏后生效。"
+msgstr "Writes net_config.ini, DEVICE/aime.txt and segatools.ini in the current game directory; takes effect after restarting the game."
+
+msgid "创建日志文件失败：{0}"
+msgstr "Failed to create log file: {0}"
+
+msgid "前缀未就绪，无法检查运行库"
+msgstr "Prefix not ready; cannot check runtimes"
+
+msgid "前缀缺少 {0}，必要时请安装对应 VC++ 运行库"
+msgstr "Prefix is missing {0}; install the corresponding VC++ runtime if needed"
+
+msgid "前缀缺少原生运行库：{0}"
+msgstr "Prefix is missing native runtimes: {0}"
+
+msgid "包含 Package/Sinmai.exe 的目录；缺少 start.bat 时自动写入内置版本"
+msgstr "Directory containing Package/Sinmai.exe; a bundled start.bat is written when missing"
+
+msgid "包含 Sinmai.x86_64 与 Sinmai_Data 的目录"
+msgstr "Directory containing Sinmai.x86_64 and Sinmai_Data"
+
+msgid "包含 drive_c 与 dosdevices 的 WINEPREFIX 目录"
+msgstr "WINEPREFIX directory containing drive_c and dosdevices"
+
+msgid "区域代码只能是 1（日本）、2（中国）或 3（海外）"
+msgstr "Region code must be 1 (Japan), 2 (China) or 3 (Overseas)"
+
+msgid "协议"
+msgstr "Protocol"
+
+msgid "协议只能是 auto、lite 或 poweron"
+msgstr "Protocol must be auto, lite or poweron"
+
+msgid "卡号保存失败：{0}"
+msgstr "Card save failed: {0}"
+
+msgid "卡号需要 {0} 位十六进制字符，当前为 {1} 位"
+msgstr "Card needs {0} hexadecimal characters, currently {1}"
+
+msgid "原生 Shader 转译失败：\n"
+msgstr "Native shader conversion failed:\n"
+
+msgid "原生播放器不可执行：{0}"
+msgstr "Native player is not executable: {0}"
+
+msgid "原生核心包缺少 Shader 转译脚本：{0}"
+msgstr "Native core package is missing the shader conversion script: {0}"
+
+msgid "原生游戏目录"
+msgstr "Native game directory"
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "受支持（推荐系列）"
+msgstr "Supported (recommended series)"
+
+msgid "可以启动"
+msgstr "Ready to start"
+
+msgid "可启动 · {0} 项提示"
+msgstr "Ready to launch · {0} notices"
+
+msgid "可尝试，但未列为推荐版本"
+msgstr "May work, but not a recommended version"
+
+msgid "可执行文件"
+msgstr "Executable"
+
+msgid "启动中…"
+msgstr "Starting…"
+
+msgid "启动前检查"
+msgstr "Pre-launch checks"
+
+msgid "启动前自动修复 Y: 盘映射"
+msgstr "Repair Y: drive mapping before launch"
+
+msgid "启动器缺少内置脚本资源：{0}"
+msgstr "Launcher is missing bundled script resource: {0}"
+
+msgid "启动失败"
+msgstr "Launch failed"
+
+msgid "启动失败：未检测到游戏进程"
+msgstr "Launch failed: game process not detected"
+
+msgid "启动方式"
+msgstr "Launch mode"
+
+msgid "启动方式说明"
+msgstr "Mode notes"
+
+msgid "启动游戏"
+msgstr "Launch game"
+
+msgid "启动游戏  ·  Ctrl+Enter"
+msgstr "Launch game  ·  Ctrl+Enter"
+
+msgid "启动游戏后，这里会实时显示输出；完整日志同时写入日志目录。"
+msgstr "Game output appears here in real time after launch; the full log is written to the log directory."
+
+msgid "启动环境会设置 Steam Compat 路径、WINEDLLOVERRIDES 与 OPENSSL_ia32cap。"
+msgstr "Launch environment sets Steam Compat paths, WINEDLLOVERRIDES and OPENSSL_ia32cap."
+
+msgid "启动脚本"
+msgstr "Launch script"
+
+msgid "启动配置"
+msgstr "Configuration"
+
+msgid "国服 Lite · at.sys-allnet.cn"
+msgstr "CN Lite · at.sys-allnet.cn"
+
+msgid "尚无 aime.txt，填写后保存会在游戏目录下创建"
+msgstr "No aime.txt yet; saving will create it in the game directory"
+
+msgid "尚无运行记录"
+msgstr "No session yet"
+
+msgid "尚未创建 Y:，启动时将指向 {0}"
+msgstr "Y: not created yet; will point to {0} at launch"
+
+msgid "尚未生成 net_config.ini，启动时游戏会使用默认值"
+msgstr "net_config.ini not generated yet; the game will use defaults"
+
+msgid "尚未选择原生游戏目录"
+msgstr "No native game directory selected"
+
+msgid "尚未选择游戏目录"
+msgstr "No game directory selected"
+
+msgid "就绪"
+msgstr "Ready"
+
+msgid "已修复 Y: 盘映射 → {0}"
+msgstr "Repaired Y: drive mapping → {0}"
+
+msgid "已停用 Linux 插件目录 Plugins/x86_64（Proton 改用 Plugins 下的 Windows DLL）"
+msgstr "Disabled Linux plugin directory Plugins/x86_64 (Proton uses Windows DLLs under Plugins)"
+
+msgid "已停用 LinuxQrFix（Windows 兼容层不需要）"
+msgstr "Disabled LinuxQrFix (not needed by the Windows compatibility layer)"
+
+msgid "已停用 Windows 端 AdxHidIoMod（原生模式使用 LinuxQrFix）"
+msgstr "Disabled Windows AdxHidIoMod (native mode uses LinuxQrFix)"
+
+msgid "已写入 {0} · 游戏内按住 Enter 刷卡"
+msgstr "Written to {0} · hold Enter in-game to swipe"
+
+msgid "已创建 Y: 盘映射 → {0}"
+msgstr "Created Y: drive mapping → {0}"
+
+msgid "已启动："
+msgstr "Started: "
+
+msgid "已启动：{0}（PID {1}）"
+msgstr "Started: {0} (PID {1})"
+
+msgid "已完成原生 Shader 转译"
+msgstr "Native shader conversion complete"
+
+msgid "已就绪"
+msgstr "Ready"
+
+msgid "已恢复 Linux 插件目录 Plugins/x86_64"
+msgstr "Restored Linux plugin directory Plugins/x86_64"
+
+msgid "已恢复 LinuxQrFix"
+msgstr "Restored LinuxQrFix"
+
+msgid "已恢复 Windows 着色器资产（{0} 个），避免 Proton 粉屏"
+msgstr "Restored {0} Windows shader assets to avoid pink screen under Proton"
+
+msgid "已恢复 Windows 端 AdxHidIoMod"
+msgstr "Restored Windows AdxHidIoMod"
+
+msgid "已构建 dxbc2spv：{0}"
+msgstr "Built dxbc2spv: {0}"
+
+msgid "已检测到原生 Unity 运行时（{0} Linux Playback Support）。"
+msgstr "Native Unity runtime detected ({0} Linux Playback Support)."
+
+msgid "已移除原生 Shader 补丁标记"
+msgstr "Removed native shader patch marker"
+
+msgid "已自动保存 · {0}"
+msgstr "Auto-saved · {0}"
+
+msgid "已读取 net_config.ini"
+msgstr "Loaded net_config.ini"
+
+msgid "已读取 {0} · 20 位 · 按 Enter 可在受付画面刷卡"
+msgstr "Loaded {0} · 20 digits · press Enter at reception to swipe"
+
+msgid "已输入 {0} / 20 位十六进制字符"
+msgstr "Entered {0} / 20 hexadecimal characters"
+
+msgid "已退出"
+msgstr "Exited"
+
+msgid "已选择预设，保存后生效"
+msgstr "Preset selected; takes effect after saving"
+
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
+msgstr "Current assets are original Windows shaders; native mode requires conversion first. Place maimai-native-core next to the launcher or set MAIMAI_NATIVE_CORE."
+
+msgid "快捷填卡号"
+msgstr "Quick card fill"
+
+msgid "所有文件 (*)"
+msgstr "All files (*)"
+
+msgid "打开 Steam 页面"
+msgstr "Open Steam page"
+
+msgid "打开日志目录"
+msgstr "Open log directory"
+
+msgid "打开网络与卡号页面并聚焦卡号输入框  ·  Alt+3"
+msgstr "Open Network & Card page and focus the card field  ·  Alt+3"
+
+msgid "打开配置目录"
+msgstr "Open config directory"
+
+msgid "找不到 Package 目录：{0}"
+msgstr "Package directory not found: {0}"
+
+msgid "找不到 Proton 脚本：{0}。推荐 {1}（AppID {2}）"
+msgstr "Proton script not found: {0}. Recommended: {1} (AppID {2})"
+
+msgid "找不到 dosdevices 目录：{0}"
+msgstr "dosdevices directory not found: {0}"
+
+msgid "把 pfx/dosdevices/y: 指向游戏目录下的 Package"
+msgstr "Point pfx/dosdevices/y: to Package in the game directory"
+
+msgid "把前缀 dosdevices/y: 指向游戏目录下的 Package"
+msgstr "Point dosdevices/y: of the prefix to Package in the game directory"
+
+msgid "按 shlex 规则分隔，附加到 run_game.sh 或 Sinmai.x86_64 后面"
+msgstr "Split by shlex rules and append after run_game.sh or Sinmai.x86_64"
+
+msgid "支持 Proton Experimental（推荐）、其它 Proton 与 GE-Proton，并自动读取版本。\n自动设置 Steam Compat 路径、AppID 与兼容前缀。\n启动前自动修复 Y: 盘映射。\n自动切换 Windows 着色器与 Linux 适配库，避免切换模式后粉屏或插件缺失。\n游戏目录缺少 start.bat 时自动写入内置版本。"
+msgstr "Supports Proton Experimental (recommended), other Proton builds and GE-Proton, and reads the version automatically.\nSets Steam Compat paths, AppID and compat prefix automatically.\nRepairs the Y: drive mapping before launch.\nSwitches Windows shaders and Linux libraries automatically, avoiding a pink screen or missing plugins after switching modes.\nWrites a bundled start.bat when the game directory lacks one."
+
+msgid "无法从服务器地址解析主机名"
+msgstr "Cannot parse host name from server address"
+
+msgid "无法写入配置：{0}"
+msgstr "Cannot write configuration: {0}"
+
+msgid "无法执行 make tools：{0}"
+msgstr "Cannot run make tools: {0}"
+
+msgid "无法执行启动命令：{0}"
+msgstr "Cannot run launch command: {0}"
+
+msgid "显示已清空"
+msgstr "Display cleared"
+
+msgid "更改会自动保存"
+msgstr "Changes are saved automatically"
+
+msgid "有未保存的网络设置"
+msgstr "Unsaved network settings"
+
+msgid "服务器"
+msgstr "Server"
+
+msgid "服务器地址"
+msgstr "Server address"
+
+msgid "服务器地址不能为空"
+msgstr "Server address cannot be empty"
+
+msgid "服务器地址不能包含空白字符"
+msgstr "Server address cannot contain whitespace"
+
+msgid "服务器地址为空"
+msgstr "Server address is empty"
+
+msgid "服务器地址只能包含主机名、IP、端口、路径与 http(s):// 前缀"
+msgstr "Server address may only contain host, IP, port, path and http(s):// prefix"
+
+msgid "服务器地址或机台号无效：{0}"
+msgstr "Invalid server address or machine ID: {0}"
+
+msgid "未切换到原生模式：缺少核心包"
+msgstr "Did not switch to native mode: core package missing"
+
+msgid "未找到 MelonLoader/net35/MelonLoader.dll，Mod 与补丁可能不生效"
+msgstr "MelonLoader/net35/MelonLoader.dll not found; mods and patches may not work"
+
+msgid "未找到 Package/Sinmai.exe"
+msgstr "Package/Sinmai.exe not found"
+
+msgid "未找到 Package/Sinmai.exe：{0}"
+msgstr "Package/Sinmai.exe not found: {0}"
+
+msgid "未找到 Proton。推荐 {0}（AppID 1493710）；请选择可执行的 proton 脚本（steamapps/common 或 compatibilitytools.d 下）"
+msgstr "Proton not found. Recommended: {0} (AppID 1493710); choose an executable proton script under steamapps/common or compatibilitytools.d"
+
+msgid "未找到 Sinmai_Data/Managed，请选择原生游戏 Package 目录"
+msgstr "Sinmai_Data/Managed not found; select the native game Package directory"
+
+msgid "未找到 Sinmai_Data/Plugins/x86_64"
+msgstr "Sinmai_Data/Plugins/x86_64 not found"
+
+msgid "未找到 Steam 目录（需要设置 STEAM_COMPAT_CLIENT_INSTALL_PATH）"
+msgstr "Steam directory not found (requires STEAM_COMPAT_CLIENT_INSTALL_PATH)"
+
+msgid "未找到 dxbc2spv，正在核心包中执行 `make tools`…"
+msgstr "dxbc2spv not found; running `make tools` in the core package…"
+
+msgid "未找到 dxbc2spv，自动构建未成功："
+msgstr "dxbc2spv not found and automatic build failed: "
+
+msgid "未找到 make，无法在核心包中执行 `make tools`"
+msgstr "make not found; cannot run `make tools` in the core package"
+
+msgid "未找到 net_config.ini，已填入默认值"
+msgstr "net_config.ini not found; loaded defaults"
+
+msgid "未找到 run_game.sh，已写入启动器内置版本：{0}"
+msgstr "run_game.sh not found; wrote bundled launcher version: {0}"
+
+msgid "未找到 run_game.sh；启动时将写入启动器内置脚本"
+msgstr "run_game.sh not found; a bundled script will be written on launch"
+
+msgid "未找到 spirv-cross，请安装后重试"
+msgstr "spirv-cross not found; install it and retry"
+
+msgid "未找到 start.bat，已写入启动器内置版本：{0}"
+msgstr "start.bat not found; wrote bundled launcher version: {0}"
+
+msgid "未找到 wine 可执行文件，请选择 wine64 或 wine"
+msgstr "wine executable not found; choose wine64 or wine"
+
+msgid "未找到 {0}，可在“网络与卡号”中填写"
+msgstr "{0} not found; fill it in on the Network & Card page"
+
+msgid "未找到原生核心包，是否从 {0} 下载 {1}？"
+msgstr "Native core package not found. Download {1} from {0}?"
+
+msgid "未检测到 Proton。推荐 {0}（AppID {1}，已验证 {2}）。"
+msgstr "Proton not detected. Recommended: {0} (AppID {1}, verified {2})."
+
+msgid "未检测到 Sinmai.x86_64。请下载 Unity {0} Linux Playback Support（changeset {1}）：{2}"
+msgstr "Sinmai.x86_64 not detected. Download Unity {0} Linux Playback Support (changeset {1}): {2}"
+
+msgid "未检测到原生 Unity 运行时。请下载 Unity {0} Linux Playback Support（官方 pkg），然后运行核心包的安装脚本把 LinuxPlayer 与运行库部署到游戏目录。"
+msgstr "Native Unity runtime not detected. Download Unity {0} Linux Playback Support (official pkg), then run the core package installer to deploy LinuxPlayer and runtimes to the game directory."
+
+msgid "未选择游戏目录"
+msgstr "No game directory selected"
+
+msgid "未选择游戏目录，无法保存卡号"
+msgstr "No game directory selected; cannot save card"
+
+msgid "未选择游戏目录，无法保存网络设置"
+msgstr "No game directory selected; cannot save network settings"
+
+msgid "未通过"
+msgstr "Failed"
+
+msgid "未配置"
+msgstr "Not configured"
+
+msgid "未配置 Compat 数据目录"
+msgstr "Compat data directory not configured"
+
+msgid "未配置 Proton 脚本"
+msgstr "Proton script not configured"
+
+msgid "未配置 Proton。请安装 {0}"
+msgstr "Proton is not configured. Install {0}"
+
+msgid "未配置 Steam 目录"
+msgstr "Steam directory not configured"
+
+msgid "未配置 Wine 前缀目录"
+msgstr "Wine prefix directory not configured"
+
+msgid "未配置 Wine 可执行文件"
+msgstr "Wine executable not configured"
+
+msgid "未配置原生游戏目录"
+msgstr "Native game directory not configured"
+
+msgid "未配置原生游戏目录，无法写入内置 run_game.sh"
+msgstr "Native game directory not configured; cannot write bundled run_game.sh"
+
+msgid "未配置游戏目录"
+msgstr "Game directory not configured"
+
+msgid "未配置游戏目录，无法写入内置 start.bat"
+msgstr "Game directory not configured; cannot write bundled start.bat"
+
+msgid "机台号不能为空"
+msgstr "Machine ID cannot be empty"
+
+msgid "机台号需要 11 位短格式或 15 位格式（例如 A63E-01E00000000）"
+msgstr "Machine ID must be 11-digit short form or 15-digit form (e.g. A63E-01E00000000)"
+
+msgid "查看安装文档"
+msgstr "View install docs"
+
+msgid "查看实时运行日志  ·  Alt+2"
+msgstr "View live game logs  ·  Alt+2"
+
+msgid "查看核心包位置"
+msgstr "Open core package location"
+
+msgid "核心包 SHA256 不匹配：期望 {0}，实际 {1}"
+msgstr "Core package SHA256 mismatch: expected {0}, got {1}"
+
+msgid "核心包 `make tools` 失败：\n"
+msgstr "Core package `make tools` failed:\n"
+
+msgid "核心包 `make tools` 超时（120 秒）"
+msgstr "Core package `make tools` timed out (120 s)"
+
+msgid "核心包下载失败：{0}"
+msgstr "Core package download failed: {0}"
+
+msgid "核心包已下载：原生模式可以继续配置"
+msgstr "Core package downloaded: native mode can now be configured"
+
+msgid "核心包归档包含不支持的类型：{0}"
+msgstr "Core archive contains unsupported entry type: {0}"
+
+msgid "核心包归档包含链接，已拒绝解压：{0}"
+msgstr "Core archive contains a link; extraction refused: {0}"
+
+msgid "核心包归档结构不符合预期：顶层目录不唯一"
+msgstr "Unexpected core archive structure: multiple top-level directories"
+
+msgid "核心包归档解压后没有目录"
+msgstr "Core archive has no directory after extraction"
+
+msgid "核心包归档路径不安全：{0}"
+msgstr "Unsafe path in core archive: {0}"
+
+msgid "核心包校验值无效；拒绝下载"
+msgstr "Invalid core package checksum; download refused"
+
+msgid "核心包缺少 Makefile 或 src/tools/dxbc2spv.c，无法自动构建 dxbc2spv"
+msgstr "Core package lacks Makefile or src/tools/dxbc2spv.c; cannot build dxbc2spv"
+
+msgid "格式有效 · 点击“保存卡号”写入 DEVICE/aime.txt"
+msgstr "Valid format · click “Save card” to write DEVICE/aime.txt"
+
+msgid "检查中"
+msgstr "Checking"
+
+msgid "检测到正在运行的 Sinmai / amdaemon 进程（PID {0}）"
+msgstr "Running Sinmai / amdaemon process detected (PID {0})"
+
+msgid "检测到正在运行的游戏进程"
+msgstr "Game process detected"
+
+msgid "检测到正在运行的游戏进程（PID {0}）"
+msgstr "Running game process detected (PID {0})"
+
+msgid "检测到：{0} · {1}。推荐 {2}（AppID {3}，已验证 {4}）。"
+msgstr "Detected: {0} · {1}. Recommended: {2} (AppID {3}, verified {4})."
+
+msgid "正在下载原生核心包…"
+msgstr "Downloading native core package…"
+
+msgid "正在为原生模式转译 Shader（首次可能需要几分钟）…"
+msgstr "Converting shaders for native mode (first run may take a few minutes)…"
+
+msgid "正在停止"
+msgstr "Stopping"
+
+msgid "正在启动"
+msgstr "Starting"
+
+msgid "正在测试 {0} …"
+msgstr "Testing {0} …"
+
+msgid "正在等待游戏进程出现…"
+msgstr "Waiting for game process…"
+
+msgid "正在请求停止游戏…"
+msgstr "Requesting game stop…"
+
+msgid "注意"
+msgstr "Warning"
+
+msgid "测试服务器"
+msgstr "Test server"
+
+msgid "测试服务器 TCP 连通性；不代替游戏内 ALL.Net 认证"
+msgstr "Test server TCP connectivity; does not replace in-game ALL.Net authentication"
+
+msgid "浏览"
+msgstr "Browse"
+
+msgid "清空"
+msgstr "Clear"
+
+msgid "清空显示"
+msgstr "Clear display"
+
+msgid "清空额外启动参数"
+msgstr "Clear extra launch arguments"
+
+msgid "游戏 ID 需要 4 位字母或数字（例如 SDEZ / SDGB）"
+msgstr "Game ID must be 4 letters or digits (e.g. SDEZ / SDGB)"
+
+msgid "游戏仍在运行"
+msgstr "Game is still running"
+
+msgid "游戏已停止"
+msgstr "Game stopped"
+
+msgid "游戏已正常退出"
+msgstr "Game exited normally"
+
+msgid "游戏已经在运行。"
+msgstr "Game is already running."
+
+msgid "游戏已退出"
+msgstr "Game exited"
+
+msgid "游戏异常退出，退出码 {0}"
+msgstr "Game exited abnormally with code {0}"
+
+msgid "游戏文件"
+msgstr "Game files"
+
+msgid "游戏由外部启动，启动器未接管该进程"
+msgstr "Game was started externally; the launcher is not managing this process"
+
+msgid "游戏目录"
+msgstr "Game directory"
+
+msgid "游戏运行中"
+msgstr "Game running"
+
+msgid "版本号格式应类似 1.66 或 1.66.1"
+msgstr "Version format should look like 1.66 or 1.66.1"
+
+msgid "版本未知"
+msgstr "Unknown version"
+
+msgid "独立 Wine 前缀  ·  start.bat"
+msgstr "Standalone Wine prefix  ·  start.bat"
+
+msgid "独立的 wine64 或 wine 可执行文件"
+msgstr "Standalone wine64 or wine executable"
+
+msgid "直接启动 Linux 原生版；优先使用游戏目录的 run_game.sh，缺失时自动写入内置版本。"
+msgstr "Run the Linux native build directly; prefers run_game.sh in the game directory and writes a bundled one when missing."
+
+msgid "直接启动时的环境"
+msgstr "Direct launch environment"
+
+msgid "端口"
+msgstr "Port"
+
+msgid "等待读取"
+msgstr "Waiting to load"
+
+msgid "编辑启动配置  ·  Alt+1"
+msgstr "Edit launch configuration  ·  Alt+1"
+
+msgid "缺少 dosdevices 目录：{0}"
+msgstr "Missing dosdevices directory: {0}"
+
+msgid "缺少 {0}；联网或原生接口可能不可用"
+msgstr "Missing {0}; network or native interfaces may be unavailable"
+
+msgid "缺少原始着色器备份，无法确认资产状态："
+msgstr "Missing original shader backups; cannot verify asset state: "
+
+msgid "缺少原生 Unity：请从 Unity 官方下载 {0} Linux Playback Support（changeset {1}，约 264 MB）。下载后使用核心包安装脚本，它会修补 LinuxPlayer 并部署运行库。"
+msgstr "Native Unity missing: download Unity {0} Linux Playback Support (changeset {1}, about 264 MB) from Unity. Then run the core package installer, which patches LinuxPlayer and deploys runtimes."
+
+msgid "缺少原生核心包"
+msgstr "Native core package missing"
+
+msgid "网络与卡号"
+msgstr "Network & Card"
+
+msgid "网络或卡号设置有误，请检查后再启动"
+msgstr "Network or card settings invalid; check them before launching"
+
+msgid "网络设置已保存到 net_config.ini 与 segatools.ini"
+msgstr "Network settings saved to net_config.ini and segatools.ini"
+
+msgid "联网配置"
+msgstr "Network config"
+
+msgid "脚本不存在时自动写入启动器内置版本；关闭时直接启动 Sinmai.x86_64"
+msgstr "Writes a bundled script when missing; disabling starts Sinmai.x86_64 directly"
+
+msgid "自动"
+msgstr "Auto"
+
+msgid "自动检测"
+msgstr "Auto-detect"
+
+msgid "自定义…"
+msgstr "Custom…"
+
+msgid "舞萌 DX"
+msgstr "maimai DX"
+
+msgid "舞萌仍在运行，关闭启动器时要怎么处理？"
+msgstr "maimai is still running. What should happen when closing the launcher?"
+
+msgid "舞萌启动器"
+msgstr "maimai Launcher"
+
+msgid "解压核心包失败：{0}"
+msgstr "Failed to extract core package: {0}"
+
+msgid "设置 STEAM_COMPAT_CLIENT_INSTALL_PATH"
+msgstr "sets STEAM_COMPAT_CLIENT_INSTALL_PATH"
+
+msgid "该目录下应包含 pfx（Wine 前缀）"
+msgstr "Should contain pfx (Wine prefix)"
+
+msgid "语言"
+msgstr "Language"
+
+msgid "请先完成配置"
+msgstr "Complete configuration first"
+
+msgid "请选择包含 Package/Sinmai.exe 的游戏目录"
+msgstr "Select a game directory containing Package/Sinmai.exe"
+
+msgid "请选择包含 Sinmai_Data 的原生游戏目录"
+msgstr "Select a native game directory containing Sinmai_Data"
+
+msgid "读取剪贴板中的卡号并填入"
+msgstr "Read the card number from the clipboard"
+
+msgid "超时时间需要在 1–30 秒之间"
+msgstr "Timeout must be between 1 and 30 seconds"
+
+msgid "输入 20 位十六进制 Aime 卡号"
+msgstr "Enter a 20-digit hexadecimal Aime card number"
+
+msgid "运行 clpsys/sinmai-linux-native 部署的原生 Unity 运行时"
+msgstr "Native Unity runtime deployed by clpsys/sinmai-linux-native"
+
+msgid "运行中"
+msgstr "Running"
+
+msgid "运行库"
+msgstr "Runtime libraries"
+
+msgid "运行日志"
+msgstr "Logs"
+
+msgid "连接服务器与填写 Aime 卡号  ·  Alt+3"
+msgstr "Connect to server and set Aime card  ·  Alt+3"
+
+msgid "退出码 {0}"
+msgstr "Exit code {0}"
+
+msgid "选择 Linux 原生游戏目录"
+msgstr "Select Linux native game directory"
+
+msgid "选择 Proton compatdata 目录"
+msgstr "Select Proton compatdata directory"
+
+msgid "选择 Proton 脚本"
+msgstr "Select Proton script"
+
+msgid "选择 Steam 目录"
+msgstr "Select Steam directory"
+
+msgid "选择 Windows 版游戏目录"
+msgstr "Select Windows game directory"
+
+msgid "选择 Wine 前缀目录"
+msgstr "Select Wine prefix directory"
+
+msgid "选择 Wine 可执行文件"
+msgstr "Select Wine executable"
+
+msgid "选择{0}"
+msgstr "Select {0}"
+
+msgid "选择一种启动方式，点击启动即可进入游戏"
+msgstr "Choose a launch mode and press Launch to start the game"
+
+msgid "选择常用服务器…"
+msgstr "Choose a common server…"
+
+msgid "通过 Steam Proton 启动 Windows 版游戏；支持 Proton Experimental、其它 Proton 与 GE-Proton。自动处理兼容前缀、Y: 盘映射与着色器切换，缺少 start.bat 时自动写入内置版本。"
+msgstr "Launch the Windows version via Steam Proton; supports Proton Experimental, other Proton builds and GE-Proton. Handles the compat prefix, Y: drive mapping and shader switching automatically, and writes a bundled start.bat when missing."
+
+msgid "通过 Steam 的兼容层运行 Windows 版游戏"
+msgstr "Run the Windows version through Steam's compatibility layer"
+
+msgid "配置文件"
+msgstr "Config files"
+
+msgid "重新下载 Unity Linux Support"
+msgstr "Download Unity Linux Support again"
+
+msgid "重新扫描本机 Steam、Proton 与游戏目录并填入首选路径"
+msgstr "Rescan local Steam, Proton and game directories and fill preferred paths"
+
+msgid "重新读取当前游戏目录的 aime.txt"
+msgstr "Reload aime.txt from the current game directory"
+
+msgid "需要 Proton 时，请在 Steam 安装 {0}（AppID {1}，已验证 {2}）"
+msgstr "To get Proton, install {0} on Steam (AppID {1}, verified {2})"
+
+msgid "需要处理"
+msgstr "Needs attention"
+
+msgid "项目主页"
+msgstr "Project homepage"
+
+msgid "预设"
+msgstr "Preset"
+
+msgid "额外启动参数"
+msgstr "Extra launch arguments"
+
+msgid "额外启动参数无法解析：{0}"
+msgstr "Cannot parse extra launch arguments: {0}"
+
+msgid "（自动修复已关闭）"
+msgstr "(auto-repair disabled)"
+
+msgid "English"
+msgstr "English"
+
+msgid "简体中文"
+msgstr "Simplified Chinese"
+
+msgid "繁體中文"
+msgstr "Traditional Chinese"

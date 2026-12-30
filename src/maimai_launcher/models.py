@@ -25,6 +25,7 @@ class AppConfig:
     native_use_script: bool = True
     native_extra_args: str = ""
     auto_repair_y_drive: bool = True
+    language: str = "zh_CN"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -54,6 +55,8 @@ class AppConfig:
             result.mode = defaults.mode
         if result.engine not in ENGINES:
             result.engine = defaults.engine
+        if result.language not in ("zh_CN", "zh_TW", "en"):
+            result.language = defaults.language
         if not result.app_id.strip():
             result.app_id = DEFAULT_APP_ID
         return result

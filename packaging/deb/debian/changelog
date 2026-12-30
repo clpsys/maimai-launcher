@@ -1,3 +1,14 @@
+maimai-launcher (0.1.5) unstable; urgency=medium
+
+  * Add Simplified Chinese, Traditional Chinese and English UI language
+    selection with persisted config and gettext .po/.mo catalogs.
+  * Refresh Proton panel with supported Proton/GE-Proton range, automatic
+    compat prefix, Y: mapping, shader and bundled-script handling notes, plus
+    a project homepage link in the sidebar.
+  * Add gettext maintenance script scripts/update-locales.py.
+
+ -- maimai-launcher maintainers <maintainers@maimai-launcher.invalid>  Wed, 30 Dec 2026 15:05:00 +0800
+
 maimai-launcher (0.1.4) unstable; urgency=medium
 
   * Bundle generic start.bat and run_game.sh resources; write them into the

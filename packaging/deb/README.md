@@ -9,14 +9,14 @@
 ```bash
 bash packaging/deb/build-deb.sh
 # 可选：指定版本
-VERSION=0.1.4 bash packaging/deb/build-deb.sh
+VERSION=0.1.5 bash packaging/deb/build-deb.sh
 ```
 
 产物：
 
 ```text
-dist/maimai-launcher_0.1.4_all.deb
-dist/maimai-launcher_0.1.4_all.deb.sha256
+dist/maimai-launcher_0.1.5_all.deb
+dist/maimai-launcher_0.1.5_all.deb.sha256
 ```
 
 ## 安装内容
@@ -35,8 +35,8 @@ dist/maimai-launcher_0.1.4_all.deb.sha256
 ## 手工检查
 
 ```bash
-dpkg-deb --info dist/maimai-launcher_0.1.4_all.deb
-dpkg-deb --contents dist/maimai-launcher_0.1.4_all.deb
+dpkg-deb --info dist/maimai-launcher_0.1.5_all.deb
+dpkg-deb --contents dist/maimai-launcher_0.1.5_all.deb
 desktop-file-validate packaging/deb/templates/maimai-launcher.desktop
 bash -n packaging/deb/build-deb.sh
 ```
@@ -44,6 +44,6 @@ bash -n packaging/deb/build-deb.sh
 安装（需要 root）：
 
 ```bash
-sudo apt install ./dist/maimai-launcher_0.1.4_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.5_all.deb
 maimai-launcher
 ```
