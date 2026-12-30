@@ -64,11 +64,18 @@ sudo apt install ./dist/maimai-launcher_0.1.7_all.deb
 ### Arch Linux（PKGBUILD）
 
 ```bash
-cd packaging/arch
+cd packaging/arch-runtime
+makepkg -si
+cd ../arch
 makepkg -si
 ```
 
-PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.7` tag，也支持通过
+先装 `maimai-native-runtime`（原生运行层，`arch=(x86_64)`），再装 `maimai-launcher`。
+启动器包已把运行层列进 `depends`，用 `pacman -U` 或从 AUR 安装都会一起拉取。
+运行层里只放本项目自行编译的 C stub、Mono stub、`LinuxQrFix.dll`、`dxbc2spv`、
+`spirv-cross`、配置模板和脚本；Unity 私有运行库与游戏文件不随包分发。
+
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.8` tag，也支持通过
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
 [packaging/arch/README.md](packaging/arch/README.md)。
 
@@ -93,6 +100,14 @@ PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `
 启动器的 Proton 页面会显示读取到的实际版本，检测到 Experimental 系列时标记为推荐版本。Proton 页面还会列出工作方式：自动设置 Steam Compat 路径、AppID 与兼容前缀，自动修复 `Y:` 盘映射，自动切换 Windows 着色器与 Linux 适配库，并在缺少 `start.bat` 时写入内置版本。
 
 ### 没有原生 Unity 时
+
+安装了 `maimai-native-runtime` 运行时包（Arch）之后，启动器会自动检测系统里的
+运行层。缺少 Unity 运行库时，点击“下载 Unity Linux Support”（或直接点启动）
+会弹窗确认，然后从 Unity 官方 CDN 下载约 264 MB 的支持包、在本机给
+`LinuxPlayer` 打补丁并部署到游戏目录，完成后再继续启动。
+
+Unity 的 LinuxPlayer 与运行库属于 Unity Technologies 的私有版权物，本项目
+不随包分发，只提供官方下载地址与自动补丁流程。
 
 原生模式需要 **Unity 2018.4.7f1 Linux Playback Support**（changeset `b9a993fd1334`，官方 pkg 约 264 MB）：
 

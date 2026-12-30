@@ -1,0 +1,133 @@
+# Maintainer: maimai-launcher contributors
+# Arch Linux 打包：安装原生 Linux 运行层（可合法分发的部分）。
+#
+# 本包只包含本项目自行编译的产物：C stub 动态库、Mono 兼容 stub、
+# LinuxQrFix.dll、dxbc2spv、spirv-cross、配置模板与安装脚本。
+#
+# 不包含 Unity 版权文件（Sinmai.x86_64 / Unity 运行库）：它们由 Unity
+# 公司持有版权，许可协议不允许再分发。安装时（或在启动器界面点击按钮）
+# 会自动从 Unity 官方 CDN 下载 Unity 2018.4.7f1 Linux Playback Support，
+# 并在本机打补丁生成 Sinmai.x86_64。
+#
+# 也不包含任何 SEGA/maimai 游戏数据，用户需自备游戏本体。
+
+pkgname=maimai-native-runtime
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="maimai DX 的 Linux 原生运行层（不含 Unity 私有运行库，运行时自动下载补齐）"
+arch=('x86_64')
+url="https://github.com/clpsys/maimai-launcher"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'gcc-libs')
+makedepends=()
+optdepends=(
+  'maimai-launcher: 图形界面启动器，可自动检测本运行时并引导补全 Unity 组件'
+  'python: 下载并补丁 Unity 运行库、以及转译着色器所需'
+  'python-unitypy: 转译游戏着色器（--patch-shaders）'
+  'python-lz4: 转译游戏着色器（--patch-shaders）'
+  'spirv-cross: 转译游戏着色器（--patch-shaders）'
+)
+# payload 只含 x86_64 ELF 与与架构无关的脚本/配置。
+_payload='maimai-native-runtime-payload.tar.zst'
+_payload_sha256='4d8dfcc5c4a4fe8b6894360082dd071d9803bdcb111c581f1163904685f8dd51'
+source=("$_payload")
+sha256sums=("$_payload_sha256")
+
+prepare() {
+  tar --zstd -xf "$srcdir/$_payload" -C "$srcdir"
+  [[ -d $srcdir/maimai-native-runtime ]] || {
+    printf 'payload 解包后缺少 maimai-native-runtime 目录\n' >&2
+    return 1
+  }
+}
+
+build() {
+  # 全部为预编译产物与脚本，无需在本机重新编译。
+  :
+}
+
+check() {
+  local payload=$srcdir/maimai-native-runtime
+  local f
+
+  # 关键产物必须存在，且是 x86_64 ELF 或可执行脚本。
+  for f in \
+    lib/plugins/libPreLoad.so \
+    lib/plugins/libCake.so \
+    lib/plugins/libamdaemon_api.so \
+    lib/plugins/libcri_ware_unity.so \
+    lib/mono/libgdiplus.so \
+    lib/mono_bleeding_edge/libkernel32.so \
+    mods/LinuxQrFix.dll \
+    build/dxbc2spv \
+    build/spirv-cross \
+    install.sh \
+    scripts/run_game.sh \
+    tools/fetch_unity_linux_support.py \
+    tools/patch_linux_player.py; do
+    [[ -f $payload/$f ]] || { printf '缺少文件: %s\n' "$f" >&2; return 1; }
+  done
+
+  # 明确断言 Unity 私有文件不在包内。
+  if [[ -e $payload/bin/Sinmai.x86_64 ]]; then
+    printf '错误：payload 包含 Unity 私有文件 bin/Sinmai.x86_64\n' >&2
+    return 1
+  fi
+  if [[ -d $payload/lib/unity ]]; then
+    printf '错误：payload 包含 Unity 私有运行库 lib/unity\n' >&2
+    return 1
+  fi
+
+  # 也不应携带游戏数据。
+  if compgen -G "$payload/Sinmai_Data*" >/dev/null; then
+    printf '错误：payload 包含游戏数据\n' >&2
+    return 1
+  fi
+
+  # 脚本语法检查。
+  bash -n "$payload/install.sh"
+  bash -n "$payload/scripts/run_game.sh"
+  python3 -c "import ast,sys; [ast.parse(open(p).read(), p) for p in sys.argv[1:]]" \
+    "$payload/tools/fetch_unity_linux_support.py" \
+    "$payload/tools/patch_linux_player.py" \
+    "$payload/tools/patch_game.py"
+
+  # 动态库应能正常加载（不执行任何游戏逻辑）。
+  if command -v ldd >/dev/null 2>&1; then
+    for so in "$payload"/lib/plugins/*.so "$payload"/lib/mono/*.so; do
+      ldd "$so" >/dev/null 2>&1 || {
+        printf '动态库依赖不完整: %s\n' "$so" >&2
+        return 1
+      }
+    done
+  fi
+}
+
+package() {
+  local payload=$srcdir/maimai-native-runtime
+
+  install -d "$pkgdir/usr/lib/maimai-native-runtime"
+  cp -a "$payload/." "$pkgdir/usr/lib/maimai-native-runtime/"
+
+  # 统一权限：目录 0755、文件 0644，可执行文件与 .so 保持 0755。
+  find "$pkgdir/usr/lib/maimai-native-runtime" -type d -exec chmod 0755 {} +
+  find "$pkgdir/usr/lib/maimai-native-runtime" -type f -exec chmod 0644 {} +
+  chmod 0755 "$pkgdir/usr/lib/maimai-native-runtime/install.sh"
+  chmod 0755 "$pkgdir/usr/lib/maimai-native-runtime/scripts/run_game.sh"
+  chmod 0755 "$pkgdir/usr/lib/maimai-native-runtime/build/dxbc2spv"
+  chmod 0755 "$pkgdir/usr/lib/maimai-native-runtime/build/spirv-cross"
+  find "$pkgdir/usr/lib/maimai-native-runtime/lib" -name '*.so' -exec chmod 0755 {} +
+  find "$pkgdir/usr/lib/maimai-native-runtime/lib" -type l -exec chmod 0755 {} + 2>/dev/null || true
+  find "$pkgdir/usr/lib/maimai-native-runtime/tools" -name '*.py' -exec chmod 0755 {} +
+
+  # udev 规则：控制器设备权限（不自动启用，用户自行复制安装）。
+  install -d "$pkgdir/usr/share/maimai-native-runtime"
+  install -Dm644 "$payload/config/udev/99-maimai-controller.rules" \
+    "$pkgdir/usr/share/maimai-native-runtime/99-maimai-controller.rules"
+
+  # 许可证与声明：区分本项目 GPL 代码与 Unity 版权说明。
+  install -Dm644 "$payload/LICENSE" \
+    "$pkgdir/usr/share/licenses/maimai-native-runtime/LICENSE"
+  install -Dm644 "$payload/NOTICE" \
+    "$pkgdir/usr/share/licenses/maimai-native-runtime/NOTICE"
+}

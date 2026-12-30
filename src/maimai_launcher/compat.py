@@ -35,6 +35,15 @@ CORE_PACKAGE_NAME = "maimai-native-core"
 CORE_REPO_DIRS = ("maimai-native-core", "sinmai-linux-native", "sinmai-native-core")
 CORE_REPO_URL = "https://github.com/clpsys/sinmai-linux-native"
 
+# 系统级安装的运行时包（Arch/deb 打包安装位置）。它是核心包的可分发子集：
+# 没有 Makefile 与 src/，但带有已编译的 build/（dxbc2spv、spirv-cross）与 tools/。
+RUNTIME_PACKAGE_NAME = "maimai-native-runtime"
+RUNTIME_PACKAGE_ROOTS = (
+    Path("/usr/lib") / RUNTIME_PACKAGE_NAME,
+    Path("/usr/local/lib") / RUNTIME_PACKAGE_NAME,
+    Path("/opt") / RUNTIME_PACKAGE_NAME,
+)
+
 
 @dataclass(frozen=True)
 class ProtonInfo:
@@ -175,3 +184,48 @@ def core_package_candidates() -> list[Path]:
 def find_core_package() -> Optional[Path]:
     candidates = core_package_candidates()
     return candidates[0] if candidates else None
+
+
+def looks_like_runtime_package(root: str | Path) -> bool:
+    """系统安装的运行时包：有 build/ 与 tools/，但没有 Makefile/src。"""
+
+    path = Path(root)
+    return (
+        path.is_dir()
+        and (path / "tools" / "patch_game.py").is_file()
+        and (path / "scripts" / "run_game.sh").is_file()
+        and (path / "build").is_dir()
+    )
+
+
+def runtime_package_candidates() -> list[Path]:
+    """查找系统级安装的运行时包；先看系统路径，再看环境变量覆盖。"""
+
+    roots: list[Path] = list(RUNTIME_PACKAGE_ROOTS)
+    env_runtime = os.environ.get("MAIMAI_NATIVE_RUNTIME", "").strip()
+    if env_runtime:
+        roots.insert(0, Path(env_runtime).expanduser())
+    result: list[Path] = []
+    seen: set[str] = set()
+    for root in roots:
+        if not str(root) or not looks_like_runtime_package(root):
+            continue
+        key = str(Path(root).resolve())
+        if key not in seen:
+            seen.add(key)
+            result.append(Path(root))
+    return result
+
+
+def find_runtime_package() -> Optional[Path]:
+    candidates = runtime_package_candidates()
+    return candidates[0] if candidates else None
+
+
+def find_native_assets_root() -> Optional[Path]:
+    """原生资源根：优先系统运行时包，其次用户自备的核心包源码树。"""
+
+    runtime = find_runtime_package()
+    if runtime is not None:
+        return runtime
+    return find_core_package()

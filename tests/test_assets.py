@@ -193,7 +193,7 @@ class AssetSwitchTests(unittest.TestCase):
         for rel in SHADER_ASSETS:
             original = self.package / f"{rel}.orig"
             (self.package / rel).write_bytes(original.read_bytes())
-        with mock.patch("maimai_launcher.assets.find_core_package", return_value=None):
+        with mock.patch("maimai_launcher.assets.find_native_assets_root", return_value=None):
             with self.assertRaises(AssetSwitchError):
                 ensure_native_assets(self.package)
 
@@ -211,7 +211,7 @@ class AssetSwitchTests(unittest.TestCase):
         mods = self.package / "Mods"
         (mods / "LinuxQrFix.dll").rename(mods / "LinuxQrFix.dll.linux-disabled")
         (mods / "ADXHIDIOMod.dll.windows-disabled").rename(mods / "ADXHIDIOMod.dll")
-        with mock.patch("maimai_launcher.assets.find_core_package", return_value=None):
+        with mock.patch("maimai_launcher.assets.find_native_assets_root", return_value=None):
             with self.assertRaises(AssetSwitchError):
                 ensure_native_assets(self.package)
         self.assertTrue((self.package / "Sinmai_Data/Plugins/x86_64").is_dir())

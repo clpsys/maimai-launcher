@@ -116,6 +116,12 @@ msgstr "TCP {0} 連線失敗：{1}"
 msgid "Unity 原生运行时"
 msgstr "Unity 原生執行時"
 
+msgid "Unity 运行库已就绪"
+msgstr "Unity 執行階段已就緒"
+
+msgid "Unity 运行库已部署完成。"
+msgstr "Unity 執行階段已部署完成。"
+
 msgid "VC++ 运行库 SHA256 不匹配：期望 {0}，实际 {1}"
 msgstr "VC++ 執行庫 SHA256 不符：預期 {0}，實際 {1}"
 
@@ -179,6 +185,9 @@ msgstr "[launcher] 讀取遊戲輸出失敗：{0}"
 msgid "[启动器 {0}] 启动 {1}"
 msgstr "[啟動器 {0}] 啟動 {1}"
 
+msgid "[启动器] Unity 运行库已部署"
+msgstr "[啟動器] Unity 執行階段已部署"
+
 msgid "[启动器] VC++ 运行库已安装"
 msgstr "[啟動器] VC++ 執行庫已安裝"
 
@@ -226,6 +235,9 @@ msgstr "[啟動器] 正在等待 Sinmai / amdaemon 程序出現…"
 
 msgid "[启动器] 游戏进程结束，退出码 {0}"
 msgstr "[啟動器] 遊戲程序結束，退出碼 {0}"
+
+msgid "[启动器] 部署 Unity 运行库失败：{0}"
+msgstr "[啟動器] 部署 Unity 執行階段失敗：{0}"
 
 msgid "libamdaemon_api.so / libCake.so 已就绪"
 msgstr "libamdaemon_api.so / libCake.so 已就緒"
@@ -284,11 +296,20 @@ msgstr "。請重新安裝遊戲或從備份還原這些檔案。"
 msgid "下载 Unity Linux Support"
 msgstr "下載 Unity Linux Support"
 
+msgid "下载 Unity 运行库失败：\n"
+msgstr "下載 Unity 執行階段失敗：\n"
+
 msgid "下载 VC++ 运行库失败：{0}"
 msgstr "下載 VC++ 執行庫失敗：{0}"
 
 msgid "下载位置：{0}\n校验：SHA256 {1}…\n核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。下载完成后不会自动启动游戏。"
 msgstr "下載位置：{0}\n校驗：SHA256 {1}…\n核心包只包含 Linux 原生執行層原始碼，不包含 Unity 二進位制或遊戲資料；下載完成後仍需要 Unity Linux Playback Support 並部署到遊戲目錄。下載完成後不會自動啟動遊戲。"
+
+msgid "下载完成但未找到 LinuxPlayer：{0}"
+msgstr "下載完成但未找到 LinuxPlayer：{0}"
+
+msgid "下载并部署"
+msgstr "下載並部署"
 
 msgid "下载核心包失败：{0}"
 msgstr "下載核心包失敗：{0}"
@@ -422,8 +443,14 @@ msgstr "原生播放器不可執行：{0}"
 msgid "原生核心包缺少 Shader 转译脚本：{0}"
 msgstr "原生核心包缺少 Shader 轉譯指令碼：{0}"
 
+msgid "原生模式需要 Unity {version} Linux Playback Support。该文件属于 Unity 的版权资源，无法随启动器分发，需要在你的机器上从 Unity 官方 CDN 下载（约 264 MB）并自动打补丁。"
+msgstr "原生模式需要 Unity {version} Linux Playback Support。該檔案屬於 Unity 的版權資源，無法隨啟動器分發，需要在你的機器上從 Unity 官方 CDN 下載（約 264 MB）並自動打補丁。"
+
 msgid "原生游戏目录"
 msgstr "原生遊戲目錄"
+
+msgid "原生游戏目录不存在：{0}"
+msgstr "原生遊戲目錄不存在：{0}"
 
 msgid "取消"
 msgstr "取消"
@@ -539,6 +566,9 @@ msgstr "已寫入 {0} · 遊戲內按住 Enter 刷卡"
 msgid "已创建 Y: 盘映射 → {0}"
 msgstr "已建立 Y: 盤對映 → {0}"
 
+msgid "已取消下载 Unity 运行库，未启动游戏"
+msgstr "已取消下載 Unity 執行階段，未啟動遊戲"
+
 msgid "已取消安装 VC++ 运行库，未启动游戏"
 msgstr "已取消安裝 VC++ 執行庫，未啟動遊戲"
 
@@ -596,8 +626,8 @@ msgstr "已選擇預設，儲存後生效"
 msgid "当前前缀缺少 VC++ 2012 运行库：{0}"
 msgstr "目前字首缺少 VC++ 2012 執行庫：{0}"
 
-msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
-msgstr "當前遊戲資產是 Windows 原始 Shader，而原生模式需要先轉譯。請把 maimai-native-core 放到啟動器同級目錄，或設定 MAIMAI_NATIVE_CORE。"
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请安装 maimai-native-runtime 运行时包，或把 maimai-native-core 放到启动器同级目录，也可设置 MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME。"
+msgstr "目前遊戲資產是 Windows 原始 Shader，而原生模式需要先轉譯。請安裝 maimai-native-runtime 執行階段套件，或把 maimai-native-core 放到啟動器同級目錄，也可設定 MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME。"
 
 msgid "快捷填卡号"
 msgstr "快捷填卡號"
@@ -740,6 +770,12 @@ msgstr "未找到 {0}，可在“網路與卡號”中填寫"
 msgid "未找到原生核心包，是否从 {0} 下载 {1}？"
 msgstr "未找到原生核心包，是否從 {0} 下載 {1}？"
 
+msgid "未找到原生运行时包或核心包。请先安装 maimai-native-runtime。"
+msgstr "未找到原生執行階段套件或核心套件。請先安裝 maimai-native-runtime。"
+
+msgid "未找到原生运行时包或核心包，无法获取 Unity 下载脚本。请先安装 maimai-native-runtime 运行时包。"
+msgstr "未找到原生執行階段套件或核心套件，無法取得 Unity 下載腳本。請先安裝 maimai-native-runtime 執行階段套件。"
+
 msgid "未检测到 Proton。推荐 {0}（AppID {1}，已验证 {2}）。"
 msgstr "未檢測到 Proton。推薦 {0}（AppID {1}，已驗證 {2}）。"
 
@@ -866,6 +902,9 @@ msgstr "檢測到正在執行的遊戲程序（PID {0}）"
 msgid "检测到：{0} · {1}。推荐 {2}（AppID {3}，已验证 {4}）。"
 msgstr "檢測到：{0} · {1}。推薦 {2}（AppID {3}，已驗證 {4}）。"
 
+msgid "正在下载 Unity 运行库，请稍候…"
+msgstr "正在下載 Unity 執行階段，請稍候…"
+
 msgid "正在下载 VC++ 2012 运行库…"
 msgstr "正在下載 VC++ 2012 執行庫…"
 
@@ -875,11 +914,23 @@ msgstr "正在下載原生核心包…"
 msgid "正在下载并安装 VC++ 2012 运行库…"
 msgstr "正在下載並安裝 VC++ 2012 執行庫…"
 
+msgid "正在下载并部署 Unity 运行库…"
+msgstr "正在下載並部署 Unity 執行階段…"
+
+msgid "正在为 Unity LinuxPlayer 打补丁…"
+msgstr "正在為 Unity LinuxPlayer 打補丁…"
+
 msgid "正在为原生模式转译 Shader（首次可能需要几分钟）…"
 msgstr "正在為原生模式轉譯 Shader（首次可能需要幾分鐘）…"
 
+msgid "正在从 Unity 官方 CDN 下载 {0} Linux Playback Support（约 {1} MB）…"
+msgstr "正在從 Unity 官方 CDN 下載 {0} Linux Playback Support（約 {1} MB）…"
+
 msgid "正在停止"
 msgstr "正在停止"
+
+msgid "正在准备下载 Unity 运行库…"
+msgstr "正在準備下載 Unity 執行階段…"
 
 msgid "正在准备运行库"
 msgstr "正在準備執行庫"
@@ -898,6 +949,9 @@ msgstr "正在等待遊戲程序出現…"
 
 msgid "正在请求停止游戏…"
 msgstr "正在請求停止遊戲…"
+
+msgid "正在部署 Unity 运行库，请稍候…"
+msgstr "正在部署 Unity 執行階段，請稍候…"
 
 msgid "注意"
 msgstr "注意"
@@ -950,6 +1004,9 @@ msgstr "遊戲由外部啟動，啟動器未接管該程序"
 msgid "游戏目录"
 msgstr "遊戲目錄"
 
+msgid "游戏目录已包含原生 Unity 运行时，跳过下载。"
+msgstr "遊戲目錄已包含原生 Unity 執行階段，略過下載。"
+
 msgid "游戏运行中"
 msgstr "遊戲執行中"
 
@@ -964,6 +1021,9 @@ msgstr "獨立 Wine 字首  ·  start.bat"
 
 msgid "独立的 wine64 或 wine 可执行文件"
 msgstr "獨立的 wine64 或 wine 可執行檔案"
+
+msgid "现在下载并部署吗？"
+msgstr "現在下載並部署嗎？"
 
 msgid "直接启动 Linux 原生版；优先使用游戏目录的 run_game.sh，缺失时自动写入内置版本。"
 msgstr "直接啟動 Linux 原生版；優先使用遊戲目錄的 run_game.sh，缺失時自動寫入內建版本。"
@@ -980,8 +1040,14 @@ msgstr "等待讀取"
 msgid "编辑启动配置  ·  Alt+1"
 msgstr "編輯啟動配置  ·  Alt+1"
 
+msgid "缺少 LinuxPlayer 补丁脚本：{0}"
+msgstr "缺少 LinuxPlayer 補丁腳本：{0}"
+
 msgid "缺少 Proton 脚本，未安装运行库"
 msgstr "缺少 Proton 指令碼，未安裝執行庫"
+
+msgid "缺少 Unity 下载脚本：{0}"
+msgstr "缺少 Unity 下載腳本：{0}"
 
 msgid "缺少 VC++ 运行库"
 msgstr "缺少 VC++ 執行庫"
@@ -997,6 +1063,9 @@ msgstr "缺少 {0}；聯網或原生介面可能不可用"
 
 msgid "缺少原始着色器备份，无法确认资产状态："
 msgstr "缺少原始著色器備份，無法確認資產狀態："
+
+msgid "缺少原生 Unity 运行库"
+msgstr "缺少原生 Unity 執行階段"
 
 msgid "缺少原生 Unity：请从 Unity 官方下载 {0} Linux Playback Support（changeset {1}，约 264 MB）。下载后使用核心包安装脚本，它会修补 LinuxPlayer 并部署运行库。"
 msgstr "缺少原生 Unity：請從 Unity 官方下載 {0} Linux Playback Support（changeset {1}，約 264 MB）。下載後使用核心包安裝指令碼，它會修補 LinuxPlayer 並部署執行庫。"
@@ -1036,6 +1105,9 @@ msgstr "maimai 仍在執行，關閉啟動器時要怎麼處理？"
 
 msgid "舞萌启动器"
 msgstr "maimai 啟動器"
+
+msgid "补丁 LinuxPlayer 失败：\n"
+msgstr "補丁 LinuxPlayer 失敗：\n"
 
 msgid "解压核心包失败：{0}"
 msgstr "解壓核心包失敗：{0}"
@@ -1079,6 +1151,9 @@ msgstr "執行庫"
 msgid "运行日志"
 msgstr "執行日誌"
 
+msgid "运行时包缺少 build/dxbc2spv，且该目录不是源码树无法编译："
+msgstr "執行階段套件缺少 build/dxbc2spv，且該目錄不是原始碼樹無法編譯："
+
 msgid "连接服务器与填写 Aime 卡号  ·  Alt+3"
 msgstr "連線伺服器與填寫 Aime 卡號  ·  Alt+3"
 
@@ -1121,6 +1196,12 @@ msgstr "透過 Steam Proton 啟動 Windows 版遊戲；支援 Proton Experimenta
 msgid "通过 Steam 的兼容层运行 Windows 版游戏"
 msgstr "透過 Steam 的相容層執行 Windows 版遊戲"
 
+msgid "部署 Unity 运行库失败：\n"
+msgstr "部署 Unity 執行階段失敗：\n"
+
+msgid "部署 Unity 运行库失败：{0}"
+msgstr "部署 Unity 執行階段失敗：{0}"
+
 msgid "配置文件"
 msgstr "配置檔案"
 
@@ -1162,6 +1243,9 @@ msgstr "English"
 
 msgid "前缀缺少原生运行库：{0}"
 msgstr "字首缺少原生執行庫：{0}"
+
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
+msgstr "當前遊戲資產是 Windows 原始 Shader，而原生模式需要先轉譯。請把 maimai-native-core 放到啟動器同級目錄，或設定 MAIMAI_NATIVE_CORE。"
 
 msgid "简体中文"
 msgstr "簡體中文"

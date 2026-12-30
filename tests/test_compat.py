@@ -13,6 +13,8 @@ from maimai_launcher.compat import (
     UNITY_LINUX_SUPPORT_URL,
     UNITY_VERSION,
     find_core_package,
+    find_native_assets_root,
+    find_runtime_package,
     inspect_proton,
     read_proton_version,
     unity_support_present,
@@ -138,6 +140,49 @@ class CompatTests(unittest.TestCase):
         ):
             os.environ.pop("MAIMAI_NATIVE_CORE", None)
             self.assertIsNone(find_core_package())
+
+    def test_find_runtime_package_via_env(self) -> None:
+        runtime = self.root / "maimai-native-runtime"
+        (runtime / "build").mkdir(parents=True)
+        (runtime / "tools").mkdir(parents=True)
+        (runtime / "scripts").mkdir(parents=True)
+        (runtime / "tools" / "patch_game.py").write_text("", encoding="utf-8")
+        (runtime / "scripts" / "run_game.sh").write_text("", encoding="utf-8")
+        with mock.patch.dict(os.environ, {"MAIMAI_NATIVE_RUNTIME": str(runtime)}):
+            self.assertEqual(find_runtime_package(), runtime)
+
+    def test_runtime_package_requires_tools_and_build(self) -> None:
+        fake = self.root / "not-a-runtime"
+        fake.mkdir()
+        with mock.patch.dict(os.environ, {"MAIMAI_NATIVE_RUNTIME": str(fake)}), mock.patch(
+            "maimai_launcher.compat.RUNTIME_PACKAGE_ROOTS", ()
+        ):
+            self.assertIsNone(find_runtime_package())
+
+    def test_native_assets_root_prefers_runtime_package(self) -> None:
+        runtime = self.root / "maimai-native-runtime"
+        (runtime / "build").mkdir(parents=True)
+        (runtime / "tools").mkdir(parents=True)
+        (runtime / "scripts").mkdir(parents=True)
+        (runtime / "tools" / "patch_game.py").write_text("", encoding="utf-8")
+        (runtime / "scripts" / "run_game.sh").write_text("", encoding="utf-8")
+        with mock.patch.dict(os.environ, {"MAIMAI_NATIVE_RUNTIME": str(runtime)}):
+            self.assertEqual(find_native_assets_root(), runtime)
+
+    def test_native_assets_root_falls_back_to_core_package(self) -> None:
+        fake = self.root / "maimai-launcher" / "src" / "maimai_launcher" / "compat.py"
+        fake.parent.mkdir(parents=True)
+        fake.write_text("", encoding="utf-8")
+        core = self.root / "maimai-native-core"
+        (core / "src" / "stubs").mkdir(parents=True)
+        (core / "Makefile").write_text("all:\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("MAIMAI_NATIVE_RUNTIME",)}
+        with mock.patch("maimai_launcher.compat.__file__", str(fake)), mock.patch(
+            "maimai_launcher.compat.Path.cwd", return_value=self.root
+        ), mock.patch("maimai_launcher.compat.RUNTIME_PACKAGE_ROOTS", ()), mock.patch.dict(
+            os.environ, env, clear=True
+        ):
+            self.assertEqual(find_native_assets_root(), core)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from .compat import find_core_package
+from .compat import find_native_assets_root
 
 # 原生安装会原地改写这些 Unity 资产；Proton/Wine 需要 .orig 中的 Windows D3D 版本。
 SHADER_ASSETS = (
@@ -198,11 +198,12 @@ def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> lis
         # 标记存在但 live 资产已与 .orig 相同（例如手动还原过），说明标记过期。
         marker.unlink()
 
-    core = Path(core_root) if core_root else find_core_package()
+    core = Path(core_root) if core_root else find_native_assets_root()
     if core is None:
         raise AssetSwitchError(
             "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。"
-            "请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
+            "请安装 maimai-native-runtime 运行时包，或把 maimai-native-core "
+            "放到启动器同级目录，也可设置 MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME。"
         )
     patch_game = core / "tools" / "patch_game.py"
     if not patch_game.is_file():
@@ -211,6 +212,12 @@ def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> lis
     dxbc2spv = _find_tool(core, ("dxbc2spv",))
     spirv_cross = _find_tool(core, ("spirv-cross",))
     if dxbc2spv is None:
+        # 只有源码树（含 Makefile）才能 make tools；系统运行时包应自带预编译产物。
+        if not (core / "Makefile").is_file():
+            raise AssetSwitchError(
+                "运行时包缺少 build/dxbc2spv，且该目录不是源码树无法编译："
+                + str(core)
+            )
         notes.append("未找到 dxbc2spv，正在核心包中执行 `make tools`…")
         build_error = _build_core_tools(core)
         if build_error is None:

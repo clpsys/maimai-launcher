@@ -116,6 +116,12 @@ msgstr "TCP {0} の接続に失敗：{1}"
 msgid "Unity 原生运行时"
 msgstr "Unity ネイティブランタイム"
 
+msgid "Unity 运行库已就绪"
+msgstr "Unity ランタイムの準備ができました"
+
+msgid "Unity 运行库已部署完成。"
+msgstr "Unity ランタイムの配置が完了しました。"
+
 msgid "VC++ 运行库 SHA256 不匹配：期望 {0}，实际 {1}"
 msgstr "VC++ ランタイム SHA256 が一致しません：期待 {0}、実際 {1}"
 
@@ -179,6 +185,9 @@ msgstr "[launcher] ゲーム出力の読み込みに失敗：{0}"
 msgid "[启动器 {0}] 启动 {1}"
 msgstr "[ランチャー {0}] 起動 {1}"
 
+msgid "[启动器] Unity 运行库已部署"
+msgstr "[ランチャー] Unity ランタイムを配置しました"
+
 msgid "[启动器] VC++ 运行库已安装"
 msgstr "[ランチャー] VC++ ランタイムをインストールしました"
 
@@ -226,6 +235,9 @@ msgstr "[ランチャー] Sinmai / amdaemon プロセスの出現を待ってい
 
 msgid "[启动器] 游戏进程结束，退出码 {0}"
 msgstr "[ランチャー] ゲームプロセスが終了、終了コード {0}"
+
+msgid "[启动器] 部署 Unity 运行库失败：{0}"
+msgstr "[ランチャー] Unity ランタイムの配置に失敗：{0}"
 
 msgid "libamdaemon_api.so / libCake.so 已就绪"
 msgstr "libamdaemon_api.so / libCake.so の準備完了"
@@ -284,11 +296,20 @@ msgstr "。ゲームを再インストールするか、バックアップから
 msgid "下载 Unity Linux Support"
 msgstr "Unity Linux Support をダウンロード"
 
+msgid "下载 Unity 运行库失败：\n"
+msgstr "Unity ランタイムのダウンロードに失敗：\n"
+
 msgid "下载 VC++ 运行库失败：{0}"
 msgstr "VC++ ランタイムのダウンロードに失敗：{0}"
 
 msgid "下载位置：{0}\n校验：SHA256 {1}…\n核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。下载完成后不会自动启动游戏。"
 msgstr "ダウンロード先：{0}\nチェックサム：SHA256 {1}…\nコアパッケージには Linux ネイティブランタイムのソースのみが含まれ、Unity バイナリやゲームデータは含まれません。ダウンロード後も Unity Linux Playback Support が必要で、ゲームディレクトリへ配置してください。ダウンロード後にゲームは自動起動しません。"
+
+msgid "下载完成但未找到 LinuxPlayer：{0}"
+msgstr "ダウンロードは完了しましたが LinuxPlayer が見つかりません：{0}"
+
+msgid "下载并部署"
+msgstr "ダウンロードして配置"
 
 msgid "下载核心包失败：{0}"
 msgstr "コアパッケージのダウンロードに失敗：{0}"
@@ -422,8 +443,14 @@ msgstr "ネイティブプレイヤーが実行可能ではありません：{0}
 msgid "原生核心包缺少 Shader 转译脚本：{0}"
 msgstr "ネイティブコアパッケージに Shader 変換スクリプトがありません：{0}"
 
+msgid "原生模式需要 Unity {version} Linux Playback Support。该文件属于 Unity 的版权资源，无法随启动器分发，需要在你的机器上从 Unity 官方 CDN 下载（约 264 MB）并自动打补丁。"
+msgstr "ネイティブモードには Unity {version} Linux Playback Support が必要です。このファイルは Unity の著作権リソースのためランチャーと一緒に配布できません。お使いのマシンで Unity 公式 CDN からダウンロード（約 264 MB）し、自動でパッチを適用します。"
+
 msgid "原生游戏目录"
 msgstr "ネイティブゲームディレクトリ"
+
+msgid "原生游戏目录不存在：{0}"
+msgstr "ネイティブゲームディレクトリが存在しません：{0}"
 
 msgid "取消"
 msgstr "キャンセル"
@@ -539,6 +566,9 @@ msgstr "{0} に書き込みました · ゲーム内で Enter を長押しして
 msgid "已创建 Y: 盘映射 → {0}"
 msgstr "Y: ドライブ割り当てを作成しました → {0}"
 
+msgid "已取消下载 Unity 运行库，未启动游戏"
+msgstr "Unity ランタイムのダウンロードをキャンセルしました。ゲームは起動していません"
+
 msgid "已取消安装 VC++ 运行库，未启动游戏"
 msgstr "VC++ ランタイムのインストールをキャンセルしました。ゲームは起動しません"
 
@@ -596,8 +626,8 @@ msgstr "プリセットを選択しました。保存後に有効です"
 msgid "当前前缀缺少 VC++ 2012 运行库：{0}"
 msgstr "現在のプレフィックスに VC++ 2012 ランタイムがありません：{0}"
 
-msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
-msgstr "現在のゲームアセットは Windows 用の元 Shader で、ネイティブモードには先に変換が必要です。maimai-native-core をランチャーの兄弟ディレクトリに置くか、MAIMAI_NATIVE_CORE を設定してください。"
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请安装 maimai-native-runtime 运行时包，或把 maimai-native-core 放到启动器同级目录，也可设置 MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME。"
+msgstr "現在のゲームアセットは Windows の Shader なので、ネイティブモードでは先に変換が必要です。maimai-native-runtime パッケージをインストールするか、maimai-native-core をランチャーと同じ階層に置くか、MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME を設定してください。"
 
 msgid "快捷填卡号"
 msgstr "カード番号をクイック入力"
@@ -740,6 +770,12 @@ msgstr "{0} が見つかりません。「ネットワークとカード」で�
 msgid "未找到原生核心包，是否从 {0} 下载 {1}？"
 msgstr "ネイティブコアパッケージが見つかりません。{0} から {1} をダウンロードしますか？"
 
+msgid "未找到原生运行时包或核心包。请先安装 maimai-native-runtime。"
+msgstr "ネイティブランタイムパッケージまたはコアパッケージが見つかりません。先に maimai-native-runtime をインストールしてください。"
+
+msgid "未找到原生运行时包或核心包，无法获取 Unity 下载脚本。请先安装 maimai-native-runtime 运行时包。"
+msgstr "ネイティブランタイムパッケージまたはコアパッケージが見つからないため、Unity ダウンロードスクリプトを取得できません。先に maimai-native-runtime パッケージをインストールしてください。"
+
 msgid "未检测到 Proton。推荐 {0}（AppID {1}，已验证 {2}）。"
 msgstr "Proton を検出しません。推奨：{0}（AppID {1}、検証済み {2}）。"
 
@@ -866,6 +902,9 @@ msgstr "実行中のゲームプロセスを検出しました（PID {0}）"
 msgid "检测到：{0} · {1}。推荐 {2}（AppID {3}，已验证 {4}）。"
 msgstr "検出：{0} · {1}。推奨 {2}（AppID {3}、検証済み {4}）。"
 
+msgid "正在下载 Unity 运行库，请稍候…"
+msgstr "Unity ランタイムをダウンロードしています。しばらくお待ちください…"
+
 msgid "正在下载 VC++ 2012 运行库…"
 msgstr "VC++ 2012 ランタイムをダウンロード中…"
 
@@ -875,11 +914,23 @@ msgstr "ネイティブコアパッケージをダウンロード中…"
 msgid "正在下载并安装 VC++ 2012 运行库…"
 msgstr "VC++ 2012 ランタイムをダウンロードしてインストール中…"
 
+msgid "正在下载并部署 Unity 运行库…"
+msgstr "Unity ランタイムをダウンロードして配置しています…"
+
+msgid "正在为 Unity LinuxPlayer 打补丁…"
+msgstr "Unity LinuxPlayer にパッチを適用しています…"
+
 msgid "正在为原生模式转译 Shader（首次可能需要几分钟）…"
 msgstr "ネイティブモード用に Shader を変換中（初回は数分かかる場合があります）…"
 
+msgid "正在从 Unity 官方 CDN 下载 {0} Linux Playback Support（约 {1} MB）…"
+msgstr "Unity 公式 CDN から {0} Linux Playback Support をダウンロードしています（約 {1} MB）…"
+
 msgid "正在停止"
 msgstr "停止中"
+
+msgid "正在准备下载 Unity 运行库…"
+msgstr "Unity ランタイムのダウンロードを準備しています…"
 
 msgid "正在准备运行库"
 msgstr "ランタイムを準備中"
@@ -898,6 +949,9 @@ msgstr "ゲームプロセスの出現を待っています…"
 
 msgid "正在请求停止游戏…"
 msgstr "ゲーム停止を要求中…"
+
+msgid "正在部署 Unity 运行库，请稍候…"
+msgstr "Unity ランタイムを配置しています。しばらくお待ちください…"
 
 msgid "注意"
 msgstr "注意"
@@ -950,6 +1004,9 @@ msgstr "ゲームは外部で起動されたため、ランチャーはこのプ
 msgid "游戏目录"
 msgstr "ゲームディレクトリ"
 
+msgid "游戏目录已包含原生 Unity 运行时，跳过下载。"
+msgstr "ゲームディレクトリにはすでにネイティブ Unity ランタイムが含まれているため、ダウンロードをスキップします。"
+
 msgid "游戏运行中"
 msgstr "ゲーム実行中"
 
@@ -964,6 +1021,9 @@ msgstr "独立 Wine プレフィックス  ·  start.bat"
 
 msgid "独立的 wine64 或 wine 可执行文件"
 msgstr "独立した wine64 または wine 実行ファイル"
+
+msgid "现在下载并部署吗？"
+msgstr "今すぐダウンロードして配置しますか？"
 
 msgid "直接启动 Linux 原生版；优先使用游戏目录的 run_game.sh，缺失时自动写入内置版本。"
 msgstr "Linux ネイティブ版を直接起動；ゲームディレクトリの run_game.sh を優先し、無い場合は内蔵版を書き込みます。"
@@ -980,8 +1040,14 @@ msgstr "読み込み待ち"
 msgid "编辑启动配置  ·  Alt+1"
 msgstr "起動設定を編集  ·  Alt+1"
 
+msgid "缺少 LinuxPlayer 补丁脚本：{0}"
+msgstr "LinuxPlayer パッチスクリプトがありません：{0}"
+
 msgid "缺少 Proton 脚本，未安装运行库"
 msgstr "Proton スクリプトがありません。ランタイムをインストールしませんでした"
+
+msgid "缺少 Unity 下载脚本：{0}"
+msgstr "Unity ダウンロードスクリプトがありません：{0}"
 
 msgid "缺少 VC++ 运行库"
 msgstr "VC++ ランタイムがありません"
@@ -997,6 +1063,9 @@ msgstr "{0} がありません。ネットワークやネイティブインタ�
 
 msgid "缺少原始着色器备份，无法确认资产状态："
 msgstr "元のシェーダーバックアップが不足しているため、アセット状態を確認できません："
+
+msgid "缺少原生 Unity 运行库"
+msgstr "ネイティブ Unity ランタイムがありません"
 
 msgid "缺少原生 Unity：请从 Unity 官方下载 {0} Linux Playback Support（changeset {1}，约 264 MB）。下载后使用核心包安装脚本，它会修补 LinuxPlayer 并部署运行库。"
 msgstr "ネイティブ Unity がありません：Unity 公式から {0} Linux Playback Support（changeset {1}、約 264 MB）をダウンロードしてください。ダウンロード後、コアパッケージのインストールスクリプトで LinuxPlayer をパッチしランタイムを配置します。"
@@ -1036,6 +1105,9 @@ msgstr "maimai でらっくす は実行中です。ランチャーを閉じる�
 
 msgid "舞萌启动器"
 msgstr "maimai でらっくす ランチャー"
+
+msgid "补丁 LinuxPlayer 失败：\n"
+msgstr "LinuxPlayer へのパッチ適用に失敗：\n"
 
 msgid "解压核心包失败：{0}"
 msgstr "コアパッケージの解凍に失敗：{0}"
@@ -1079,6 +1151,9 @@ msgstr "ランタイム"
 msgid "运行日志"
 msgstr "実行ログ"
 
+msgid "运行时包缺少 build/dxbc2spv，且该目录不是源码树无法编译："
+msgstr "ランタイムパッケージに build/dxbc2spv がなく、このディレクトリはソースツリーではないためコンパイルできません："
+
 msgid "连接服务器与填写 Aime 卡号  ·  Alt+3"
 msgstr "サーバーに接続し Aime カード番号を入力  ·  Alt+3"
 
@@ -1121,6 +1196,12 @@ msgstr "Steam Proton で Windows 版を起動；Proton Experimental、その他�
 msgid "通过 Steam 的兼容层运行 Windows 版游戏"
 msgstr "Steam の互換レイヤーで Windows 版ゲームを実行"
 
+msgid "部署 Unity 运行库失败：\n"
+msgstr "Unity ランタイムの配置に失敗：\n"
+
+msgid "部署 Unity 运行库失败：{0}"
+msgstr "Unity ランタイムの配置に失敗：{0}"
+
 msgid "配置文件"
 msgstr "設定ファイル"
 
@@ -1159,6 +1240,9 @@ msgstr "、終了コード {0}"
 
 msgid "English"
 msgstr "English"
+
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
+msgstr "現在のゲームアセットは Windows 用の元 Shader で、ネイティブモードには先に変換が必要です。maimai-native-core をランチャーの兄弟ディレクトリに置くか、MAIMAI_NATIVE_CORE を設定してください。"
 
 msgid "日本語"
 msgstr "日本語"

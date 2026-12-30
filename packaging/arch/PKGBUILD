@@ -1,15 +1,16 @@
 # Maintainer: maimai-launcher contributors
 # Arch Linux 打包：只安装启动器（GUI、入口脚本与图标）。
-# 原生核心包 maimai-native-core、Unity 运行时和游戏文件由用户另行安装。
+# 原生运行层由依赖包 maimai-native-runtime 提供；Unity 私有运行库与游戏
+# 文件仍由用户在本机补齐（启动器可自动下载并打补丁）。
 
 pkgname=maimai-launcher
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器"
 arch=('any')
 url="https://github.com/clpsys/maimai-launcher"
 license=('GPL-3.0-or-later')
-depends=('python-pyqt6')
+depends=('python-pyqt6' 'maimai-native-runtime')
 makedepends=('git')
 _desktop_sha256='e8c5c223bc88ae9c8007475b4be89b12fc4e0aed9d57578a4c6e17aa34864d71'
 source=(

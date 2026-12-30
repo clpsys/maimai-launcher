@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maimai-launcher"
-version = "0.1.7"
+version = "0.1.8"
 description = "舞萌 DX 的 Wine/Proton 与 Linux 原生 Unity 启动器"
 requires-python = ">=3.10"
 dependencies = ["PyQt6>=6.5"]

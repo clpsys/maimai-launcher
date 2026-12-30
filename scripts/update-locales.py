@@ -29,7 +29,7 @@ LOCALE_ROOT = PACKAGE / "locale"
 DOMAIN = "maimai-launcher"
 LANGUAGES = ("en", "zh_TW", "ja")
 HEADER = {
-    "Project-Id-Version": "maimai-launcher 0.1.7",
+    "Project-Id-Version": "maimai-launcher 0.1.8",
     "Report-Msgid-Bugs-To": "https://github.com/clpsys/maimai-launcher/issues",
     "MIME-Version": "1.0",
     "Content-Type": "text/plain; charset=UTF-8",

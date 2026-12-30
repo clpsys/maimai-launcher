@@ -57,16 +57,20 @@ bash packaging/deb/build-deb.sh
 sudo apt install ./dist/maimai-launcher_0.1.7_all.deb
 ```
 
-Or install `dist/maimai-launcher_0.1.7_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
+Or install `dist/maimai-launcher_0.1.8_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
 
 ### Arch Linux (PKGBUILD)
 
 ```bash
-cd packaging/arch
+cd packaging/arch-runtime
+makepkg -si
+cd ../arch
 makepkg -si
 ```
 
-The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.7` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
+Install `maimai-native-runtime` (the native runtime layer, `arch=(x86_64)`) first, then `maimai-launcher`. The launcher package lists the runtime in `depends`, so `pacman -U` or an AUR install pulls both. The runtime package carries only what this project compiles itself: C stubs, Mono stubs, `LinuxQrFix.dll`, `dxbc2spv`, `spirv-cross`, config templates and scripts. Unity's proprietary runtime libraries and game files are not distributed with it.
+
+The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.8` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
 
 The first launch scans game directories, Steam, Proton and the native Package directory automatically; paths can also be selected in the UI or edited manually.
 
@@ -89,6 +93,17 @@ Three Proton builds were tested on this machine and completed the full `start.ba
 The Proton page shows the detected version and marks Experimental builds as recommended. It also documents how the launcher works: setting Steam Compat paths, AppID and compatibility prefix automatically, repairing the `Y:` drive mapping automatically, switching Windows shaders and Linux plugin libraries automatically, and writing a bundled `start.bat` when missing.
 
 ### When Unity Linux native support is missing
+
+After installing the `maimai-native-runtime` package (Arch), the launcher detects the
+runtime layer on the system. When the Unity runtime libraries are missing, clicking
+"Download Unity Linux Support" (or just starting the game) asks for confirmation,
+downloads the ~264 MB support package from Unity's official CDN, patches
+`LinuxPlayer` on this machine and deploys it to the game directory, then continues
+the launch.
+
+Unity's LinuxPlayer and runtime libraries are proprietary to Unity Technologies and
+are not distributed with this project; only the download URL and the automatic
+patching flow are provided.
 
 Linux native mode requires **Unity 2018.4.7f1 Linux Playback Support** (changeset `b9a993fd1334`, official package about 264 MB):
 

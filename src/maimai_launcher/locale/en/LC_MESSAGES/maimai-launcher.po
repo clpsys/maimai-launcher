@@ -116,6 +116,12 @@ msgstr "TCP {0} connection failed: {1}"
 msgid "Unity 原生运行时"
 msgstr "Unity native runtime"
 
+msgid "Unity 运行库已就绪"
+msgstr "Unity runtime ready"
+
+msgid "Unity 运行库已部署完成。"
+msgstr "Unity runtime deployed."
+
 msgid "VC++ 运行库 SHA256 不匹配：期望 {0}，实际 {1}"
 msgstr "VC++ runtime SHA256 mismatch: expected {0}, got {1}"
 
@@ -179,6 +185,9 @@ msgstr "[launcher] Failed to read game output: {0}"
 msgid "[启动器 {0}] 启动 {1}"
 msgstr "[Launcher {0}] Launching {1}"
 
+msgid "[启动器] Unity 运行库已部署"
+msgstr "[launcher] Unity runtime deployed"
+
 msgid "[启动器] VC++ 运行库已安装"
 msgstr "[launcher] VC++ runtime installed"
 
@@ -226,6 +235,9 @@ msgstr "[Launcher] Waiting for Sinmai / amdaemon process…"
 
 msgid "[启动器] 游戏进程结束，退出码 {0}"
 msgstr "[Launcher] Game process exited with code {0}"
+
+msgid "[启动器] 部署 Unity 运行库失败：{0}"
+msgstr "[launcher] Failed to deploy Unity runtime: {0}"
 
 msgid "libamdaemon_api.so / libCake.so 已就绪"
 msgstr "libamdaemon_api.so / libCake.so ready"
@@ -284,11 +296,20 @@ msgstr ". Reinstall the game or restore these files from a backup."
 msgid "下载 Unity Linux Support"
 msgstr "Download Unity Linux Support"
 
+msgid "下载 Unity 运行库失败：\n"
+msgstr "Failed to download Unity runtime:\n"
+
 msgid "下载 VC++ 运行库失败：{0}"
 msgstr "Failed to download the VC++ runtime: {0}"
 
 msgid "下载位置：{0}\n校验：SHA256 {1}…\n核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。下载完成后不会自动启动游戏。"
 msgstr "Location: {0}\nChecksum: SHA256 {1}…\nThe core package contains only the Linux native runtime source, not Unity binaries or game data. Unity Linux Playback Support is still required and must be deployed to the game directory. The game will not start automatically after download."
+
+msgid "下载完成但未找到 LinuxPlayer：{0}"
+msgstr "Download finished but LinuxPlayer was not found: {0}"
+
+msgid "下载并部署"
+msgstr "Download and deploy"
 
 msgid "下载核心包失败：{0}"
 msgstr "Core package download failed: {0}"
@@ -422,8 +443,14 @@ msgstr "Native player is not executable: {0}"
 msgid "原生核心包缺少 Shader 转译脚本：{0}"
 msgstr "Native core package is missing the shader conversion script: {0}"
 
+msgid "原生模式需要 Unity {version} Linux Playback Support。该文件属于 Unity 的版权资源，无法随启动器分发，需要在你的机器上从 Unity 官方 CDN 下载（约 264 MB）并自动打补丁。"
+msgstr "Native mode needs Unity {version} Linux Playback Support. This file is a Unity copyrighted resource and cannot be redistributed with the launcher; it is downloaded from Unity's official CDN (~264 MB) and patched automatically on your machine."
+
 msgid "原生游戏目录"
 msgstr "Native game directory"
+
+msgid "原生游戏目录不存在：{0}"
+msgstr "Native game directory does not exist: {0}"
 
 msgid "取消"
 msgstr "Cancel"
@@ -539,6 +566,9 @@ msgstr "Written to {0} · hold Enter in-game to swipe"
 msgid "已创建 Y: 盘映射 → {0}"
 msgstr "Created Y: drive mapping → {0}"
 
+msgid "已取消下载 Unity 运行库，未启动游戏"
+msgstr "Cancelled Unity runtime download; the game was not started"
+
 msgid "已取消安装 VC++ 运行库，未启动游戏"
 msgstr "VC++ runtime installation cancelled; the game was not started"
 
@@ -596,8 +626,8 @@ msgstr "Preset selected; takes effect after saving"
 msgid "当前前缀缺少 VC++ 2012 运行库：{0}"
 msgstr "The current prefix is missing VC++ 2012 runtime libraries: {0}"
 
-msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
-msgstr "Current assets are original Windows shaders; native mode requires conversion first. Place maimai-native-core next to the launcher or set MAIMAI_NATIVE_CORE."
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请安装 maimai-native-runtime 运行时包，或把 maimai-native-core 放到启动器同级目录，也可设置 MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME。"
+msgstr "The current game assets are Windows shaders and native mode requires translation first. Install the maimai-native-runtime package, or place maimai-native-core next to the launcher, or set MAIMAI_NATIVE_CORE / MAIMAI_NATIVE_RUNTIME."
 
 msgid "快捷填卡号"
 msgstr "Quick card fill"
@@ -740,6 +770,12 @@ msgstr "{0} not found; fill it in on the Network & Card page"
 msgid "未找到原生核心包，是否从 {0} 下载 {1}？"
 msgstr "Native core package not found. Download {1} from {0}?"
 
+msgid "未找到原生运行时包或核心包。请先安装 maimai-native-runtime。"
+msgstr "Native runtime package or core package not found. Install maimai-native-runtime first."
+
+msgid "未找到原生运行时包或核心包，无法获取 Unity 下载脚本。请先安装 maimai-native-runtime 运行时包。"
+msgstr "Native runtime package or core package not found; cannot obtain the Unity download script. Install the maimai-native-runtime package first."
+
 msgid "未检测到 Proton。推荐 {0}（AppID {1}，已验证 {2}）。"
 msgstr "Proton not detected. Recommended: {0} (AppID {1}, verified {2})."
 
@@ -866,6 +902,9 @@ msgstr "Running game process detected (PID {0})"
 msgid "检测到：{0} · {1}。推荐 {2}（AppID {3}，已验证 {4}）。"
 msgstr "Detected: {0} · {1}. Recommended: {2} (AppID {3}, verified {4})."
 
+msgid "正在下载 Unity 运行库，请稍候…"
+msgstr "Downloading the Unity runtime, please wait…"
+
 msgid "正在下载 VC++ 2012 运行库…"
 msgstr "Downloading the VC++ 2012 runtime…"
 
@@ -875,11 +914,23 @@ msgstr "Downloading native core package…"
 msgid "正在下载并安装 VC++ 2012 运行库…"
 msgstr "Downloading and installing the VC++ 2012 runtime…"
 
+msgid "正在下载并部署 Unity 运行库…"
+msgstr "Downloading and deploying the Unity runtime…"
+
+msgid "正在为 Unity LinuxPlayer 打补丁…"
+msgstr "Patching the Unity LinuxPlayer…"
+
 msgid "正在为原生模式转译 Shader（首次可能需要几分钟）…"
 msgstr "Converting shaders for native mode (first run may take a few minutes)…"
 
+msgid "正在从 Unity 官方 CDN 下载 {0} Linux Playback Support（约 {1} MB）…"
+msgstr "Downloading Unity {0} Linux Playback Support from Unity's official CDN (~{1} MB)…"
+
 msgid "正在停止"
 msgstr "Stopping"
+
+msgid "正在准备下载 Unity 运行库…"
+msgstr "Preparing to download the Unity runtime…"
 
 msgid "正在准备运行库"
 msgstr "Preparing runtime"
@@ -898,6 +949,9 @@ msgstr "Waiting for game process…"
 
 msgid "正在请求停止游戏…"
 msgstr "Requesting game stop…"
+
+msgid "正在部署 Unity 运行库，请稍候…"
+msgstr "Deploying the Unity runtime, please wait…"
 
 msgid "注意"
 msgstr "Warning"
@@ -950,6 +1004,9 @@ msgstr "Game was started externally; the launcher is not managing this process"
 msgid "游戏目录"
 msgstr "Game directory"
 
+msgid "游戏目录已包含原生 Unity 运行时，跳过下载。"
+msgstr "The game directory already contains the native Unity runtime; skipping download."
+
 msgid "游戏运行中"
 msgstr "Game running"
 
@@ -964,6 +1021,9 @@ msgstr "Standalone Wine prefix  ·  start.bat"
 
 msgid "独立的 wine64 或 wine 可执行文件"
 msgstr "Standalone wine64 or wine executable"
+
+msgid "现在下载并部署吗？"
+msgstr "Download and deploy now?"
 
 msgid "直接启动 Linux 原生版；优先使用游戏目录的 run_game.sh，缺失时自动写入内置版本。"
 msgstr "Run the Linux native build directly; prefers run_game.sh in the game directory and writes a bundled one when missing."
@@ -980,8 +1040,14 @@ msgstr "Waiting to load"
 msgid "编辑启动配置  ·  Alt+1"
 msgstr "Edit launch configuration  ·  Alt+1"
 
+msgid "缺少 LinuxPlayer 补丁脚本：{0}"
+msgstr "Missing LinuxPlayer patch script: {0}"
+
 msgid "缺少 Proton 脚本，未安装运行库"
 msgstr "Missing Proton script; the runtime was not installed"
+
+msgid "缺少 Unity 下载脚本：{0}"
+msgstr "Missing Unity download script: {0}"
 
 msgid "缺少 VC++ 运行库"
 msgstr "Missing VC++ runtime"
@@ -997,6 +1063,9 @@ msgstr "Missing {0}; network or native interfaces may be unavailable"
 
 msgid "缺少原始着色器备份，无法确认资产状态："
 msgstr "Missing original shader backups; cannot verify asset state: "
+
+msgid "缺少原生 Unity 运行库"
+msgstr "Native Unity runtime missing"
 
 msgid "缺少原生 Unity：请从 Unity 官方下载 {0} Linux Playback Support（changeset {1}，约 264 MB）。下载后使用核心包安装脚本，它会修补 LinuxPlayer 并部署运行库。"
 msgstr "Native Unity missing: download Unity {0} Linux Playback Support (changeset {1}, about 264 MB) from Unity. Then run the core package installer, which patches LinuxPlayer and deploys runtimes."
@@ -1036,6 +1105,9 @@ msgstr "maimai is still running. What should happen when closing the launcher?"
 
 msgid "舞萌启动器"
 msgstr "maimai Launcher"
+
+msgid "补丁 LinuxPlayer 失败：\n"
+msgstr "Failed to patch LinuxPlayer:\n"
 
 msgid "解压核心包失败：{0}"
 msgstr "Failed to extract core package: {0}"
@@ -1079,6 +1151,9 @@ msgstr "Runtime libraries"
 msgid "运行日志"
 msgstr "Logs"
 
+msgid "运行时包缺少 build/dxbc2spv，且该目录不是源码树无法编译："
+msgstr "The runtime package is missing build/dxbc2spv and this directory is not a source tree, so it cannot be compiled:"
+
 msgid "连接服务器与填写 Aime 卡号  ·  Alt+3"
 msgstr "Connect to server and set Aime card  ·  Alt+3"
 
@@ -1121,6 +1196,12 @@ msgstr "Launch the Windows version via Steam Proton; supports Proton Experimenta
 msgid "通过 Steam 的兼容层运行 Windows 版游戏"
 msgstr "Run the Windows version through Steam's compatibility layer"
 
+msgid "部署 Unity 运行库失败：\n"
+msgstr "Failed to deploy the Unity runtime:\n"
+
+msgid "部署 Unity 运行库失败：{0}"
+msgstr "Failed to deploy the Unity runtime: {0}"
+
 msgid "配置文件"
 msgstr "Config files"
 
@@ -1162,6 +1243,9 @@ msgstr "English"
 
 msgid "前缀缺少原生运行库：{0}"
 msgstr "Prefix is missing native runtimes: {0}"
+
+msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
+msgstr "Current assets are original Windows shaders; native mode requires conversion first. Place maimai-native-core next to the launcher or set MAIMAI_NATIVE_CORE."
 
 msgid "简体中文"
 msgstr "Simplified Chinese"

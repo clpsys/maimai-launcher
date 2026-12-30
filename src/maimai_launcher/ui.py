@@ -42,7 +42,7 @@ from .compat import (
     UNITY_CHANGESET,
     UNITY_LINUX_SUPPORT_URL,
     UNITY_VERSION,
-    find_core_package,
+    find_native_assets_root,
     inspect_proton,
     unity_support_present,
 )
@@ -295,6 +295,11 @@ class _VCRuntimeBridge(QObject):
     done = pyqtSignal(bool, str)
 
 
+class _UnityRuntimeBridge(QObject):
+    stage = pyqtSignal(str)
+    done = pyqtSignal(bool, str)
+
+
 class LauncherWindow(QMainWindow):
     def __init__(self, config_path: Optional[Path] = None) -> None:
         super().__init__()
@@ -335,6 +340,11 @@ class LauncherWindow(QMainWindow):
         self._vc_bridge.done.connect(self._on_vc_runtime_done)
         self._vc_installing = False
         self._resume_launch_after_vc = False
+        self._unity_bridge = _UnityRuntimeBridge(self)
+        self._unity_bridge.stage.connect(self._on_unity_runtime_stage)
+        self._unity_bridge.done.connect(self._on_unity_runtime_done)
+        self._unity_installing = False
+        self._resume_launch_after_unity = False
 
         self._save_timer = QTimer(self)
         self._save_timer.setSingleShot(True)
@@ -1363,10 +1373,67 @@ class LauncherWindow(QMainWindow):
         self._on_mode_clicked(index)
 
     def _open_unity_download(self) -> None:
-        QDesktopServices.openUrl(QUrl(UNITY_LINUX_SUPPORT_URL))
+        """自动下载并部署 Unity 运行库；失败时回退到打开官网页面。"""
+
+        if self._unity_installing:
+            self._notice_override = ("正在下载 Unity 运行库，请稍候…", "run")
+            self._refresh()
+            return
+        if self.config.mode == "native":
+            root_value = expand(self.config.native_root)
+        elif self.config.game_root:
+            root_value = str(Path(expand(self.config.game_root)) / "Package")
+        else:
+            root_value = ""
+        if not root_value:
+            QDesktopServices.openUrl(QUrl(UNITY_LINUX_SUPPORT_URL))
+            return
+        root = Path(root_value)
+        if not root.is_dir():
+            self._notice_override = (f"原生游戏目录不存在：{root}", "error")
+            self._refresh()
+            return
+
+        self._unity_installing = True
+        self._notice_override = ("正在准备下载 Unity 运行库…", "run")
+        self._refresh()
+        game_dir = str(root)
+
+        def worker() -> None:
+            try:
+                from .unity_runtime import install_unity_runtime
+
+                install_unity_runtime(game_dir, stage=lambda text: self._unity_bridge.stage.emit(text))
+            except Exception as exc:
+                self._unity_bridge.done.emit(False, str(exc))
+            else:
+                self._unity_bridge.done.emit(True, "")
+
+        threading.Thread(target=worker, name="maimai-unity-runtime", daemon=True).start()
+
+    def _on_unity_runtime_stage(self, message: str) -> None:
+        self._notice_override = (message, "run")
+        self._refresh()
+
+    def _on_unity_runtime_done(self, ok: bool, message: str) -> None:
+        self._unity_installing = False
+        if not ok:
+            self._resume_launch_after_unity = False
+            self._notice_override = (f"部署 Unity 运行库失败：{message}", "error")
+            self._append_log_line(f"[启动器] 部署 Unity 运行库失败：{message}")
+            self._flush_log()
+            self._refresh()
+            return
+        self._append_log_line("[启动器] Unity 运行库已部署")
+        self._flush_log()
+        self._notice_override = ("Unity 运行库已就绪", "ok")
+        self._refresh()
+        if self._resume_launch_after_unity:
+            self._resume_launch_after_unity = False
+            self._launch()
 
     def _open_unity_guide(self) -> None:
-        core = find_core_package()
+        core = find_native_assets_root()
         target = str(core) if core is not None else UNITY_LINUX_SUPPORT_URL
         QDesktopServices.openUrl(QUrl.fromLocalFile(target) if core is not None else QUrl(target))
 
@@ -1394,7 +1461,7 @@ class LauncherWindow(QMainWindow):
         else:
             root_value = ""
         ready = unity_support_present(root_value) if root_value else False
-        core = find_core_package()
+        core = find_native_assets_root()
         if ready:
             self.native_unity_label.setText(
                 f"已检测到原生 Unity 运行时（{UNITY_VERSION} Linux Playback Support）。"
@@ -1426,7 +1493,7 @@ class LauncherWindow(QMainWindow):
                 self._show_network_page()
                 return
         mode, engine = MODE_ORDER[index]
-        if (mode, engine) == ("native", "native") and find_core_package() is None:
+        if (mode, engine) == ("native", "native") and find_native_assets_root() is None:
             if not self._confirm_core_download():
                 self._notice_override = ("未切换到原生模式：缺少核心包", "warn")
                 self._refresh()
@@ -1890,6 +1957,9 @@ class LauncherWindow(QMainWindow):
         if not self._ensure_vc_runtime_before_launch():
             return
 
+        if not self._ensure_unity_runtime_before_launch():
+            return
+
         try:
             plan = build_plan(self.config)
             notes = prepare_launch(self.config, plan)
@@ -1938,6 +2008,60 @@ class LauncherWindow(QMainWindow):
             compat = expand(self.config.compat_data)
             value = str(Path(compat) / "pfx") if compat else ""
         return Path(value) if value else None
+
+    def _ensure_unity_runtime_before_launch(self) -> bool:
+        """原生模式缺少 Unity 运行库时，确认后自动下载补齐。返回是否可继续。"""
+
+        if self.config.mode != "native":
+            return True
+        if self._unity_installing:
+            self._notice_override = ("正在部署 Unity 运行库，请稍候…", "run")
+            self._render_hero(self.current_checks)
+            return False
+        root_value = expand(self.config.native_root)
+        if not root_value or unity_support_present(root_value):
+            return True
+        root = Path(root_value)
+        if not root.is_dir():
+            return True
+
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("缺少原生 Unity 运行库"))
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setText(
+            tr(
+                "原生模式需要 Unity {version} Linux Playback Support。"
+                "该文件属于 Unity 的版权资源，无法随启动器分发，"
+                "需要在你的机器上从 Unity 官方 CDN 下载（约 264 MB）并自动打补丁。"
+            ).format(version=UNITY_VERSION)
+        )
+        box.setInformativeText(tr("现在下载并部署吗？"))
+        yes = box.addButton(tr("下载并部署"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(tr("取消"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is not yes:
+            self._notice_override = ("已取消下载 Unity 运行库，未启动游戏", "warn")
+            self._render_hero(self.current_checks)
+            return False
+
+        self._unity_installing = True
+        self._resume_launch_after_unity = True
+        self._notice_override = ("正在准备下载 Unity 运行库…", "run")
+        self._render_hero(self.current_checks)
+        game_dir = str(root)
+
+        def worker() -> None:
+            try:
+                from .unity_runtime import install_unity_runtime
+
+                install_unity_runtime(game_dir, stage=lambda text: self._unity_bridge.stage.emit(text))
+            except Exception as exc:
+                self._unity_bridge.done.emit(False, str(exc))
+            else:
+                self._unity_bridge.done.emit(True, "")
+
+        threading.Thread(target=worker, name="maimai-unity-runtime", daemon=True).start()
+        return False
 
     def _ensure_vc_runtime_before_launch(self) -> bool:
         """启动游戏前检查 VC++ 运行库；缺失时弹窗手动确认后再下载安装。

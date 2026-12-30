@@ -1,0 +1,18 @@
+pkgbase = maimai-native-runtime
+	pkgdesc = maimai DX 的 Linux 原生运行层（不含 Unity 私有运行库，运行时自动下载补齐）
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/clpsys/maimai-launcher
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = gcc-libs
+	optdepends = maimai-launcher: 图形界面启动器，可自动检测本运行时并引导补全 Unity 组件
+	optdepends = python: 下载并补丁 Unity 运行库、以及转译着色器所需
+	optdepends = python-unitypy: 转译游戏着色器（--patch-shaders）
+	optdepends = python-lz4: 转译游戏着色器（--patch-shaders）
+	optdepends = spirv-cross: 转译游戏着色器（--patch-shaders）
+	source = maimai-native-runtime-payload.tar.zst
+	sha256sums = 4d8dfcc5c4a4fe8b6894360082dd071d9803bdcb111c581f1163904685f8dd51
+
+pkgname = maimai-native-runtime
