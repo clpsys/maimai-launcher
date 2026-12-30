@@ -54,10 +54,10 @@ sudo dnf install python3-qt6
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.5_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.6_all.deb
 ```
 
-或直接 `sudo dpkg -i dist/maimai-launcher_0.1.5_all.deb` 后补装依赖。deb 会把启动器装到
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.6_all.deb` 后补装依赖。deb 会把启动器装到
 `/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面菜单与图标目录；见
 [packaging/deb/README.md](packaging/deb/README.md)。
 
@@ -68,7 +68,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.5` tag，也支持通过
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.6` tag，也支持通过
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
 [packaging/arch/README.md](packaging/arch/README.md)。
 

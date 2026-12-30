@@ -1,3 +1,14 @@
+maimai-launcher (0.1.6) unstable; urgency=medium
+
+  * Document tested Proton versions (Experimental 11.0, Proton 11.0 and
+    Proton 10.0) and their known limitations in all three READMEs.
+  * Remove the Apple design section and add a third-party/Sega disclaimer.
+  * Drop references to the unused mimiaomc/maimai-linux upstream and
+    remove the unused UPSTREAM_REPO_URL constant.
+  * Rename UI screenshots from apple-* to ui-*.
+
+ -- maimai-launcher maintainers <maintainers@maimai-launcher.invalid>  Wed, 30 Dec 2026 16:45:00 +0800
+
 maimai-launcher (0.1.5) unstable; urgency=medium
 
   * Add Simplified Chinese, Traditional Chinese and English UI language

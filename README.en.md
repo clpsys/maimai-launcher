@@ -54,10 +54,10 @@ Install to the application menu (per-user, no root required):
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.5_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.6_all.deb
 ```
 
-Or install `dist/maimai-launcher_0.1.5_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
+Or install `dist/maimai-launcher_0.1.6_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
 
 ### Arch Linux (PKGBUILD)
 
@@ -66,7 +66,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.5` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
+The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.6` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
 
 The first launch scans game directories, Steam, Proton and the native Package directory automatically; paths can also be selected in the UI or edited manually.
 
