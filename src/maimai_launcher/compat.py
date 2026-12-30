@@ -32,9 +32,8 @@ def expand(value: str) -> str:
 
 
 CORE_PACKAGE_NAME = "maimai-native-core"
-CORE_REPO_DIRS = ("maimai-native-core", "sinmai-linux-native", "maimai-linux-native")
+CORE_REPO_DIRS = ("maimai-native-core", "sinmai-linux-native", "sinmai-native-core")
 CORE_REPO_URL = "https://github.com/clpsys/sinmai-linux-native"
-UPSTREAM_REPO_URL = "https://github.com/mimiaomc/maimai-linux"
 
 
 @dataclass(frozen=True)

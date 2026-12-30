@@ -145,7 +145,7 @@ def add_shadow(
     offset_y: int = 8,
     alpha: int | None = None,
 ) -> None:
-    """给卡片加柔和的层级阴影；Apple 风格靠材质与层级而不是边框堆叠。"""
+    """给卡片加柔和的层级阴影，靠材质与层级区分而不是边框堆叠。"""
 
     effect = QGraphicsDropShadowEffect(widget)
     effect.setBlurRadius(blur)
