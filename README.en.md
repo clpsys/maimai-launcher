@@ -146,6 +146,13 @@ Native capabilities provided by the runtime layer (the launcher only invokes the
 
 With the GUI, the launcher uses `run_game.sh` by default and passes `MAIMAI_NO_COLOR=1` to avoid terminal color codes in logs.
 
+Bundled script behavior:
+
+- Extra arguments are forwarded to the game unchanged (e.g. `--music 8 --difficulty 3`).
+- Scripts exit with the game's exit code; `run_game.sh` takes the status of `Sinmai.x86_64` from the pipeline, so a crash is never masked by a successful `tee`.
+- `start.bat` waits for `amdaemon.exe` to become ready before starting `Sinmai.exe`, avoiding startup races.
+- Screen arguments default to `-screen-fullscreen 0 -screen-width 1080 -screen-height 1920` and can be overridden with `MAIMAI_SCREEN_ARGS`.
+
 The first native-mode shader translation needs `build/dxbc2spv` inside the core package. When the launcher detects that the tool is missing, it runs `make tools` in the core package automatically (requires `make` and `libvkd3d-shader` development headers); failures show the `make` output. It can also be built manually:
 
 ```bash

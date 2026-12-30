@@ -150,6 +150,13 @@ Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-heig
 
 如果只需要图形界面，启动器默认走 `run_game.sh`，会沿用上述脚本行为；界面会把 `MAIMAI_NO_COLOR=1` 传给脚本，避免日志里混入终端颜色控制码。
 
+内置脚本的行为约定：
+
+- 附加参数会原样透传给游戏（例如 `--music 8 --difficulty 3`），启动器不会吞掉或改写。
+- 脚本以游戏的退出码结束；`run_game.sh` 取管道中 `Sinmai.x86_64` 的状态，不会因为 `tee` 成功而把崩溃报成 0。
+- `start.bat` 会先等待 `amdaemon.exe` 启动就绪，再拉起 `Sinmai.exe`，避免竞态导致的启动失败。
+- 屏幕参数默认 `-screen-fullscreen 0 -screen-width 1080 -screen-height 1920`，可用环境变量 `MAIMAI_SCREEN_ARGS` 覆盖。
+
 原生模式首次转译 Shader 需要核心包内的 `build/dxbc2spv`。启动器发现该工具缺失时，会自动在核心包目录执行 `make tools`（需要 `make` 和 `libvkd3d-shader` 开发头文件）；构建失败会显示 `make` 的输出。也可以手动执行：
 
 ```bash

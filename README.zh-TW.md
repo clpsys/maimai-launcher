@@ -150,6 +150,13 @@ Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-heig
 
 如果只需要圖形介面，啟動器預設走 `run_game.sh`，會沿用上述指令碼行為；介面會把 `MAIMAI_NO_COLOR=1` 傳給指令碼，避免日誌裡混入終端顏色控制碼。
 
+內建指令碼的行為約定：
+
+- 附加參數會原樣透傳給遊戲（例如 `--music 8 --difficulty 3`），啟動器不會吞掉或改寫。
+- 指令碼以遊戲的退出碼結束；`run_game.sh` 取管道中 `Sinmai.x86_64` 的狀態，不會因為 `tee` 成功而把崩潰報成 0。
+- `start.bat` 會先等待 `amdaemon.exe` 啟動就緒，再拉起 `Sinmai.exe`，避免競態導致的啟動失敗。
+- 螢幕參數預設 `-screen-fullscreen 0 -screen-width 1080 -screen-height 1920`，可用環境變數 `MAIMAI_SCREEN_ARGS` 覆蓋。
+
 原生模式首次轉譯 Shader 需要核心包內的 `build/dxbc2spv`。啟動器發現該工具缺失時，會自動在核心包目錄執行 `make tools`（需要 `make` 和 `libvkd3d-shader` 開發標頭檔案）；構建失敗會顯示 `make` 的輸出。也可以手動執行：
 
 ```bash
