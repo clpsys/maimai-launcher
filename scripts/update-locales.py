@@ -27,9 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "src" / "maimai_launcher"
 LOCALE_ROOT = PACKAGE / "locale"
 DOMAIN = "maimai-launcher"
-LANGUAGES = ("en", "zh_TW")
+LANGUAGES = ("en", "zh_TW", "ja")
 HEADER = {
-    "Project-Id-Version": "maimai-launcher 0.1.6",
+    "Project-Id-Version": "maimai-launcher 0.1.7",
     "Report-Msgid-Bugs-To": "https://github.com/clpsys/maimai-launcher/issues",
     "MIME-Version": "1.0",
     "Content-Type": "text/plain; charset=UTF-8",

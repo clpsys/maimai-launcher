@@ -54,10 +54,10 @@ sudo dnf install python3-qt6
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.6_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.7_all.deb
 ```
 
-或直接 `sudo dpkg -i dist/maimai-launcher_0.1.6_all.deb` 后补装依赖。deb 会把启动器装到
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.7_all.deb` 后补装依赖。deb 会把启动器装到
 `/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面菜单与图标目录；见
 [packaging/deb/README.md](packaging/deb/README.md)。
 
@@ -68,7 +68,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.6` tag，也支持通过
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.7` tag，也支持通过
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
 [packaging/arch/README.md](packaging/arch/README.md)。
 
@@ -220,7 +220,7 @@ make tools
 ## 界面操作
 
 - 侧边栏切换 `Proton` / `Wine` / `Linux 原生`，以及 `启动配置` / `运行日志` / `网络与卡号`。
-- 侧边栏的“语言”可选 **简体中文 / 繁體中文 / English**，选择会保存到配置；侧边栏的“项目主页”会打开当前项目仓库。
+- 侧边栏的“语言”可选 **简体中文 / 繁體中文 / English / 日本語**，选择会保存到配置；侧边栏的“项目主页”会打开当前项目仓库。
 - 右侧卡片填写路径并自动保存；左侧实时检查配置，错误字段会标红。
 - 点“启动游戏”后界面先显示“启动中…”，并每秒检查真正的游戏进程（`Sinmai.exe` /
   `Sinmai.x86_64` / `amdaemon.exe`）。检测到后才会显示“运行中”，不会把只有
@@ -265,7 +265,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ## 本地化
 
-界面文案以简体中文为源语言，繁體中文和 English 通过标准 GNU gettext 维护：
+界面文案以简体中文为源语言，繁體中文、English 和日本語通过标准 GNU gettext 维护：
 
 ```text
 src/maimai_launcher/locale/<语言>/LC_MESSAGES/maimai-launcher.po

@@ -55,7 +55,7 @@ class AppConfig:
             result.mode = defaults.mode
         if result.engine not in ENGINES:
             result.engine = defaults.engine
-        if result.language not in ("zh_CN", "zh_TW", "en"):
+        if result.language not in ("zh_CN", "zh_TW", "en", "ja"):
             result.language = defaults.language
         if not result.app_id.strip():
             result.app_id = DEFAULT_APP_ID

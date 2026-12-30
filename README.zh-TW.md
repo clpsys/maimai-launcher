@@ -1,4 +1,4 @@
-# 舞萌啟動器
+# maimai 啟動器
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md)
 
@@ -54,10 +54,10 @@ sudo dnf install python3-qt6
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.6_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.7_all.deb
 ```
 
-或直接 `sudo dpkg -i dist/maimai-launcher_0.1.6_all.deb` 後補裝依賴。deb 會把啟動器裝到
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.7_all.deb` 後補裝依賴。deb 會把啟動器裝到
 `/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面選單與圖示目錄；見
 [packaging/deb/README.md](packaging/deb/README.md)。
 
@@ -68,7 +68,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-PKGBUILD 依賴 Arch 官方倉庫的 `python-pyqt6`；預設原始碼為倉庫的 `v0.1.6` tag，也支援透過
+PKGBUILD 依賴 Arch 官方倉庫的 `python-pyqt6`；預設原始碼為倉庫的 `v0.1.7` tag，也支援透過
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用釋出歸檔。詳見
 [packaging/arch/README.md](packaging/arch/README.md)。
 
@@ -220,7 +220,7 @@ make tools
 ## 介面操作
 
 - 側邊欄切換 `Proton` / `Wine` / `Linux 原生`，以及 `啟動配置` / `執行日誌` / `網路與卡號`。
-- 側邊欄的“語言”可選 **簡體中文 / 繁體中文 / English**，選擇會儲存到配置；側邊欄的“專案主頁”會開啟當前專案倉庫。
+- 側邊欄的“語言”可選 **簡體中文 / 繁體中文 / English / 日本語**，選擇會儲存到配置；側邊欄的“專案主頁”會開啟當前專案倉庫。
 - 右側卡片填寫路徑並自動儲存；左側實時檢查配置，錯誤欄位會標紅。
 - 點“啟動遊戲”後介面先顯示“啟動中…”，並每秒檢查真正的遊戲程序（`Sinmai.exe` /
   `Sinmai.x86_64` / `amdaemon.exe`）。檢測到後才會顯示“執行中”，不會把只有
@@ -265,7 +265,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ## 本地化
 
-介面文案以簡體中文為源語言，繁體中文和 English 透過標準 GNU gettext 維護：
+介面文案以簡體中文為源語言，繁體中文、English 和日本語透過標準 GNU gettext 維護：
 
 ```text
 src/maimai_launcher/locale/<語言>/LC_MESSAGES/maimai-launcher.po

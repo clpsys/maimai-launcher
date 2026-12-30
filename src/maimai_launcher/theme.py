@@ -543,6 +543,12 @@ QComboBox::drop-down {{
     border: none;
     width: 22px;
 }}
+QComboBox#languageSelector {{
+    padding: 0 12px;
+    min-height: 38px;
+    max-height: 38px;
+    font-size: 13px;
+}}
 QComboBox QAbstractItemView {{
     background: {t['surface']};
     color: {t['ink']};

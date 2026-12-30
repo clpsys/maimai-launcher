@@ -5,11 +5,12 @@ import re
 from pathlib import Path
 from typing import Any
 
-LANGUAGES = ("zh_CN", "zh_TW", "en")
+LANGUAGES = ("zh_CN", "zh_TW", "en", "ja")
 LANGUAGE_NAMES = {
     "zh_CN": "简体中文",
     "zh_TW": "繁體中文",
     "en": "English",
+    "ja": "日本語",
 }
 DEFAULT_LANGUAGE = "zh_CN"
 
@@ -34,6 +35,8 @@ def normalize_language(value: str | None) -> str:
         "zh_hk": "zh_TW",
         "en_us": "en",
         "en_gb": "en",
+        "ja_jp": "ja",
+        "jp": "ja",
     }
     if value in LANGUAGES:
         return value

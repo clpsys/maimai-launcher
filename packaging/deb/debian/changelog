@@ -1,3 +1,12 @@
+maimai-launcher (0.1.7) unstable; urgency=medium
+
+  * Add Japanese (ja) UI translation; brand names now follow the language:
+    "舞萌" for Simplified Chinese and "maimai" / "maimai でらっくす" otherwise.
+  * Fix English configuration page bottom buttons being clipped on long labels.
+  * Align the sidebar language selector with the project homepage button.
+
+ -- maimai-launcher maintainers <maintainers@maimai-launcher.invalid>  Wed, 30 Dec 2026 18:10:00 +0800
+
 maimai-launcher (0.1.6) unstable; urgency=medium
 
   * Document tested Proton versions (Experimental 11.0, Proton 11.0 and

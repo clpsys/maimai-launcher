@@ -3,7 +3,7 @@
 # Run scripts/update-locales.py after changing source strings.
 msgid ""
 msgstr ""
-"Project-Id-Version: maimai-launcher 0.1.6\n"
+"Project-Id-Version: maimai-launcher 0.1.7\n"
 "Report-Msgid-Bugs-To: https://github.com/clpsys/maimai-launcher/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1029,13 +1029,13 @@ msgid "自定义…"
 msgstr "自定義…"
 
 msgid "舞萌 DX"
-msgstr "舞萌 DX"
+msgstr "maimai DX"
 
 msgid "舞萌仍在运行，关闭启动器时要怎么处理？"
-msgstr "舞萌仍在執行，關閉啟動器時要怎麼處理？"
+msgstr "maimai 仍在執行，關閉啟動器時要怎麼處理？"
 
 msgid "舞萌启动器"
-msgstr "舞萌啟動器"
+msgstr "maimai 啟動器"
 
 msgid "解压核心包失败：{0}"
 msgstr "解壓核心包失敗：{0}"

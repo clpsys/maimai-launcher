@@ -21,7 +21,7 @@ eval "$(bash -c '
   declare -p pkgname pkgver pkgrel arch depends makedepends license url source sha256sums
 ' _ "$here/PKGBUILD")"
 [[ $pkgname == maimai-launcher ]] || fail "pkgname=$pkgname"
-[[ $pkgver == 0.1.6 ]] || fail "pkgver=$pkgver"
+[[ $pkgver == 0.1.7 ]] || fail "pkgver=$pkgver"
 [[ $pkgrel == 1 ]] || fail "pkgrel=$pkgrel"
 [[ ${arch[*]} == any ]] || fail "arch=${arch[*]}"
 [[ ${depends[*]} == python-pyqt6 ]] || fail "depends=${depends[*]}"
@@ -66,6 +66,8 @@ cp "$here/maimai-launcher.desktop" "$srcdir/maimai-launcher.desktop"
   || fail '缺少 English 翻译资源'
 [[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/locale/zh_TW/LC_MESSAGES/maimai-launcher.mo ]] \
   || fail '缺少繁體中文翻译资源'
+[[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/locale/ja/LC_MESSAGES/maimai-launcher.mo ]] \
+  || fail '缺少日本語翻译资源'
 [[ -f $pkgdir/usr/share/applications/maimai-launcher.desktop ]] || fail '缺少桌面文件'
 [[ -f $pkgdir/usr/share/icons/hicolor/scalable/apps/maimai-launcher.svg ]] || fail '缺少图标'
 [[ -f $pkgdir/usr/share/licenses/maimai-launcher/LICENSE ]] || fail '缺少许可证'

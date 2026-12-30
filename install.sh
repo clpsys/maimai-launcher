@@ -25,7 +25,9 @@ cat > "$DESKTOP_FILE" <<EOF
 Type=Application
 Version=1.0
 Name=舞萌启动器
-Name[en]=Maimai Launcher
+Name[zh_TW]=maimai 啟動器
+Name[ja]=maimai でらっくす ランチャー
+Name[en]=maimai Launcher
 Comment=管理 Wine/Proton 与 Linux 原生 Unity 的舞萌启动方式
 Exec="$INSTALL_DIR/maimai-launcher" %U
 Icon=$INSTALL_DIR/assets/icon.svg

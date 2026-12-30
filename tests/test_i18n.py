@@ -16,9 +16,10 @@ class I18nTests(unittest.TestCase):
         i18n.set_language("zh_CN")
 
     def test_languages_and_normalization(self) -> None:
-        self.assertEqual(i18n.LANGUAGES, ("zh_CN", "zh_TW", "en"))
+        self.assertEqual(i18n.LANGUAGES, ("zh_CN", "zh_TW", "en", "ja"))
         self.assertEqual(i18n.normalize_language("zh-Hant"), "zh_TW")
         self.assertEqual(i18n.normalize_language("en-US"), "en")
+        self.assertEqual(i18n.normalize_language("ja-JP"), "ja")
         self.assertEqual(i18n.normalize_language("fr"), "zh_CN")
 
     def test_chinese_traditional_and_english_translations(self) -> None:
@@ -26,6 +27,7 @@ class I18nTests(unittest.TestCase):
             "zh_CN": "启动游戏",
             "zh_TW": "啟動遊戲",
             "en": "Launch game",
+            "ja": "ゲームを起動",
         }
         for language, text in expected.items():
             i18n.set_language(language)
@@ -52,7 +54,7 @@ class I18nTests(unittest.TestCase):
         self.assertEqual(i18n.tr("简体中文"), "簡體中文")
 
     def test_locale_catalogs_exist(self) -> None:
-        for language in ("en", "zh_TW"):
+        for language in ("en", "zh_TW", "ja"):
             mo = i18n.LOCALE_DIR / language / "LC_MESSAGES" / "maimai-launcher.mo"
             po = mo.with_suffix(".po")
             self.assertTrue(mo.is_file(), mo)

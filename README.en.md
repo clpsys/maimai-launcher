@@ -54,10 +54,10 @@ Install to the application menu (per-user, no root required):
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.6_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.7_all.deb
 ```
 
-Or install `dist/maimai-launcher_0.1.6_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
+Or install `dist/maimai-launcher_0.1.7_all.deb` with `sudo dpkg -i` and install missing dependencies. The deb installs the launcher under `/usr/lib/maimai-launcher/`, provides `/usr/bin/maimai-launcher`, and adds desktop menu entries and icons; see [packaging/deb/README.md](packaging/deb/README.md).
 
 ### Arch Linux (PKGBUILD)
 
@@ -66,7 +66,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.6` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
+The PKGBUILD depends on `python-pyqt6` from the official Arch repositories; the default source is the repository's `v0.1.7` tag, and `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` can select a release archive instead. See [packaging/arch/README.md](packaging/arch/README.md).
 
 The first launch scans game directories, Steam, Proton and the native Package directory automatically; paths can also be selected in the UI or edited manually.
 
@@ -209,7 +209,7 @@ Options: `game directory`, `Wine executable`, `Wine prefix`. Launch sets `WINEPR
 ## UI
 
 - The sidebar switches between `Proton` / `Wine` / `Linux native` and `Configuration` / `Logs` / `Network & Card`.
-- The sidebar "Language" selector offers **简体中文 / 繁體中文 / English** and saves the choice to config; "Project homepage" opens this repository.
+- The sidebar "Language" selector offers **简体中文 / 繁體中文 / English / 日本語** and saves the choice to config; "Project homepage" opens this repository.
 - The right card edits paths and saves automatically; the left side checks configuration in real time and marks invalid fields in red.
 - Pressing "Launch game" first shows "Starting…" and checks for real game processes (`Sinmai.exe` / `Sinmai.x86_64` / `amdaemon.exe`) every second. Only then does it show "Running", so a wrapper process alone is never mistaken for a running game.
 - If the launched process exits and no game process ever appears, it reports "Launch failed: game process not detected".
@@ -251,7 +251,7 @@ Tests cover configuration round-trips and tolerance, directory auto-detection, Y
 
 ## Localization
 
-UI strings use Simplified Chinese as the source language; Traditional Chinese and English are maintained with standard GNU gettext:
+UI strings use Simplified Chinese as the source language; Traditional Chinese, English and Japanese are maintained with standard GNU gettext:
 
 ```text
 src/maimai_launcher/locale/<language>/LC_MESSAGES/maimai-launcher.po
