@@ -51,8 +51,12 @@ def ensure_y_mapping(game_root: str, pfx: str | Path) -> Optional[str]:
 def prepare_launch(config: AppConfig, plan: LaunchPlan) -> list[str]:
     notes: list[str] = []
     from .assets import ensure_native_assets, restore_windows_assets
+    from .bundled import ensure_bundled_scripts
 
     package = Path(plan.cwd) / "Package" if plan.is_windows else Path(plan.cwd)
+    # 登录器内置的 start.bat / run_game.sh 在游戏目录缺少对应脚本时自动补写；
+    # 游戏自带的脚本优先，已有文件绝不覆盖。
+    notes.extend(ensure_bundled_scripts(config))
     if plan.is_windows:
         # Proton/Wine 只能使用 Windows DXBC 着色器；若此前跑过原生模式，
         # 必须先从 .orig 恢复原始资产，否则 D3D11 会渲染成粉屏。

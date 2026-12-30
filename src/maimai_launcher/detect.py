@@ -39,7 +39,8 @@ def _windows_game_root_valid(value: str) -> bool:
     if not value:
         return False
     root = Path(expand(value))
-    return (root / "start.bat").is_file() and (root / "Package" / "Sinmai.exe").is_file()
+    # start.bat 可以由启动器在首次启动时自动补写；只有游戏本体缺失才算无效。
+    return (root / "Package" / "Sinmai.exe").is_file()
 
 
 def _native_root_valid(value: str) -> bool:
@@ -281,9 +282,9 @@ def _game_check(config: AppConfig) -> CheckResult:
     root_value = expand(config.game_root)
     root = Path(root_value) if root_value else None
     if not root_value:
-        return CheckResult("game_root", "游戏文件", "error", "请选择包含 start.bat 与 Package 的游戏目录")
+        return CheckResult("game_root", "游戏文件", "error", "请选择包含 Package/Sinmai.exe 的游戏目录")
     ok = _windows_game_root_valid(root_value)
-    detail = str(root) if ok else "未找到 start.bat 或 Package/Sinmai.exe"
+    detail = str(root) if ok else "未找到 Package/Sinmai.exe"
     return _check("game_root", "游戏文件", ok, detail, detail)
 
 
@@ -425,7 +426,7 @@ def _validate_native(config: AppConfig) -> list[CheckResult]:
     else:
         checks.append(CheckResult(
             "native_script", "启动脚本", "warn",
-            "未找到 run_game.sh；将按上游约定直接启动 Sinmai.x86_64",
+            "未找到 run_game.sh；启动时将写入启动器内置脚本",
         ))
 
     plugins = (root / "Sinmai_Data" / "Plugins" / "x86_64") if root else None

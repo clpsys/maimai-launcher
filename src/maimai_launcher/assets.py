@@ -152,6 +152,36 @@ def _find_tool(core: Optional[Path], names: tuple[str, ...]) -> Optional[str]:
     return None
 
 
+def _build_core_tools(core: Path) -> Optional[str]:
+    """核心包缺少 build/dxbc2spv 时尝试执行 `make tools`，成功返回错误信息 None。"""
+
+    makefile = core / "Makefile"
+    source = core / "src" / "tools" / "dxbc2spv.c"
+    if not makefile.is_file() or not source.is_file():
+        return "核心包缺少 Makefile 或 src/tools/dxbc2spv.c，无法自动构建 dxbc2spv"
+    make = shutil.which("make")
+    if make is None:
+        return "未找到 make，无法在核心包中执行 `make tools`"
+    try:
+        result = subprocess.run(
+            [make, "tools"],
+            cwd=str(core),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return "核心包 `make tools` 超时（120 秒）"
+    except OSError as exc:
+        return f"无法执行 make tools：{exc}"
+    if result.returncode != 0:
+        tail = "\n".join((result.stdout or "").splitlines()[-8:])
+        return "核心包 `make tools` 失败：\n" + (tail or f"退出码 {result.returncode}")
+    return None
+
+
 def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> list[str]:
     """确保原生模式使用 GLSL Shader；必要时调用核心包的 patch_game.py 重新转译。"""
 
@@ -181,9 +211,17 @@ def ensure_native_assets(package: Path, core_root: Optional[Path] = None) -> lis
     dxbc2spv = _find_tool(core, ("dxbc2spv",))
     spirv_cross = _find_tool(core, ("spirv-cross",))
     if dxbc2spv is None:
-        raise AssetSwitchError(
-            "未找到 dxbc2spv。请在核心包里执行 `make tools` 后再启动原生模式：" + str(core)
-        )
+        notes.append("未找到 dxbc2spv，正在核心包中执行 `make tools`…")
+        build_error = _build_core_tools(core)
+        if build_error is None:
+            dxbc2spv = _find_tool(core, ("dxbc2spv",))
+            if dxbc2spv is not None:
+                notes.append(f"已构建 dxbc2spv：{dxbc2spv}")
+        if dxbc2spv is None:
+            detail = build_error or "make tools 完成后仍未找到 build/dxbc2spv"
+            raise AssetSwitchError(
+                "未找到 dxbc2spv，自动构建未成功：" + detail + "\n核心包：" + str(core)
+            )
     if spirv_cross is None:
         raise AssetSwitchError("未找到 spirv-cross，请安装后重试")
 

@@ -95,21 +95,21 @@ MODE_COPY = {
         "length_name": "Proton",
         "eyebrow": "STEAM PROTON  ·  WINDOWS COMPATIBILITY",
         "hint": "Steam 兼容前缀  ·  start.bat",
-        "callout": "通过 Steam Proton 启动 Windows 版游戏，沿用 start.bat 与 Y: 盘映射。",
+        "callout": "通过 Steam Proton 启动 Windows 版游戏；优先使用游戏目录的 start.bat，缺失时自动写入内置版本。",
         "subtitle": "通过 Steam 的兼容层运行 Windows 版游戏",
     },
     ("proton", "wine"): {
         "length_name": "Wine",
         "eyebrow": "WINE  ·  WINDOWS COMPATIBILITY",
         "hint": "独立 Wine 前缀  ·  start.bat",
-        "callout": "使用独立 Wine 前缀启动 Windows 版游戏，不经过 Steam。",
+        "callout": "使用独立 Wine 前缀启动 Windows 版游戏；优先使用游戏目录的 start.bat，缺失时自动写入内置版本。",
         "subtitle": "使用独立的 Wine 前缀运行 Windows 版游戏",
     },
     ("native", "native"): {
         "length_name": "Linux 原生",
         "eyebrow": "LINUX NATIVE  ·  UNITY PLAYER",
         "hint": "Sinmai.x86_64  ·  GLCore",
-        "callout": "直接启动 Linux 原生版，沿用上游 run_game.sh 的 Mono 与动态库路径。",
+        "callout": "直接启动 Linux 原生版；优先使用游戏目录的 run_game.sh，缺失时自动写入内置版本。",
         "subtitle": "运行 clpsys/sinmai-linux-native 部署的原生 Unity 运行时",
     },
 }
@@ -124,6 +124,7 @@ ERROR_FIELD_MAP = {
     "wine_prefix": ["wine_prefix"],
     "native_root": ["native_root"],
     "native_player": ["native_root"],
+    "native_script": ["native_root"],
 }
 
 
@@ -719,9 +720,9 @@ class LauncherWindow(QMainWindow):
         page, layout = self._new_form_page()
         self._add_field(
             layout, "game_root", "游戏目录",
-            "/path/to/SDEZ_1.66（含 start.bat）",
+            "/path/to/SDEZ_1.66",
             lambda: self._choose_dir("game_root", "选择 Windows 版游戏目录"),
-            "包含 start.bat 与 Package/Sinmai.exe 的目录",
+            "包含 Package/Sinmai.exe 的目录；缺少 start.bat 时自动写入内置版本",
         )
         self._add_field(
             layout, "steam_dir", "Steam 目录",
@@ -789,9 +790,9 @@ class LauncherWindow(QMainWindow):
         page, layout = self._new_form_page()
         self._add_field(
             layout, "game_root", "游戏目录",
-            "/path/to/SDEZ_1.66（含 start.bat）",
+            "/path/to/SDEZ_1.66",
             lambda: self._choose_dir("game_root", "选择 Windows 版游戏目录"),
-            "包含 start.bat 与 Package/Sinmai.exe 的目录",
+            "包含 Package/Sinmai.exe 的目录；缺少 start.bat 时自动写入内置版本",
         )
         self._add_field(
             layout, "wine_bin", "Wine 可执行文件",
@@ -817,7 +818,7 @@ class LauncherWindow(QMainWindow):
         options.addStretch(1)
         layout.addLayout(options)
 
-        hint = QLabel("Wine 模式不经过 Steam；通过 WINEPREFIX 与 WINEDLLOVERRIDES 运行 start.bat。")
+        hint = QLabel("Wine 模式不经过 Steam；通过 WINEPREFIX 与 WINEDLLOVERRIDES 运行 start.bat；缺少时自动写入内置版本。")
         hint.setObjectName("fieldHint")
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -843,7 +844,7 @@ class LauncherWindow(QMainWindow):
         options = QHBoxLayout()
         options.setContentsMargins(130, 0, 0, 0)
         self.native_script_check = QCheckBox("优先使用游戏目录内的 run_game.sh")
-        self.native_script_check.setToolTip("关闭或脚本不存在时，按上游环境约定直接启动 Sinmai.x86_64")
+        self.native_script_check.setToolTip("脚本不存在时自动写入启动器内置版本；关闭时直接启动 Sinmai.x86_64")
         self._checkboxes.append(self.native_script_check)
         self.native_script_check.toggled.connect(
             lambda checked: self._toggle_bool("native_use_script", checked)

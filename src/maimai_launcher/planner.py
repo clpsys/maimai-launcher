@@ -78,8 +78,9 @@ def _build_proton(config: AppConfig, base: Mapping[str, str]) -> LaunchPlan:
     compat = _require(config.compat_data, "未配置 Compat 数据目录")
     steam = _require(config.steam_dir, "未配置 Steam 目录")
     app_id = (config.app_id or DEFAULT_APP_ID).strip() or DEFAULT_APP_ID
-    if not (Path(root) / "start.bat").is_file():
-        raise LaunchPlanError(f"未找到 start.bat：{root}")
+    if not (Path(root) / "Package" / "Sinmai.exe").is_file():
+        raise LaunchPlanError(f"未找到 Package/Sinmai.exe：{root}")
+    # start.bat 可以缺失：prepare_launch 会在启动前写入启动器内置版本。
     if not (Path(proton).is_file() and os.access(proton, os.X_OK)):
         raise LaunchPlanError(f"Proton 脚本不可执行：{proton}")
     env = _windows_common_env(base)
@@ -107,8 +108,9 @@ def _build_wine(config: AppConfig, base: Mapping[str, str]) -> LaunchPlan:
     root = _require(config.game_root, "未配置游戏目录")
     wine = _require(config.wine_bin, "未配置 Wine 可执行文件")
     prefix = _require(config.wine_prefix, "未配置 Wine 前缀目录")
-    if not (Path(root) / "start.bat").is_file():
-        raise LaunchPlanError(f"未找到 start.bat：{root}")
+    if not (Path(root) / "Package" / "Sinmai.exe").is_file():
+        raise LaunchPlanError(f"未找到 Package/Sinmai.exe：{root}")
+    # start.bat 可以缺失：prepare_launch 会在启动前写入启动器内置版本。
     if not (Path(wine).is_file() and os.access(wine, os.X_OK)):
         raise LaunchPlanError(f"Wine 可执行文件不可用：{wine}")
     env = _windows_common_env(base)
@@ -135,7 +137,12 @@ def _build_native(config: AppConfig, base: Mapping[str, str]) -> LaunchPlan:
         raise LaunchPlanError(f"额外启动参数无法解析：{exc}") from exc
     root_path = Path(root)
     script = root_path / "run_game.sh"
-    if config.native_use_script and script.is_file() and os.access(script, os.X_OK):
+    # 脚本缺失时由 prepare_launch 写入启动器内置版本，因此也走脚本启动；
+    # 已存在但不可执行的脚本保持原样，退回直接启动 Sinmai.x86_64。
+    script_usable = (
+        script.is_file() and os.access(script, os.X_OK)
+    ) or not script.exists()
+    if config.native_use_script and script_usable:
         return LaunchPlan(
             mode="native",
             engine="native",

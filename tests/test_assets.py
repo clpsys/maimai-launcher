@@ -131,6 +131,37 @@ class AssetSwitchTests(unittest.TestCase):
         )
         return core
 
+    def _unpatched_package(self) -> None:
+        (self.package / NATIVE_SHADER_MARKER).unlink()
+        for rel in SHADER_ASSETS:
+            original = self.package / f"{rel}.orig"
+            (self.package / rel).write_bytes(original.read_bytes())
+
+    def test_ensure_native_builds_missing_dxbc2spv_via_make(self) -> None:
+        self._unpatched_package()
+        core = self._fake_core()
+        (core / "build" / "dxbc2spv").unlink()
+        (core / "src" / "tools").mkdir(parents=True)
+        (core / "src" / "tools" / "dxbc2spv.c").write_text("int main(void){return 0;}\n", encoding="utf-8")
+        (core / "Makefile").write_text(".PHONY: tools\ntools:\n\tmkdir -p build\n\tcp src/tools/dxbc2spv.c build/dxbc2spv\n\tchmod +x build/dxbc2spv\n", encoding="utf-8")
+        notes = ensure_native_assets(self.package, core_root=core)
+        self.assertTrue((core / "build" / "dxbc2spv").is_file())
+        self.assertTrue(any("make tools" in note for note in notes))
+        self.assertTrue(any("已构建 dxbc2spv" in note for note in notes))
+        self.assertTrue((self.package / NATIVE_SHADER_MARKER).is_file())
+
+    def test_ensure_native_reports_make_failure(self) -> None:
+        self._unpatched_package()
+        core = self._fake_core()
+        (core / "build" / "dxbc2spv").unlink()
+        (core / "src" / "tools").mkdir(parents=True)
+        (core / "src" / "tools" / "dxbc2spv.c").write_text("int main(void){return 0;}\n", encoding="utf-8")
+        (core / "Makefile").write_text(".PHONY: tools\ntools:\n\t@echo build failed; exit 1\n", encoding="utf-8")
+        with self.assertRaises(AssetSwitchError) as ctx:
+            ensure_native_assets(self.package, core_root=core)
+        self.assertIn("make tools", str(ctx.exception))
+        self.assertIn("build failed", str(ctx.exception))
+
     def test_ensure_native_assets_patches_when_marker_missing(self) -> None:
         # 先将 live 设为 Windows 原始，再删标记并按下原生启动。
         for rel in SHADER_ASSETS:

@@ -2,9 +2,11 @@
 
 面向 *maimai DX*（`Sinmai`）的完整 Linux 启动器套件：界面、路径检测、Proton/Wine/Linux 原生三种启动方式、服务器与卡号配置都在这一套里。原生运行组件、插件和 Unity 补丁脚本属于独立项目 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native)；两个仓库各自维护、各自发布，启动器不会复制一份核心源码到自己的仓库。
 
-- **Proton**：通过 Steam `Proton Experimental` 运行 Windows 版，沿用游戏目录里的 `start.bat`。
+- **Proton**：通过 Steam `Proton Experimental` 运行 Windows 版，优先使用游戏目录里的 `start.bat`，缺失时自动写入启动器内置版本。
 - **Wine**：通过独立 Wine 前缀运行 Windows 版，不经过 Steam。
 - **Linux 原生**：运行独立核心包 `maimai-native-core/` 部署出的原生 Unity 运行时。
+
+启动器内置通用的 `start.bat` 和 `run_game.sh`：游戏目录缺少对应脚本时会在启动前自动补写，已有脚本不会被覆盖。
 
 启动器本身不分发 Unity、MelonLoader 或游戏文件。
 
@@ -46,10 +48,10 @@ sudo dnf install python3-qt6
 
 ```bash
 bash packaging/deb/build-deb.sh
-sudo apt install ./dist/maimai-launcher_0.1.3_all.deb
+sudo apt install ./dist/maimai-launcher_0.1.4_all.deb
 ```
 
-或直接 `sudo dpkg -i dist/maimai-launcher_0.1.3_all.deb` 后补装依赖。deb 会把启动器装到
+或直接 `sudo dpkg -i dist/maimai-launcher_0.1.4_all.deb` 后补装依赖。deb 会把启动器装到
 `/usr/lib/maimai-launcher/`、`/usr/bin/maimai-launcher`、桌面菜单与图标目录；见
 [packaging/deb/README.md](packaging/deb/README.md)。
 
@@ -60,7 +62,7 @@ cd packaging/arch
 makepkg -si
 ```
 
-PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.3` tag，也支持通过
+PKGBUILD 依赖 Arch 官方仓库的 `python-pyqt6`；默认源码为仓库的 `v0.1.4` tag，也支持通过
 `MAIMAI_LAUNCHER_SOURCE_URL` / `MAIMAI_LAUNCHER_SOURCE_SHA256` 改用发布归档。详见
 [packaging/arch/README.md](packaging/arch/README.md)。
 
@@ -110,7 +112,7 @@ python3 tools/fetch_unity_linux_support.py
 
 配置项：`原生游戏目录`、可选的 `额外启动参数` 与“优先使用 `run_game.sh`”。
 
-默认执行游戏目录内的 `run_game.sh`。如果脚本不存在或关闭优先开关，则按该仓库的约定直接执行：
+默认执行原生游戏目录内的 `run_game.sh`；脚本不存在时，启动前会写入启动器内置版本（已有脚本不覆盖）。关闭“优先使用 run_game.sh”开关时，按该仓库的约定直接执行：
 
 ```text
 Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920 \
@@ -135,6 +137,13 @@ Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-heig
 - `.sh` 启动器彩色分级日志与 `MAIMAI_LOG_FILE`
 
 如果只需要图形界面，启动器默认走 `run_game.sh`，会沿用上述脚本行为；界面会把 `MAIMAI_NO_COLOR=1` 传给脚本，避免日志里混入终端颜色控制码。
+
+原生模式首次转译 Shader 需要核心包内的 `build/dxbc2spv`。启动器发现该工具缺失时，会自动在核心包目录执行 `make tools`（需要 `make` 和 `libvkd3d-shader` 开发头文件）；构建失败会显示 `make` 的输出。也可以手动执行：
+
+```bash
+cd maimai-native-core
+make tools
+```
 
 ### 网络与卡号
 
@@ -174,7 +183,7 @@ Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-heig
 
 启动时会：
 
-1. 确认 `start.bat`、`Package/Sinmai.exe` 与 Proton 脚本存在。
+1. 确认 `Package/Sinmai.exe` 与 Proton 脚本存在；`start.bat` 缺失时写入启动器内置版本。
 2. 将 `pfx/dosdevices/y:` 指向 `<游戏目录>/Package`（可通过选项关闭）。
 3. 设置 `STEAM_COMPAT_CLIENT_INSTALL_PATH`、`STEAM_COMPAT_DATA_PATH`、`STEAM_COMPAT_APP_ID`。
 4. 设置与既有桌面脚本一致的 `WINEDLLOVERRIDES`、`WINEDEBUG`、`OPENSSL_ia32cap`。
@@ -182,7 +191,7 @@ Sinmai.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-heig
 
 ### Wine
 
-配置项：`游戏目录`、`Wine 可执行文件`、`Wine 前缀`。启动时设置 `WINEPREFIX` 与相同的 DLL override，执行 `wine cmd.exe /c start.bat`，同样支持修复 `Y:` 映射。
+配置项：`游戏目录`、`Wine 可执行文件`、`Wine 前缀`。启动时设置 `WINEPREFIX` 与相同的 DLL override，执行 `wine cmd.exe /c start.bat`（`start.bat` 缺失时写入启动器内置版本），同样支持修复 `Y:` 映射。
 
 ## 界面操作
 

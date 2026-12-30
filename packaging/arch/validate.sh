@@ -21,8 +21,8 @@ eval "$(bash -c '
   declare -p pkgname pkgver pkgrel arch depends makedepends license url source sha256sums
 ' _ "$here/PKGBUILD")"
 [[ $pkgname == maimai-launcher ]] || fail "pkgname=$pkgname"
-[[ $pkgver == 0.1.3 ]] || fail "pkgver=$pkgver"
-[[ $pkgrel == 2 ]] || fail "pkgrel=$pkgrel"
+[[ $pkgver == 0.1.4 ]] || fail "pkgver=$pkgver"
+[[ $pkgrel == 1 ]] || fail "pkgrel=$pkgrel"
 [[ ${arch[*]} == any ]] || fail "arch=${arch[*]}"
 [[ ${depends[*]} == python-pyqt6 ]] || fail "depends=${depends[*]}"
 [[ ${source[0]} == "git+https://github.com/clpsys/maimai-launcher.git#tag=v${pkgver}" ]] || fail "source[0]=${source[0]}"
@@ -58,6 +58,10 @@ cp "$here/maimai-launcher.desktop" "$srcdir/maimai-launcher.desktop"
 [[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/__init__.py ]] || fail '缺少 Python 包'
 [[ -f $pkgdir/usr/lib/maimai-launcher/assets/icon.svg ]] || fail '缺少 assets/icon.svg'
 [[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/resources/app-icon.svg ]] || fail '缺少包内图标'
+[[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/resources/start.bat ]] || fail '缺少内置 start.bat'
+[[ -f $pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/resources/run_game.sh ]] || fail '缺少内置 run_game.sh'
+[[ $(stat -c '%a' "$pkgdir/usr/lib/maimai-launcher/src/maimai_launcher/resources/run_game.sh") == 644 ]] \
+  || fail '内置 run_game.sh 应作为资源安装为 644（启动时再赋予可执行权限）'
 [[ -f $pkgdir/usr/share/applications/maimai-launcher.desktop ]] || fail '缺少桌面文件'
 [[ -f $pkgdir/usr/share/icons/hicolor/scalable/apps/maimai-launcher.svg ]] || fail '缺少图标'
 [[ -f $pkgdir/usr/share/licenses/maimai-launcher/LICENSE ]] || fail '缺少许可证'

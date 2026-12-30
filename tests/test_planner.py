@@ -107,7 +107,7 @@ class PlannerTests(unittest.TestCase):
             mode="native",
             engine="native",
             native_root=str(native),
-            native_use_script=True,
+            native_use_script=False,
         )
         plan = build_plan(
             config, base_env={"LD_LIBRARY_PATH": "/old/lib", "LD_PRELOAD": "/old/pre.so"}
@@ -122,6 +122,19 @@ class PlannerTests(unittest.TestCase):
         )
         self.assertTrue(plan.env_overrides["LD_PRELOAD"].endswith(":/old/pre.so"))
         self.assertIn(str(native / "Mods"), plan.env_overrides["MONO_PATH"])
+
+    def test_native_missing_script_targets_bundled_script_path(self) -> None:
+        native = self.game_root / "Package"
+        (native / "Sinmai_Data" / "Managed").mkdir(parents=True)
+        _touch_executable(native / "Sinmai.x86_64")
+        config = AppConfig(
+            mode="native",
+            engine="native",
+            native_root=str(native),
+            native_use_script=True,
+        )
+        plan = build_plan(config)
+        self.assertEqual(plan.argv[0], str(native / "run_game.sh"))
 
     def test_native_direct_without_preload_does_not_set_it(self) -> None:
         native = self.game_root / "Package"
