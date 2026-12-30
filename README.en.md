@@ -4,6 +4,8 @@
 
 Project homepage: <https://github.com/clpsys/maimai-launcher>
 
+> This is an independent open-source project and is not affiliated with, endorsed by, or authorized by SEGA or the operators of maimai DX. All game-related trademarks and assets belong to their respective owners.
+
 A complete Linux launcher suite for *maimai DX* (`Sinmai`), with GUI, path detection, three launch modes (Proton, Wine, Linux native) and server/card configuration in one package. The native runtime components, plugins and Unity patch scripts belong to the independent project [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native); the two repositories are maintained and released separately, and the launcher does not copy the core source into its repository.
 
 - **Proton**: runs the Windows version through Steam's compatibility layer. Supports `Proton Experimental` (recommended), `Proton 11.0`, `Proton 10.0`, other Proton builds and GE-Proton; sets Steam Compat paths, AppID and compatibility prefix automatically, and repairs the `Y:` drive mapping automatically. Uses the game directory's `start.bat` when present and writes a bundled version when missing.
@@ -114,7 +116,7 @@ The Linux native page checks for `Sinmai.x86_64` and the Unity runtime; when mis
 
 ### Linux native (using `maimai-native-core`)
 
-The native core package `maimai-native-core/` merges `clpsys/sinmai-linux-native` (main line) and `mimiaomc/maimai-linux` and is maintained outside this repository. Its [README](https://github.com/clpsys/sinmai-linux-native) and [`scripts/run_game.sh`](https://github.com/clpsys/sinmai-linux-native/blob/master/scripts/run_game.sh) define the native launch conventions that this launcher implements:
+The native core package `maimai-native-core/` is maintained and released by the independent project [`clpsys/sinmai-linux-native`](https://github.com/clpsys/sinmai-linux-native) outside this repository. Its [README](https://github.com/clpsys/sinmai-linux-native) and [`scripts/run_game.sh`](https://github.com/clpsys/sinmai-linux-native/blob/master/scripts/run_game.sh) define the native launch conventions that this launcher implements:
 
 Options: `native game directory`, an optional `extra launch arguments` value and "Prefer `run_game.sh`".
 
@@ -220,34 +222,21 @@ Shortcuts: `Ctrl+Enter` launches, `Esc` stops, `Ctrl+1/2/3` switches mode, `Alt+
 
 Configuration is saved at `${XDG_CONFIG_HOME:-~/.config}/maimai-launcher/config.json`; logs at `${XDG_STATE_HOME:-~/.local/state}/maimai-launcher/logs/`.
 
-## Apple design style
-
-The UI follows the `apple-design` principles from `emilkowalski/skills`:
-
-- **Sidebar + main content** macOS-style layout with monochrome icons and selected states.
-- **Materials and hierarchy**: light gray background, white rounded cards, thin hairlines and soft shadows; content is the primary layer and navigation sits at the side.
-- **Typography**: system SF Pro font stack with Noto Sans CJK SC fallback; large titles use tighter tracking and body text keeps readable leading.
-- **Color**: system blue as the only primary accent; success, warning and error use Apple system colors with text labels, never color alone.
-- **Feedback**: pressed states change color instantly and there are no entrance animations; high-frequency actions have no decorative motion; disabled and focus states stay visible.
-- **Responsive**: at the 980×660 minimum window size field rows do not overflow and the check list scrolls.
-- **Dark mode**: follows the system appearance (or `MAIMAI_LAUNCHER_THEME=dark/light`), using matching backgrounds, cards, text and controls.
-
 ## Screenshots
 
 `screenshots/` contains real X11 screenshots from the current GPU and font environment:
 
-- `apple-01-proton.png`: Proton mode
-- `apple-02-wine.png`: Wine mode
-- `apple-03-native.png`: Linux native mode
-- `apple-04-log-empty.png`: empty log page
-- `apple-05-running.png`: simulated running state
-- `apple-06-log.png`: simulated runtime log
-- `apple-07-small.png`: 1020×700 small window
+- `ui-01-proton.png`: Proton mode
+- `ui-02-wine.png`: Wine mode
+- `ui-03-native.png`: Linux native mode
+- `ui-04-log-empty.png`: empty log page
+- `ui-05-running.png`: simulated running state
+- `ui-06-log.png`: simulated runtime log
+- `ui-07-small.png`: 1020×700 small window
 
-## Relationship with upstream projects
+## Related projects
 
-- **`clpsys/sinmai-linux-native`** (merged main line): native Linux Unity runtime layer, `run_game.sh` launch convention, Mono/LD paths, Cake HTTP encryption, network authentication, Aime simulation, hotkeys and logging conventions.
-- **`mimiaomc/maimai-linux`** (merged into the core package): `libCake.so` build item, shader translation, ANDAEMON/CRI adaptations and runtime packaging scripts. Core source is maintained in the independent project [`clpsys/sinmai-linux-native`](https://github.com/clpsys/sinmai-linux-native); the launcher is maintained in this repository.
+- **`clpsys/sinmai-linux-native`**: native Linux Unity runtime layer, `run_game.sh` launch convention, Mono/LD paths, Cake HTTP encryption, network authentication, Aime simulation, hotkeys and logging conventions.
 - Desktop scripts `SDEZ_1.66.sh` (Proton) and `SDEZ_1.66-Linux-Native.sh`: existing conventions for Proton paths, environment variables and the native launch entry.
 
 ## Tests

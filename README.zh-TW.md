@@ -4,6 +4,8 @@
 
 專案主頁：<https://github.com/clpsys/maimai-launcher>
 
+> 本專案是第三方開源工具，與 SEGA、maimai DX 及其營運方沒有任何關聯，也未獲其授權或認可。遊戲及相關素材的權利歸各自權利人所有。
+
 面向 *maimai DX*（`Sinmai`）的完整 Linux 啟動器套件：介面、路徑檢測、Proton/Wine/Linux 原生三種啟動方式、伺服器與卡號配置都在這一套裡。原生執行元件、外掛和 Unity 補丁指令碼屬於獨立專案 [clpsys/sinmai-linux-native](https://github.com/clpsys/sinmai-linux-native)；兩個倉庫各自維護、各自發布，啟動器不會複製一份核心原始碼到自己的倉庫。
 
 - **Proton**：透過 Steam 相容層執行 Windows 版，支援 `Proton Experimental`（推薦）、`Proton 11.0`、`Proton 10.0`，以及其它 Proton 與 GE-Proton；自動設定 Steam Compat 路徑、AppID 與相容字首，自動修復 `Y:` 盤對映。優先使用遊戲目錄裡的 `start.bat`，缺失時自動寫入啟動器內建版本。
@@ -118,7 +120,7 @@ python3 tools/fetch_unity_linux_support.py
 
 ### Linux 原生（使用 `maimai-native-core`）
 
-原生核心包 `maimai-native-core/` 合併自 `clpsys/sinmai-linux-native`（主幹）與 `mimiaomc/maimai-linux`，在本倉庫之外單獨維護。其 [README](https://github.com/clpsys/sinmai-linux-native) 與 [`scripts/run_game.sh`](https://github.com/clpsys/sinmai-linux-native/blob/master/scripts/run_game.sh) 定義了原生執行方式，本啟動器與核心包按它實現：
+原生核心包 `maimai-native-core/` 由獨立專案 [`clpsys/sinmai-linux-native`](https://github.com/clpsys/sinmai-linux-native) 維護，在本倉庫之外單獨發佈。其 [README](https://github.com/clpsys/sinmai-linux-native) 與 [`scripts/run_game.sh`](https://github.com/clpsys/sinmai-linux-native/blob/master/scripts/run_game.sh) 定義了原生執行方式，本啟動器與核心包按它實現：
 
 配置項：`原生遊戲目錄`、可選的 `額外啟動引數` 與“優先使用 `run_game.sh`”。
 
@@ -234,34 +236,21 @@ make tools
 
 配置儲存在 `${XDG_CONFIG_HOME:-~/.config}/maimai-launcher/config.json`，日誌儲存在 `${XDG_STATE_HOME:-~/.local/state}/maimai-launcher/logs/`。
 
-## Apple 設計風格
-
-介面遵循 `emilkowalski/skills` 中 `apple-design` 的原則實現：
-
-- **側邊欄 + 主內容區**的 macOS 式佈局，導航項帶線性圖示和選中態。
-- **材質與層級**：淺灰背景、白色圓角卡片、細描邊與柔和陰影；內容是主層，導航在側。
-- **排版**：優先使用系統 SF Pro 字型棧，並回退到 Noto Sans CJK SC；大標題收緊字距，正文保持易讀行距。
-- **色彩**：系統藍作為唯一主強調色；成功、警告、錯誤狀態使用 Apple 系統色並配文字說明，不只靠顏色表達。
-- **反饋**：按下即變色、無入場動畫；高頻操作不新增裝飾性動效；禁用態、焦點態清晰可見。
-- **自適應**：視窗縮小到 980×660 時欄位行不溢位，檢查列表可滾動。
-- **深色模式**：跟隨系統配色（也可用 `MAIMAI_LAUNCHER_THEME=dark/light` 指定），使用對應的背景、卡片、文字與控制元件顏色。
-
 ## 介面預覽
 
 `screenshots/` 下有當前顯示卡與字型環境下的真實 X11 截圖：
 
-- `apple-01-proton.png`：Proton 模式
-- `apple-02-wine.png`：Wine 模式
-- `apple-03-native.png`：Linux 原生模式
-- `apple-04-log-empty.png`：空日誌頁
-- `apple-05-running.png`：模擬執行中
-- `apple-06-log.png`：模擬執行日誌
-- `apple-07-small.png`：1020×700 小視窗
+- `ui-01-proton.png`：Proton 模式
+- `ui-02-wine.png`：Wine 模式
+- `ui-03-native.png`：Linux 原生模式
+- `ui-04-log-empty.png`：空日誌頁
+- `ui-05-running.png`：模擬執行中
+- `ui-06-log.png`：模擬執行日誌
+- `ui-07-small.png`：1020×700 小視窗
 
-## 與上游的關係
+## 相關專案
 
-- **`clpsys/sinmai-linux-native`**（合併主幹）：原生 Linux Unity 執行層、`run_game.sh` 啟動約定、Mono/LD 路徑、Cake HTTP 加密、網路認證、Aime 模擬、熱鍵與日誌約定。
-- **`mimiaomc/maimai-linux`**（已合併入核心包）：`libCake.so` 構建項、Shader 轉譯、ANDAEMON/CRI 適配與執行時打包指令碼。核心原始碼統一放在獨立專案 [`clpsys/sinmai-linux-native`](https://github.com/clpsys/sinmai-linux-native)，啟動器單獨維護在本倉庫。
+- **`clpsys/sinmai-linux-native`**：原生 Linux Unity 執行層、`run_game.sh` 啟動約定、Mono/LD 路徑、Cake HTTP 加密、網路認證、Aime 模擬、熱鍵與日誌約定。
 - 桌面指令碼 `SDEZ_1.66.sh`（Proton）與 `SDEZ_1.66-Linux-Native.sh`：Proton 路徑、環境變數與原生啟動入口的既有約定。
 
 ## 測試
