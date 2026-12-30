@@ -108,7 +108,9 @@ class DetectTests(unittest.TestCase):
         )
         checks = {c.key: c for c in validate(config)}
         self.assertEqual(checks["game_root"].level, "ok")
-        self.assertEqual(checks["compat"].level, "error")
+        self.assertEqual(checks["compat"].level, "ok")
+        self.assertEqual(checks["compat_runtime"].level, "warn")
+        self.assertIn("msvcr110.dll", checks["compat_runtime"].detail)
         self.assertEqual(checks["y_link"].level, "ok")
 
     def test_native_validation_reports_warnings(self) -> None:

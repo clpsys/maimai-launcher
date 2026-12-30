@@ -74,6 +74,13 @@ from .netcard import (
 )
 from .planner import LaunchPlanError, build_plan
 from .runtime import GameAlreadyRunning, GameRunner, find_game_processes, prepare_launch
+from .vcruntime import (
+    VC_REDIST_SHA256,
+    VC_REDIST_URL,
+    VCRuntimeInstallError,
+    install_vc_runtime,
+    missing_vc_runtime_dlls,
+)
 from .i18n import (
     LANGUAGES,
     LANGUAGE_NAMES,
@@ -283,6 +290,11 @@ class _CoreDownloadBridge(QObject):
     done = pyqtSignal(bool, str)
 
 
+class _VCRuntimeBridge(QObject):
+    stage = pyqtSignal(str)
+    done = pyqtSignal(bool, str)
+
+
 class LauncherWindow(QMainWindow):
     def __init__(self, config_path: Optional[Path] = None) -> None:
         super().__init__()
@@ -318,6 +330,11 @@ class LauncherWindow(QMainWindow):
         self._core_bridge = _CoreDownloadBridge(self)
         self._core_bridge.done.connect(self._on_core_download_done)
         self._core_downloading = False
+        self._vc_bridge = _VCRuntimeBridge(self)
+        self._vc_bridge.stage.connect(self._on_vc_runtime_stage)
+        self._vc_bridge.done.connect(self._on_vc_runtime_done)
+        self._vc_installing = False
+        self._resume_launch_after_vc = False
 
         self._save_timer = QTimer(self)
         self._save_timer.setSingleShot(True)
@@ -1496,6 +1513,14 @@ class LauncherWindow(QMainWindow):
             pill_text, pill_state = "停止中…", "run"
             launch_text, launch_enabled, stop_enabled = "正在停止", False, False
             notice_text, notice_level = "正在请求停止游戏…", "warn"
+        elif self._vc_installing:
+            pill_text, pill_state = "准备中…", "run"
+            launch_text, launch_enabled, stop_enabled = "正在准备运行库", False, False
+            notice_text, notice_level = (
+                self._notice_override
+                if self._notice_override
+                else ("正在下载并安装 VC++ 2012 运行库…", "run")
+            )
         elif launching:
             pill_text, pill_state = "启动中…", "run"
             launch_text, launch_enabled, stop_enabled = "正在启动", False, True
@@ -1824,6 +1849,8 @@ class LauncherWindow(QMainWindow):
     def _launch(self) -> None:
         if self.runner.is_running:
             return
+        if self._vc_installing:
+            return
         if self._net_dirty or self._card_dirty:
             if not self._commit_network_drafts():
                 self._show_network_page()
@@ -1849,6 +1876,9 @@ class LauncherWindow(QMainWindow):
                 "error",
             )
             self._render_hero(checks)
+            return
+
+        if not self._ensure_vc_runtime_before_launch():
             return
 
         try:
@@ -1889,6 +1919,108 @@ class LauncherWindow(QMainWindow):
         self._append_log_line("[启动器] 正在等待 Sinmai / amdaemon 进程出现…")
         self._flush_log()
         self._refresh()
+
+    def _windows_prefix(self) -> Optional[Path]:
+        if self.config.mode != "proton":
+            return None
+        if self.config.engine == "wine":
+            value = expand(self.config.wine_prefix)
+        else:
+            compat = expand(self.config.compat_data)
+            value = str(Path(compat) / "pfx") if compat else ""
+        return Path(value) if value else None
+
+    def _ensure_vc_runtime_before_launch(self) -> bool:
+        """启动游戏前检查 VC++ 运行库；缺失时弹窗手动确认后再下载安装。
+
+        返回 True 表示可以继续启动（已就绪、用户拒绝时不会继续）。
+        """
+
+        prefix = self._windows_prefix()
+        if prefix is None:
+            return True
+        missing = missing_vc_runtime_dlls(prefix)
+        if not missing:
+            return True
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("缺少 VC++ 运行库"))
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setText(
+            tr_format(
+                "当前前缀缺少 VC++ 2012 运行库：{0}",
+                ", ".join(missing),
+            )
+        )
+        box.setInformativeText(
+            tr_format(
+                "是否从微软官方下载并安装 Visual C++ 2012 Update 4 x64 运行库到当前前缀？\n"
+                "下载地址：{0}\n"
+                "安装位置：{1}\n"
+                "SHA256：{2}…\n"
+                "下载安装需要网络连接，安装完成后才会启动游戏。",
+                VC_REDIST_URL,
+                prefix,
+                VC_REDIST_SHA256[:16],
+            )
+        )
+        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        if box.exec() != QMessageBox.StandardButton.Yes:
+            self._notice_override = ("已取消安装 VC++ 运行库，未启动游戏", "warn")
+            self._render_hero(self.current_checks)
+            return False
+        self._start_vc_runtime_install(prefix)
+        return False
+
+    def _start_vc_runtime_install(self, prefix: Path) -> None:
+        self._vc_installing = True
+        self._resume_launch_after_vc = True
+        self._notice_override = ("正在下载并安装 VC++ 2012 运行库…", "run")
+        self._append_log_line(f"[启动器] 检测到缺少 VC++ 运行库，开始下载并安装到 {prefix}")
+        self._refresh()
+        config = self.config
+
+        def worker() -> None:
+            try:
+                install_vc_runtime(
+                    prefix,
+                    engine=config.engine,
+                    proton_script=expand(config.proton_path),
+                    compat_data=expand(config.compat_data),
+                    steam_dir=expand(config.steam_dir),
+                    wine_bin=expand(config.wine_bin),
+                    app_id=config.app_id,
+                    stage=lambda text: self._vc_bridge.stage.emit(text),
+                )
+            except VCRuntimeInstallError as exc:
+                self._vc_bridge.done.emit(False, str(exc))
+            except Exception as exc:
+                self._vc_bridge.done.emit(False, f"安装 VC++ 运行库失败：{exc}")
+            else:
+                self._vc_bridge.done.emit(True, "")
+
+        threading.Thread(target=worker, name="maimai-vc-runtime", daemon=True).start()
+
+    def _on_vc_runtime_stage(self, message: str) -> None:
+        self._notice_override = (message, "run")
+        self._refresh()
+
+    def _on_vc_runtime_done(self, ok: bool, message: str) -> None:
+        self._vc_installing = False
+        if not ok:
+            self._resume_launch_after_vc = False
+            self._notice_override = (f"安装 VC++ 运行库失败：{message}", "error")
+            self._append_log_line(f"[启动器] 安装 VC++ 运行库失败：{message}")
+            self._flush_log()
+            self._refresh()
+            return
+        self._append_log_line("[启动器] VC++ 运行库已安装")
+        self._flush_log()
+        if self._resume_launch_after_vc:
+            self._resume_launch_after_vc = False
+            self._notice_override = ("VC++ 运行库已安装，继续启动游戏…", "ok")
+            self._refresh()
+            self._launch()
 
     def _confirm_core_download(self) -> bool:
         """原生模式缺少核心包时，弹窗让用户确认是否下载。"""

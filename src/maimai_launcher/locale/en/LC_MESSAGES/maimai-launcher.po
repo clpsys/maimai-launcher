@@ -116,6 +116,15 @@ msgstr "TCP {0} connection failed: {1}"
 msgid "Unity 原生运行时"
 msgstr "Unity native runtime"
 
+msgid "VC++ 运行库 SHA256 不匹配：期望 {0}，实际 {1}"
+msgstr "VC++ runtime SHA256 mismatch: expected {0}, got {1}"
+
+msgid "VC++ 运行库已安装，继续启动游戏…"
+msgstr "VC++ runtime installed; continuing the launch…"
+
+msgid "VC++ 运行库校验值无效"
+msgstr "Invalid VC++ runtime checksum"
+
 msgid "Wine 兼容层"
 msgstr "Wine compatibility layer"
 
@@ -170,6 +179,9 @@ msgstr "[launcher] Failed to read game output: {0}"
 msgid "[启动器 {0}] 启动 {1}"
 msgstr "[Launcher {0}] Launching {1}"
 
+msgid "[启动器] VC++ 运行库已安装"
+msgstr "[launcher] VC++ runtime installed"
+
 msgid "[启动器] {0}"
 msgstr "[Launcher] {0}"
 
@@ -181,6 +193,9 @@ msgstr "[Launcher] Launcher process exited before any Sinmai / amdaemon process 
 
 msgid "[启动器] 命令：{0}"
 msgstr "[Launcher] Command: {0}"
+
+msgid "[启动器] 安装 VC++ 运行库失败：{0}"
+msgstr "[launcher] Failed to install the VC++ runtime: {0}"
 
 msgid "[启动器] 工作目录：{0}"
 msgstr "[Launcher] Working directory: {0}"
@@ -202,6 +217,9 @@ msgstr "[Launcher] Core package download failed: {0}"
 
 msgid "[启动器] 核心包已下载：{0}"
 msgstr "[Launcher] Core package downloaded: {0}"
+
+msgid "[启动器] 检测到缺少 VC++ 运行库，开始下载并安装到 {0}"
+msgstr "[launcher] Missing VC++ runtime detected; downloading and installing to {0}"
 
 msgid "[启动器] 正在等待 Sinmai / amdaemon 进程出现…"
 msgstr "[Launcher] Waiting for Sinmai / amdaemon process…"
@@ -265,6 +283,9 @@ msgstr ". Reinstall the game or restore these files from a backup."
 
 msgid "下载 Unity Linux Support"
 msgstr "Download Unity Linux Support"
+
+msgid "下载 VC++ 运行库失败：{0}"
+msgstr "Failed to download the VC++ runtime: {0}"
 
 msgid "下载位置：{0}\n校验：SHA256 {1}…\n核心包只包含 Linux 原生运行层源码，不包含 Unity 二进制或游戏数据；下载完成后仍需要 Unity Linux Playback Support 并部署到游戏目录。下载完成后不会自动启动游戏。"
 msgstr "Location: {0}\nChecksum: SHA256 {1}…\nThe core package contains only the Linux native runtime source, not Unity binaries or game data. Unity Linux Playback Support is still required and must be deployed to the game directory. The game will not start automatically after download."
@@ -353,6 +374,9 @@ msgstr "Failed to write bundled script: {0}: {1}"
 msgid "写入当前游戏目录的 net_config.ini、DEVICE/aime.txt 与 segatools.ini；重启游戏后生效。"
 msgstr "Writes net_config.ini, DEVICE/aime.txt and segatools.ini in the current game directory; takes effect after restarting the game."
 
+msgid "准备中…"
+msgstr "Preparing…"
+
 msgid "创建日志文件失败：{0}"
 msgstr "Failed to create log file: {0}"
 
@@ -362,8 +386,8 @@ msgstr "Prefix not ready; cannot check runtimes"
 msgid "前缀缺少 {0}，必要时请安装对应 VC++ 运行库"
 msgstr "Prefix is missing {0}; install the corresponding VC++ runtime if needed"
 
-msgid "前缀缺少原生运行库：{0}"
-msgstr "Prefix is missing native runtimes: {0}"
+msgid "前缀缺少原生运行库：{0}；启动游戏时会提示并确认后自动下载补齐"
+msgstr "The prefix is missing native runtime libraries: {0}; launching the game will prompt for confirmation and download them"
 
 msgid "包含 Package/Sinmai.exe 的目录；缺少 start.bat 时自动写入内置版本"
 msgstr "Directory containing Package/Sinmai.exe; a bundled start.bat is written when missing"
@@ -419,6 +443,9 @@ msgstr "May work, but not a recommended version"
 msgid "可执行文件"
 msgstr "Executable"
 
+msgid "启动 VC++ 运行库安装进程失败：{0}"
+msgstr "Failed to start the VC++ runtime installer: {0}"
+
 msgid "启动中…"
 msgstr "Starting…"
 
@@ -464,6 +491,15 @@ msgstr "Configuration"
 msgid "国服 Lite · at.sys-allnet.cn"
 msgstr "CN Lite · at.sys-allnet.cn"
 
+msgid "安装 VC++ 运行库后仍缺少 {0}{1}{2}"
+msgstr "After installing the VC++ runtime, still missing {0}{1}{2}"
+
+msgid "安装 VC++ 运行库失败：{0}"
+msgstr "Failed to install the VC++ runtime: {0}"
+
+msgid "安装 VC++ 运行库超时（{0} 秒）"
+msgstr "VC++ runtime installation timed out ({0} s)"
+
 msgid "尚无 aime.txt，填写后保存会在游戏目录下创建"
 msgstr "No aime.txt yet; saving will create it in the game directory"
 
@@ -502,6 +538,9 @@ msgstr "Written to {0} · hold Enter in-game to swipe"
 
 msgid "已创建 Y: 盘映射 → {0}"
 msgstr "Created Y: drive mapping → {0}"
+
+msgid "已取消安装 VC++ 运行库，未启动游戏"
+msgstr "VC++ runtime installation cancelled; the game was not started"
 
 msgid "已启动："
 msgstr "Started: "
@@ -553,6 +592,9 @@ msgstr "Exited"
 
 msgid "已选择预设，保存后生效"
 msgstr "Preset selected; takes effect after saving"
+
+msgid "当前前缀缺少 VC++ 2012 运行库：{0}"
+msgstr "The current prefix is missing VC++ 2012 runtime libraries: {0}"
 
 msgid "当前游戏资产是 Windows 原始 Shader，而原生模式需要先转译。请把 maimai-native-core 放到启动器同级目录，或设置 MAIMAI_NATIVE_CORE。"
 msgstr "Current assets are original Windows shaders; native mode requires conversion first. Place maimai-native-core next to the launcher or set MAIMAI_NATIVE_CORE."
@@ -607,6 +649,9 @@ msgstr "Cannot run make tools: {0}"
 
 msgid "无法执行启动命令：{0}"
 msgstr "Cannot run launch command: {0}"
+
+msgid "是否从微软官方下载并安装 Visual C++ 2012 Update 4 x64 运行库到当前前缀？\n下载地址：{0}\n安装位置：{1}\nSHA256：{2}…\n下载安装需要网络连接，安装完成后才会启动游戏。"
+msgstr "Download and install the official Microsoft Visual C++ 2012 Update 4 x64 runtime into the current prefix?\nDownload URL: {0}\nInstall location: {1}\nSHA256: {2}…\nThis requires a network connection; the game starts only after installation completes."
 
 msgid "显示已清空"
 msgstr "Display cleared"
@@ -703,6 +748,9 @@ msgstr "Sinmai.x86_64 not detected. Download Unity {0} Linux Playback Support (c
 
 msgid "未检测到原生 Unity 运行时。请下载 Unity {0} Linux Playback Support（官方 pkg），然后运行核心包的安装脚本把 LinuxPlayer 与运行库部署到游戏目录。"
 msgstr "Native Unity runtime not detected. Download Unity {0} Linux Playback Support (official pkg), then run the core package installer to deploy LinuxPlayer and runtimes to the game directory."
+
+msgid "未知的启动引擎：{0}"
+msgstr "Unknown launch engine: {0}"
 
 msgid "未选择游戏目录"
 msgstr "No game directory selected"
@@ -818,8 +866,14 @@ msgstr "Running game process detected (PID {0})"
 msgid "检测到：{0} · {1}。推荐 {2}（AppID {3}，已验证 {4}）。"
 msgstr "Detected: {0} · {1}. Recommended: {2} (AppID {3}, verified {4})."
 
+msgid "正在下载 VC++ 2012 运行库…"
+msgstr "Downloading the VC++ 2012 runtime…"
+
 msgid "正在下载原生核心包…"
 msgstr "Downloading native core package…"
+
+msgid "正在下载并安装 VC++ 2012 运行库…"
+msgstr "Downloading and installing the VC++ 2012 runtime…"
 
 msgid "正在为原生模式转译 Shader（首次可能需要几分钟）…"
 msgstr "Converting shaders for native mode (first run may take a few minutes)…"
@@ -827,8 +881,14 @@ msgstr "Converting shaders for native mode (first run may take a few minutes)…
 msgid "正在停止"
 msgstr "Stopping"
 
+msgid "正在准备运行库"
+msgstr "Preparing runtime"
+
 msgid "正在启动"
 msgstr "Starting"
+
+msgid "正在安装 VC++ 2012 运行库到前缀…"
+msgstr "Installing the VC++ 2012 runtime into the prefix…"
 
 msgid "正在测试 {0} …"
 msgstr "Testing {0} …"
@@ -919,6 +979,15 @@ msgstr "Waiting to load"
 
 msgid "编辑启动配置  ·  Alt+1"
 msgstr "Edit launch configuration  ·  Alt+1"
+
+msgid "缺少 Proton 脚本，未安装运行库"
+msgstr "Missing Proton script; the runtime was not installed"
+
+msgid "缺少 VC++ 运行库"
+msgstr "Missing VC++ runtime"
+
+msgid "缺少 Wine 可执行文件，未安装运行库"
+msgstr "Missing Wine executable; the runtime was not installed"
 
 msgid "缺少 dosdevices 目录：{0}"
 msgstr "Missing dosdevices directory: {0}"
@@ -1085,8 +1154,14 @@ msgstr "Cannot parse extra launch arguments: {0}"
 msgid "（自动修复已关闭）"
 msgstr "(auto-repair disabled)"
 
+msgid "，退出码 {0}"
+msgstr ", exit code {0}"
+
 msgid "English"
 msgstr "English"
+
+msgid "前缀缺少原生运行库：{0}"
+msgstr "Prefix is missing native runtimes: {0}"
 
 msgid "简体中文"
 msgstr "Simplified Chinese"

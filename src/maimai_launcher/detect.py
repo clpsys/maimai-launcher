@@ -14,7 +14,6 @@ from .compat import (
     inspect_proton,
     unity_support_present,
 )
-
 _DLLS = ("msvcr110.dll", "msvcp110.dll", "vcomp110.dll")
 
 
@@ -316,14 +315,17 @@ def _validate_proton(config: AppConfig) -> list[CheckResult]:
     pfx = Path(compat_value) / "pfx" if compat_value else None
     compat_ok = bool(pfx and pfx.is_dir())
     if compat_ok:
+        checks.append(CheckResult("compat", "兼容前缀", "ok", str(pfx)))
         missing = [name for name in _DLLS if not (pfx / "drive_c/windows/system32" / name).is_file()]
         if missing:
             checks.append(CheckResult(
-                "compat", "兼容前缀", "error",
-                f"前缀缺少原生运行库：{', '.join(missing)}",
+                "compat_runtime", "运行库", "warn",
+                f"前缀缺少原生运行库：{', '.join(missing)}；启动游戏时会提示并确认后自动下载补齐",
             ))
         else:
-            checks.append(CheckResult("compat", "兼容前缀", "ok", str(pfx)))
+            checks.append(CheckResult(
+                "compat_runtime", "运行库", "ok", "msvcr110 / msvcp110 / vcomp110 均已就绪",
+            ))
     else:
         checks.append(CheckResult(
             "compat", "兼容前缀", "error",

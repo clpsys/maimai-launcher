@@ -6,6 +6,10 @@ maimai-launcher (0.1.6) unstable; urgency=medium
   * Drop references to the unused mimiaomc/maimai-linux upstream and
     remove the unused UPSTREAM_REPO_URL constant.
   * Rename UI screenshots from apple-* to ui-*.
+  * Before a Proton/Wine launch, detect missing VC++ 2012 runtime DLLs in the
+    active prefix, prompt for confirmation, download the official Microsoft
+    installer with SHA256 verification and silently install it into the prefix
+    before continuing the launch.
 
  -- maimai-launcher maintainers <maintainers@maimai-launcher.invalid>  Wed, 30 Dec 2026 16:45:00 +0800
 

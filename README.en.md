@@ -175,6 +175,8 @@ Options: `game directory`, `Steam directory`, `Proton script`, `Compat prefix`.
 
 Supported range:
 
+Launch check: before a Proton/Wine launch the launcher checks whether the current prefix is missing the VC++ 2012 runtime libraries (`msvcr110.dll`, `msvcp110.dll`, `vcomp110.dll`). When they are missing it shows a dialog with the download URL and install location; only after the user confirms does it download the official Microsoft installer, verify its SHA256 and silently install it into the current prefix. After installation it continues the launch automatically; cancelling does not start the game.
+
 Test results (this machine):
 
 - **Proton Experimental 11.0**: recommended; the full `start.bat` flow passed, and the launcher reads the `version` file automatically and shows the actual version.
